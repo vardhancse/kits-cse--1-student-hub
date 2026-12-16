@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KITS CSE Student Hub</title>
+<meta name="description" content="A student-created learning resource hub for KITS CSE students.">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+  color: #172033;
+}
+header {
+  background: #10264b;
+  color: white;
+  padding: 22px 7%;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+.logo { font-size: 23px; font-weight: bold; }
+nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: 15px;
+  font-size: 14px;
+}
+.hero {
+  background: linear-gradient(120deg,#10264b,#245c9e);
+  color: white;
+  padding: 75px 7%;
+}
+.hero h1 { font-size: 38px; margin-bottom: 15px; }
+.hero p { line-height: 1.7; max-width: 550px; }
+.hero button {
+  margin-top: 25px;
+  padding: 13px 23px;
+  background: white;
+  color: #10264b;
+  border: 0;
+  border-radius: 7px;
+  font-weight: bold;
+}
+section { padding: 45px 7%; }
+.section-title { margin-bottom: 25px; }
+.section-title h2 { font-size: 26px; }
+.section-title p { color: #667085; margin-top: 8px; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 18px;
+}
+.card {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid #e5eaf2;
+}
+.card .symbol { font-size: 30px; }
+.card h3 { margin: 15px 0 9px; }
+.card p { color: #667085; line-height: 1.5; font-size: 14px; }
+.card a {
+  display: inline-block;
+  margin-top: 17px;
+  color: #1764b0;
+  text-decoration: none;
+  font-weight: bold;
+}
+.notice {
+  background: white;
+  padding: 22px;
+  border-left: 4px solid #2874c8;
+  border-radius: 8px;
+  line-height: 1.7;
+}
+footer {
+  background: #10264b;
+  color: white;
+  text-align: center;
+  padding: 28px 15px;
+  line-height: 1.8;
+  font-size: 13px;
+}
+@media(max-width:600px) {
+  .hero h1 { font-size: 30px; }
+  nav a { margin-left: 0; margin-right: 10px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">KITS CSE HUB</div>
+    <div>
+      <a href="#home">Home</a>
+      <a href="#resources">Resources</a>
+      <a href="#about">About</a>
+    </div>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <h1>Your CSE Learning Hub</h1>
+  <p>
+    One place for learning resources, notes, lab programs,
+    previous papers and placement preparation.
+    Learn, practise and grow together.
+  </p>
+  <button onclick="document.getElementById('resources').scrollIntoView({behavior:'smooth'})">
+    Explore Resources
+  </button>
+</div>
+
+<section id="resources">
+  <div class="section-title">
+    <h2>Learning Resources</h2>
+    <p>Find the materials you need for your CSE journey.</p>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="symbol">📚</div>
+      <h3>Study Notes</h3>
+      <p>Subject-wise notes and study materials.</p>
+      <a href="#">Explore →</a>
+    </div>
+
+    <div class="card">
+      <div class="symbol">📝</div>
+      <h3>Previous Papers</h3>
+      <p>Previous examination question papers.</p>
+      <a href="#">Explore →</a>
+    </div>
+
+    <div class="card">
+      <div class="symbol">💻</div>
+      <h3>Lab Programs</h3>
+      <p>Programming practice and lab resources.</p>
+      <a href="#">Explore →</a>
+    </div>
+
+    <div class="card">
+      <div class="symbol">📢</div>
+      <h3>Announcements</h3>
+      <p>Important academic updates and notices.</p>
+      <a href="#">Explore →</a>
+    </div>
+
+    <div class="card">
+      <div class="symbol">📖</div>
+      <h3>Syllabus</h3>
+      <p>Subjects and semester-wise syllabus.</p>
+      <a href="#">Explore →</a>
+    </div>
+
+    <div class="card">
+      <div class="symbol">🚀</div>
+      <h3>Placement Preparation</h3>
+      <p>Technical learning and interview resources.</p>
+      <a href="#">Explore →</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="section-title">
+    <h2>About This Hub</h2>
+  </div>
+  <div class="notice">
+    A student-created resource platform for learning and
+    sharing academic materials. This is an independent,
+    unofficial student project and is not an official
+    KITS college website.
+  </div>
+</section>
+
+<footer>
+  <p>KITS CSE Student Hub</p>
+  <p>Created and managed by Vardhan</p>
+  <p>Independent student project · 2026</p>
+</footer>
+
+</body>
+</html>
