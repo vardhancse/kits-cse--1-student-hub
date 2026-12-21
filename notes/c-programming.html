@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>C Programming | KITS CSE Student Hub</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#172554;line-height:1.65}
+header{background:linear-gradient(120deg,#10264b,#245c9e);color:#fff;padding:30px 7%}
+header a{color:#fff}main{max-width:980px;margin:25px auto;padding:0 18px 35px}
+section,.panel{background:#fff;border:1px solid #e3eaf5;border-radius:12px;padding:20px;margin:16px 0}
+h2{color:#174b86;margin-top:0}h3{color:#245c9e}pre{overflow:auto;background:#101d33;color:#e8f0ff;padding:15px;border-radius:9px}
+code{font-family:Consolas,monospace}.tag{display:inline-block;background:#eaf1ff;color:#174b86;padding:4px 9px;border-radius:20px;margin:3px;font-size:13px}
+a.btn{display:inline-block;background:#1764b0;color:white;padding:9px 14px;border-radius:7px;text-decoration:none}
+li{margin:6px 0}footer{text-align:center;padding:20px;color:#64748b}
+</style></head><body><header><p>KITS CSE STUDENT HUB · STUDY LIBRARY</p><h1>C Programming</h1><p>From first program to pointers, data structures and file handling.</p><a href="../study-notes.html">← All Study Notes</a></header><main>
+<section><h2>1. Getting started</h2><p>C is a compiled, general-purpose programming language. A C program is written in source code, compiled, then executed.</p><pre><code>#include &lt;stdio.h&gt;
+int main(void) {
+    printf("Hello, C!\\n");
+    return 0;
+}</code></pre><p><b>Understand:</b> <code>#include</code> includes a library header, <code>main()</code> is the entry point, <code>printf()</code> prints output, and <code>return 0</code> indicates successful completion.</p></section>
+<section><h2>2. Core foundations</h2><ul><li>Tokens, keywords, identifiers, constants and comments</li><li>Data types: <code>char</code>, <code>int</code>, <code>float</code>, <code>double</code></li><li>Variables, declarations, initialization and type conversion</li><li>Input/output with <code>scanf()</code> and <code>printf()</code></li><li>Operators: arithmetic, relational, logical, assignment, increment and conditional</li></ul><pre><code>int a, b;
+scanf("%d %d", &amp;a, &amp;b);
+printf("Sum = %d\\n", a + b);</code></pre></section>
+<section><h2>3. Decision making and loops</h2><ul><li><code>if</code>, <code>if-else</code>, nested if and <code>switch</code></li><li><code>for</code>, <code>while</code> and <code>do-while</code></li><li><code>break</code>, <code>continue</code> and nested loops</li></ul><p>Practice: even/odd, largest of three numbers, grade calculator, multiplication table, factorial, prime check and number reversal.</p></section>
+<section><h2>4. Functions, arrays and strings</h2><ul><li>Function declaration, definition, parameters, return values and recursion</li><li>1D/2D arrays, traversal, searching and sorting</li><li>Strings as character arrays; <code>strlen</code>, <code>strcpy</code>, <code>strcmp</code>, <code>strcat</code></li><li>Scope, lifetime and storage classes</li></ul><pre><code>int square(int n) {
+    return n * n;
+}</code></pre></section>
+<section><h2>5. Pointers and memory</h2><ul><li>Addresses with <code>&amp;</code> and dereferencing with <code>*</code></li><li>Pointer arithmetic and pointers with arrays/strings</li><li>Pointers to pointers and function pointers</li><li>Dynamic allocation: <code>malloc</code>, <code>calloc</code>, <code>realloc</code>, <code>free</code></li><li>Structures, unions, enums and <code>typedef</code></li></ul><p>Always check allocation results and release dynamically allocated memory with <code>free()</code>.</p></section>
+<section><h2>6. Files and advanced C</h2><ul><li>File handling with <code>FILE *</code>, <code>fopen</code>, <code>fclose</code>, <code>fprintf</code>, <code>fscanf</code>, <code>fgets</code>, <code>fputs</code></li><li>Text vs binary files; command-line arguments</li><li>Header files, macros, conditional compilation and modular programs</li><li>Compilation stages, debugging, undefined behavior and portability</li></ul></section>
+<section><h2>7. Practice ladder</h2><ol><li>Print patterns and calculate areas.</li><li>Build a menu-driven calculator.</li><li>Work with arrays: min/max, sum, reverse and sorting.</li><li>Write string utilities and recursive functions.</li><li>Build a student-record program using structures and files.</li></ol></section></main><footer>Independent student learning resource · KITS CSE Student Hub</footer></body></html>
