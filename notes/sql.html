@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SQL & Databases | KITS CSE Student Hub</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#172554;line-height:1.65}
+header{background:linear-gradient(120deg,#10264b,#245c9e);color:#fff;padding:30px 7%}
+header a{color:#fff}main{max-width:980px;margin:25px auto;padding:0 18px 35px}
+section,.panel{background:#fff;border:1px solid #e3eaf5;border-radius:12px;padding:20px;margin:16px 0}
+h2{color:#174b86;margin-top:0}h3{color:#245c9e}pre{overflow:auto;background:#101d33;color:#e8f0ff;padding:15px;border-radius:9px}
+code{font-family:Consolas,monospace}.tag{display:inline-block;background:#eaf1ff;color:#174b86;padding:4px 9px;border-radius:20px;margin:3px;font-size:13px}
+a.btn{display:inline-block;background:#1764b0;color:white;padding:9px 14px;border-radius:7px;text-decoration:none}
+li{margin:6px 0}footer{text-align:center;padding:20px;color:#64748b}
+</style></head><body><header><p>KITS CSE STUDENT HUB · STUDY LIBRARY</p><h1>SQL & Databases</h1><p>Relational database concepts, querying, joins, design and transactions.</p><a href="../study-notes.html">← All Study Notes</a></header><main>
+<section><h2>1. Database foundations</h2><p>A database stores organized data. A relational database represents data in tables containing rows and columns. SQL is used to define, query and modify relational data.</p><ul><li>Database, table, row, column and schema</li><li>Primary key, foreign key, candidate key and constraints</li><li>Data types, NULL and relationships</li></ul></section>
+<section><h2>2. Create and change tables</h2><pre><code>CREATE TABLE Students (
+  student_id INT PRIMARY KEY,
+  name VARCHAR(80) NOT NULL,
+  department VARCHAR(30),
+  age INT CHECK (age &gt; 0)
+);
+
+ALTER TABLE Students ADD email VARCHAR(120);</code></pre><p>Study DDL commands: CREATE, ALTER, DROP and TRUNCATE.</p></section>
+<section><h2>3. Read and modify data</h2><pre><code>SELECT name, department
+FROM Students
+WHERE department = 'CSE'
+ORDER BY name;
+
+INSERT INTO Students (student_id, name, department, age)
+VALUES (1, 'Ravi', 'CSE', 18);
+
+UPDATE Students SET age = 19 WHERE student_id = 1;
+DELETE FROM Students WHERE student_id = 1;</code></pre><p>Study SELECT, DISTINCT, WHERE, ORDER BY, LIMIT (database-specific), LIKE, IN, BETWEEN, IS NULL, INSERT, UPDATE and DELETE. Always use a careful WHERE clause for updates and deletes.</p></section>
+<section><h2>4. Aggregate functions and joins</h2><ul><li>COUNT, SUM, AVG, MIN and MAX</li><li>GROUP BY and HAVING</li><li>INNER JOIN, LEFT JOIN, RIGHT JOIN and FULL OUTER JOIN (support varies)</li><li>Self joins and cross joins</li></ul><pre><code>SELECT department, COUNT(*) AS student_count
+FROM Students
+GROUP BY department
+HAVING COUNT(*) &gt; 1;</code></pre></section>
+<section><h2>5. Subqueries and advanced SQL</h2><ul><li>Scalar, multi-row and correlated subqueries</li><li>EXISTS, UNION, UNION ALL and set operations</li><li>Common table expressions (WITH)</li><li>Window functions: ROW_NUMBER, RANK, DENSE_RANK and aggregates OVER()</li><li>Views, indexes, stored procedures and triggers (syntax varies by DBMS)</li></ul></section>
+<section><h2>6. Database design and transactions</h2><ul><li>ER diagrams, entities, attributes and relationships</li><li>Normalization: 1NF, 2NF, 3NF and BCNF</li><li>Transactions and ACID properties</li><li>COMMIT, ROLLBACK and SAVEPOINT</li><li>Indexes, query plans, backups and access control</li></ul></section>
+<section><h2>7. Practice tasks</h2><ol><li>Create Students, Courses and Enrollments tables.</li><li>Query students by department and age.</li><li>Find average marks per course.</li><li>Join students with their enrolled courses.</li><li>Use a subquery to find above-average marks.</li></ol><p>SQL syntax differs slightly between MySQL, PostgreSQL, SQLite, SQL Server and Oracle. Learn the dialect used in your lab.</p></section></main><footer>Independent student learning resource · KITS CSE Student Hub</footer></body></html>
