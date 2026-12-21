@@ -8,90 +8,34 @@
 <meta name="description" content="A student-created learning resource hub for KITS CSE students.">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: Arial, sans-serif;
-  background: #f5f7fb;
-  color: #172033;
-}
-header {
-  background: #10264b;
-  color: white;
-  padding: 22px 7%;
-}
-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-.logo { font-size: 23px; font-weight: bold; }
-nav a {
-  color: white;
-  text-decoration: none;
-  margin-left: 15px;
-  font-size: 14px;
-}
-.hero {
-  background: linear-gradient(120deg,#10264b,#245c9e);
-  color: white;
-  padding: 75px 7%;
-}
-.hero h1 { font-size: 38px; margin-bottom: 15px; }
-.hero p { line-height: 1.7; max-width: 550px; }
-.hero button {
-  margin-top: 25px;
-  padding: 13px 23px;
-  background: white;
-  color: #10264b;
-  border: 0;
-  border-radius: 7px;
-  font-weight: bold;
-}
-section { padding: 45px 7%; }
-.section-title { margin-bottom: 25px; }
-.section-title h2 { font-size: 26px; }
-.section-title p { color: #667085; margin-top: 8px; }
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
-  gap: 18px;
-}
-.card {
-  background: white;
-  padding: 24px;
-  border-radius: 12px;
-  border: 1px solid #e5eaf2;
-}
-.card .symbol { font-size: 30px; }
-.card h3 { margin: 15px 0 9px; }
-.card p { color: #667085; line-height: 1.5; font-size: 14px; }
-.card a {
-  display: inline-block;
-  margin-top: 17px;
-  color: #1764b0;
-  text-decoration: none;
-  font-weight: bold;
-}
-.notice {
-  background: white;
-  padding: 22px;
-  border-left: 4px solid #2874c8;
-  border-radius: 8px;
-  line-height: 1.7;
-}
-footer {
-  background: #10264b;
-  color: white;
-  text-align: center;
-  padding: 28px 15px;
-  line-height: 1.8;
-  font-size: 13px;
-}
-@media(max-width:600px) {
-  .hero h1 { font-size: 30px; }
-  nav a { margin-left: 0; margin-right: 10px; }
-}
+html { scroll-behavior: smooth; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6fb; color: #182238; }
+header { background: #10172b; color: white; padding: 20px 7%; box-shadow: 0 5px 24px #10172b22; }
+nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px; }
+.logo { font-size:23px; font-weight:800; letter-spacing:.5px; color:#8be9df; }
+nav a { color:#e6edf8; text-decoration:none; margin-left:17px; font-size:14px; font-weight:600; transition:color .2s; }
+nav a:hover { color:#8be9df; }
+.hero { background:linear-gradient(130deg,#111a35 0%,#263d70 55%,#087f8c 100%); color:white; padding:58px 7% 70px; }
+.hero h1 { font-size:clamp(30px,5vw,46px); margin-bottom:15px; letter-spacing:-.8px; }
+.hero p { line-height:1.75; max-width:600px; color:#e5edf9; }
+.hero button { margin-top:25px; padding:14px 24px; background:#8be9df; color:#102238; border:0; border-radius:9px; font-weight:800; cursor:pointer; box-shadow:0 8px 22px #06172d55; transition:transform .2s, background .2s; }
+.hero button:hover { transform:translateY(-2px); background:#b5fff4; }
+section { padding:52px 7%; }
+section:nth-of-type(even) { background:#edf2fa; }
+.section-title { margin-bottom:26px; }
+.section-title h2 { font-size:28px; color:#17264a; }
+.section-title p { color:#68758d; margin-top:8px; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:20px; }
+.card { background:white; padding:25px; border-radius:16px; border:1px solid #e3e9f3; box-shadow:0 8px 25px #14264a0b; transition:transform .22s,box-shadow .22s,border-color .22s; }
+.card:hover { transform:translateY(-5px); box-shadow:0 16px 34px #14264a18; border-color:#8be9df; }
+.card .symbol { font-size:32px; }
+.card h3 { margin:15px 0 9px; color:#1b2d52; }
+.card p { color:#66738b; line-height:1.6; font-size:14px; }
+.card a { display:inline-block; margin-top:17px; color:#087f8c; text-decoration:none; font-weight:800; }
+.card a:hover { color:#5b4bd8; }
+.notice { background:white; padding:24px; border-left:5px solid #12a89d; border-radius:12px; line-height:1.7; box-shadow:0 8px 25px #14264a0b; }
+footer { background:#10172b; color:#dbe6f5; text-align:center; padding:30px 15px; line-height:1.9; font-size:13px; }
+@media(max-width:600px) { .hero { padding:40px 6%; } .hero h1 { font-size:30px; } nav a { margin-left:0; margin-right:10px; } section { padding:40px 6%; } }
 </style>
 </head>
 
