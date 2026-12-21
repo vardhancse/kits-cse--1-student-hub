@@ -2,7 +2,7 @@
    Answers are predefined in this file; no API key or backend is needed. */
 (() => {
   const style=document.createElement("style");
-  style.textContent=\`
+  style.textContent=`
     #kits-ai-launcher{position:fixed;right:22px;bottom:22px;z-index:9998;border:0;border-radius:999px;padding:19px 25px;background:linear-gradient(135deg,#2563eb,#087f8c);color:#fff;font:800 18px 'Segoe UI',sans-serif;box-shadow:0 10px 30px #10254b44;cursor:pointer}
     #kits-ai-panel{position:fixed;right:22px;bottom:100px;z-index:9999;width:min(440px,calc(100vw - 28px));height:min(660px,calc(100dvh - 125px));display:none;flex-direction:column;background:#fff;border:1px solid #dbe5f2;border-radius:19px;box-shadow:0 18px 60px #0b1c3b35;overflow:hidden;font-family:'Segoe UI',Arial,sans-serif;color:#182238}
     #kits-ai-panel.kits-open{display:flex}
@@ -21,18 +21,18 @@
     #kits-ai-send{border:0;border-radius:11px;background:#087f8c;color:white;padding:0 19px;font-size:15px;font-weight:800;cursor:pointer}
     .kits-chat-note{font-size:11px;color:#7a879b;text-align:center;padding:0 10px 9px;background:#fff}
     @media(max-width:480px){#kits-ai-launcher{right:14px;bottom:14px}#kits-ai-panel{right:8px;bottom:76px;width:calc(100vw - 16px);height:calc(100dvh - 94px)}}
-  \`;
+  `;
   document.head.appendChild(style);
   const launcher=document.createElement("button");
   launcher.id="kits-ai-launcher";launcher.type="button";launcher.textContent="✦ Ask Radhima";
   launcher.setAttribute("aria-label","Ask Radhima");
   const panel=document.createElement("section");
   panel.id="kits-ai-panel";panel.setAttribute("aria-label","Radhima student help chatbot");
-  panel.innerHTML=\`
+  panel.innerHTML=`
     <div class="kits-chat-head"><div class="kits-chat-avatar">✦</div><div><div class="kits-chat-title">Radhima</div><div class="kits-chat-sub">KITS CSE Student Assistant</div></div><button id="kits-ai-close" type="button" aria-label="Close chat">×</button></div>
     <div id="kits-ai-messages" aria-live="polite"><div class="kits-msg bot">Hi! I'm Radhima, your KITS CSE study helper. I can explain beginner concepts in simple steps, share small code examples and help you explore Semester 1 subjects. What shall we learn today?</div><div class="kits-quick"><button type="button">Computer basics</button><button type="button">C programming basics</button><button type="button">Python basics</button><button type="button">Semester 1 subjects</button><button type="button">Study notes</button><button type="button">DSA basics</button></div></div>
     <form class="kits-chat-form" id="kits-ai-form"><input id="kits-ai-input" type="text" maxlength="700" placeholder="Ask Radhima anything..." autocomplete="off" aria-label="Your question"><button id="kits-ai-send" type="submit">Send</button></form>
-    <div class="kits-chat-note">Radhima uses a built-in beginner FAQ library • Answers are predefined</div>\`;
+    <div class="kits-chat-note">Radhima uses a built-in beginner FAQ library • Answers are predefined</div>`;
   document.body.append(launcher,panel);
   const messages=panel.querySelector("#kits-ai-messages"),input=panel.querySelector("#kits-ai-input");
   function add(text,who){const el=document.createElement("div");el.className="kits-msg "+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;}
