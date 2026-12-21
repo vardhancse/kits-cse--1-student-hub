@@ -16,7 +16,7 @@
     .kits-msg.user{align-self:flex-end;background:#dceafe;color:#12346a;border-bottom-right-radius:4px}
     .kits-quick{display:flex;flex-wrap:wrap;gap:7px;margin-top:3px}
     .kits-quick button{border:1px solid #b9d4ef;background:#fff;color:#14528a;border-radius:20px;padding:9px 12px;font-size:13px;cursor:pointer}
-    .kits-chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid #e5ebf4;background:white}
+    .kits-chat-form{display:flex;gap:7px;padding:12px;border-top:1px solid #e5ebf4;background:white;align-items:center}.kits-voice-btn{border:1px solid #cbd8e8;border-radius:10px;background:#f5f8fc;color:#173b64;padding:11px 10px;font-size:16px;cursor:pointer;white-space:nowrap}.kits-voice-btn[aria-pressed="true"]{background:#d9f5ef;border-color:#72cbb7;color:#075b50}.kits-voice-btn:disabled{opacity:.45;cursor:not-allowed}
     #kits-ai-input{min-width:0;flex:1;border:1px solid #d8e1ee;border-radius:11px;padding:14px;font:15px 'Segoe UI',sans-serif;outline:none}
     #kits-ai-send{border:0;border-radius:11px;background:#087f8c;color:white;padding:0 19px;font-size:15px;font-weight:800;cursor:pointer}
     .kits-chat-note{font-size:11px;color:#7a879b;text-align:center;padding:0 10px 9px;background:#fff}
@@ -31,8 +31,8 @@
   panel.innerHTML=`
     <div class="kits-chat-head"><div class="kits-chat-avatar">✦</div><div><div class="kits-chat-title">Radhima</div><div class="kits-chat-sub">KITS CSE Student Assistant</div></div><button id="kits-ai-close" type="button" aria-label="Close chat">×</button></div>
     <div id="kits-ai-messages" aria-live="polite"><div class="kits-msg bot">Hi! I'm Radhima, your KITS CSE study helper. I can explain beginner concepts in simple steps, share small code examples and help you explore Semester 1 subjects. What shall we learn today?</div><div class="kits-quick"><button type="button">Computer basics</button><button type="button">C programming basics</button><button type="button">Python basics</button><button type="button">Semester 1 subjects</button><button type="button">Study notes</button><button type="button">DSA basics</button></div></div>
-    <form class="kits-chat-form" id="kits-ai-form"><input id="kits-ai-input" type="text" maxlength="700" placeholder="Ask Radhima anything..." autocomplete="off" aria-label="Your question"><button id="kits-ai-send" type="submit">Send</button></form>
-    <div class="kits-chat-note">Radhima uses a built-in beginner FAQ library • Answers are predefined</div>`;
+    <form class="kits-chat-form" id="kits-ai-form"><button class="kits-voice-btn" id="kits-ai-mic" type="button" aria-label="Speak your question" title="Speak your question">🎙️</button><input id="kits-ai-input" type="text" maxlength="700" placeholder="Type or tap mic..." autocomplete="off" aria-label="Your question"><button id="kits-ai-send" type="submit">Send</button></form><div style="display:flex;justify-content:center;gap:8px;padding:0 10px 8px;background:#fff"><button class="kits-voice-btn" id="kits-ai-voice" type="button" aria-pressed="false">🔊 Voice replies: Off</button></div>
+    <div class="kits-chat-note">Voice features depend on browser support and microphone permission • Answers are predefined</div>`;
   if (!launcher.isConnected) document.body.appendChild(launcher);
   document.body.appendChild(panel);
   const messages=panel.querySelector("#kits-ai-messages"),input=panel.querySelector("#kits-ai-input");
@@ -44,6 +44,20 @@
     if(/your name|who are you|radhima/.test(q))return "I'm Radhima, the study assistant built into the KITS CSE Student Hub. I use a curated offline knowledge library, so I can explain many topics but I am not a live, all-knowing AI model.";
     if(/what can you do|help|topics|capabilit/.test(q))return "I can explain computer fundamentals, C, C++, Python, Java, JavaScript, HTML, CSS, SQL, DSA, databases, operating systems, networking, cybersecurity basics, AI/ML, cloud, software engineering, maths and science fundamentals. I can also help with Semester 1 topics, project ideas, study methods, resumes and interview preparation. Ask a specific question for a clearer answer.";
     if(/^(thanks|thank you|thx)\b/.test(q))return "You're welcome! Keep asking questions and learning step by step. 😊";
+
+    if(/how are you|how r u|how's it going|how are things/.test(q))return "I'm doing well, thanks for asking! 😊 How are things going with you?";
+    if(/what are you doing|what's up|whats up/.test(q))return "I'm here chatting with you and ready to help. What's happening today?";
+    if(/good night|goodnight/.test(q))return "Good night! Rest well, and have a fresh start tomorrow. 🌙";
+    if(/i am bored|i'm bored|feeling bored|bored now/.test(q))return "Let's make the moment interesting! We could talk about technology, play a quick riddle, discuss hobbies or plan something creative. What sounds fun?";
+    if(/i am happy|i'm happy|feeling happy|good mood/.test(q))return "That's lovely to hear! 😊 What's made your day good?";
+    if(/i am sad|i'm sad|feeling sad|upset|bad day/.test(q))return "I'm sorry things feel difficult right now. If you want, tell me what's going on. I can listen and help you think it through without judging.";
+    if(/i am stressed|i'm stressed|stress|overwhelmed/.test(q))return "That sounds like a lot to handle. Pause for a moment, take a few calm breaths, and choose one small next step. If you want, tell me what's stressing you.";
+    if(/tell me a joke|make me laugh|joke/.test(q))return "Why did the programmer quit their job? Because they didn't get arrays! 😄";
+    if(/tell me a story|short story|story please/.test(q))return "A student planted a seed and checked it every hour. Nothing seemed to happen, but they kept caring for it. Weeks later, a green shoot appeared. The lesson: progress can be happening before you can see it. 🌱";
+    if(/motivat|inspire me|encourage me/.test(q))return "You don't need to master everything today. Learn one concept, practise it, and repeat tomorrow. Small consistent steps build real skills.";
+    if(/can we talk|talk to me|chat with me|let's chat|lets chat/.test(q))return "Of course! We can have a casual conversation. How was your day—college, studies, or something interesting?";
+    if(/who made you|who created you|are you human|are you real/.test(q))return "I'm Radhima, a chatbot feature created for this student hub. I'm software, not a human, but I can chat and help with questions.";
+    if(/bye|see you|talk later|gotta go/.test(q))return "See you later! Take care, and good luck with whatever you're working on. 👋";
     if(/computer|computing|input output|ipo cycle/.test(q))return "A computer is an electronic system that accepts input, processes it according to instructions, stores data and produces output. The basic cycle is Input → Processing → Output, with storage used to keep data. Main components include the CPU, memory, storage and input/output devices.";
     if(/\bhardware\b/.test(q))return "Hardware is the physical equipment in a computer: CPU, motherboard, RAM, SSD, keyboard, mouse, monitor and network card. Hardware needs software instructions to perform useful tasks.";
     if(/\bsoftware\b/.test(q))return "Software is the set of programs and data that tells hardware what to do. System software includes operating systems and device drivers; application software includes browsers, editors and games.";
@@ -122,8 +136,41 @@
     if(/about|owner|created|vardhan|college/.test(q))return "This is an independent, student-created KITS CSE Student Hub project. It is an unofficial student resource website and is not the official KITS college website.";
     return "I don't have a reliable prepared answer for that exact question yet. Try asking in a more specific way—for example, 'Explain pointers in C', 'What is DNS?', 'Difference between RAM and ROM', 'What is machine learning?' or 'How does a database JOIN work?'. I'm an offline FAQ assistant, so I cannot answer every open-ended or current-events question. Please verify important or time-sensitive information with an authoritative source.";
   }
+
+  const mic=panel.querySelector("#kits-ai-mic"),voice=panel.querySelector("#kits-ai-voice");
+  let speakReplies=false,recognition=null,listening=false;
+  const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+  function speak(text){
+    if(!speakReplies||!("speechSynthesis" in window))return;
+    window.speechSynthesis.cancel();
+    const utterance=new SpeechSynthesisUtterance(text);
+    utterance.lang="en-IN";
+    utterance.rate=1;
+    window.speechSynthesis.speak(utterance);
+  }
+  voice.addEventListener("click",()=>{
+    speakReplies=!speakReplies;
+    voice.setAttribute("aria-pressed",String(speakReplies));
+    voice.textContent=speakReplies?"🔊 Voice replies: On":"🔊 Voice replies: Off";
+    if(!speakReplies&&"speechSynthesis" in window)window.speechSynthesis.cancel();
+    else speak("Voice replies are now on.");
+  });
+  if(!SpeechRecognition){
+    mic.title="Voice input is not supported in this browser. You can type your question.";
+    mic.addEventListener("click",()=>add("Voice typing is not supported in this browser. Try an updated Chrome browser, or type your question.", "bot"));
+  }else{
+    recognition=new SpeechRecognition();
+    recognition.lang="en-IN";
+    recognition.interimResults=false;
+    recognition.continuous=false;
+    recognition.onstart=()=>{listening=true;mic.textContent="⏹️";mic.setAttribute("aria-pressed","true");mic.title="Listening… tap to stop";};
+    recognition.onresult=e=>{const spoken=e.results[0][0].transcript;input.value=spoken;input.focus();};
+    recognition.onerror=e=>{add(e.error==="not-allowed"?"Microphone permission was blocked. Allow microphone access in your browser settings, then try again.":"I couldn't hear that clearly. Please try again or type your question.","bot");};
+    recognition.onend=()=>{listening=false;mic.textContent="🎙️";mic.setAttribute("aria-pressed","false");mic.title="Speak your question";};
+    mic.addEventListener("click",()=>{if(listening)recognition.stop();else{try{recognition.start();}catch(err){add("Voice input is busy. Please wait a moment and try again.","bot");}}});
+  }
   launcher.addEventListener("click",()=>{panel.classList.add("kits-open");launcher.style.display="none";input.focus();});
   panel.querySelector("#kits-ai-close").addEventListener("click",()=>{panel.classList.remove("kits-open");launcher.style.display="block";});
   panel.querySelectorAll(".kits-quick button").forEach(b=>b.addEventListener("click",()=>{input.value=b.textContent;panel.querySelector("#kits-ai-form").requestSubmit();}));
-  panel.querySelector("#kits-ai-form").addEventListener("submit",e=>{e.preventDefault();const q=input.value.trim();if(!q)return;add(q,"user");input.value="";add(answer(q),"bot");});
+  panel.querySelector("#kits-ai-form").addEventListener("submit",e=>{e.preventDefault();const q=input.value.trim();if(!q)return;add(q,"user");input.value="";const reply=answer(q);add(reply,"bot");speak(reply);});
 })();
