@@ -23,7 +23,7 @@
     @media(max-width:480px){#kits-ai-launcher{right:14px;bottom:14px}#kits-ai-panel{right:8px;bottom:76px;width:calc(100vw - 16px);height:calc(100dvh - 94px)}}
   `;
   document.head.appendChild(style);
-  const launcher=document.createElement("button");
+  const launcher=document.getElementById("kits-ai-launcher") || document.createElement("button");
   launcher.id="kits-ai-launcher";launcher.type="button";launcher.textContent="✦ Ask Radhima";
   launcher.setAttribute("aria-label","Ask Radhima");
   const panel=document.createElement("section");
@@ -33,7 +33,8 @@
     <div id="kits-ai-messages" aria-live="polite"><div class="kits-msg bot">Hi! I'm Radhima, your KITS CSE study helper. I can explain beginner concepts in simple steps, share small code examples and help you explore Semester 1 subjects. What shall we learn today?</div><div class="kits-quick"><button type="button">Computer basics</button><button type="button">C programming basics</button><button type="button">Python basics</button><button type="button">Semester 1 subjects</button><button type="button">Study notes</button><button type="button">DSA basics</button></div></div>
     <form class="kits-chat-form" id="kits-ai-form"><input id="kits-ai-input" type="text" maxlength="700" placeholder="Ask Radhima anything..." autocomplete="off" aria-label="Your question"><button id="kits-ai-send" type="submit">Send</button></form>
     <div class="kits-chat-note">Radhima uses a built-in beginner FAQ library • Answers are predefined</div>`;
-  document.body.append(launcher,panel);
+  if (!launcher.isConnected) document.body.appendChild(launcher);
+  document.body.appendChild(panel);
   const messages=panel.querySelector("#kits-ai-messages"),input=panel.querySelector("#kits-ai-input");
   function add(text,who){const el=document.createElement("div");el.className="kits-msg "+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;}
   function answer(raw){
