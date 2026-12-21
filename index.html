@@ -1,235 +1,75 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101c35">
 <title>KITS CSE Student Hub</title>
 <meta name="description" content="A student-created learning resource hub for KITS CSE students.">
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: Arial, sans-serif;
-  background: #f5f7fb;
-  color: #172033;
-}
-header {
-  background: #10264b;
-  color: white;
-  padding: 22px 7%;
-}
-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-.logo { font-size: 23px; font-weight: bold; }
-nav a {
-  color: white;
-  text-decoration: none;
-  margin-left: 15px;
-  font-size: 14px;
-}
-.hero {
-  background: linear-gradient(120deg,#10264b,#245c9e);
-  color: white;
-  padding: 75px 7%;
-}
-.hero h1 { font-size: 38px; margin-bottom: 15px; }
-.hero p { line-height: 1.7; max-width: 550px; }
-.hero button {
-  margin-top: 25px;
-  padding: 13px 23px;
-  background: white;
-  color: #10264b;
-  border: 0;
-  border-radius: 7px;
-  font-weight: bold;
-}
-section { padding: 45px 7%; }
-.section-title { margin-bottom: 25px; }
-.section-title h2 { font-size: 26px; }
-.section-title p { color: #667085; margin-top: 8px; }
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
-  gap: 18px;
-}
-.card {
-  background: white;
-  padding: 24px;
-  border-radius: 12px;
-  border: 1px solid #e5eaf2;
-}
-.card .symbol { font-size: 30px; }
-.card h3 { margin: 15px 0 9px; }
-.card p { color: #667085; line-height: 1.5; font-size: 14px; }
-.card a {
-  display: inline-block;
-  margin-top: 17px;
-  color: #1764b0;
-  text-decoration: none;
-  font-weight: bold;
-}
-.notice {
-  background: white;
-  padding: 22px;
-  border-left: 4px solid #2874c8;
-  border-radius: 8px;
-  line-height: 1.7;
-}
-footer {
-  background: #10264b;
-  color: white;
-  text-align: center;
-  padding: 28px 15px;
-  line-height: 1.8;
-  font-size: 13px;
-}
-@media(max-width:600px) {
-  .hero h1 { font-size: 30px; }
-  nav a { margin-left: 0; margin-right: 10px; }
-}
+:root{--navy:#101c35;--navy2:#172b4d;--blue:#245b9e;--teal:#20b6aa;--gold:#f2bd63;--ink:#17243a;--muted:#64748b;--paper:#f4f7fb;--line:#e2e8f0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+header{background:var(--navy);color:#fff;padding:18px 7%;position:sticky;top:0;z-index:10;box-shadow:0 8px 25px #0b173026}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.logo{font-size:21px;font-weight:800;letter-spacing:.5px}
+.logo span{color:var(--teal)}
+nav a{color:#e6edf7;text-decoration:none;margin-left:20px;font-size:14px;font-weight:600}
+nav a:hover{color:var(--gold)}
+.hero{background:radial-gradient(circle at 90% 10%,#2b6594 0,transparent 32%),linear-gradient(125deg,var(--navy),var(--navy2) 62%,#214c77);color:#fff;padding:36px 7% 70px}
+.hero-inner{max-width:1180px;margin:auto}
+.campus{width:100%;max-height:340px;object-fit:cover;border-radius:18px;border:1px solid #ffffff40;box-shadow:0 18px 40px #07132666;margin-bottom:26px}
+.profile{background:#f4f8ff;color:#172b4d;padding:22px;border-radius:16px;margin-bottom:36px;text-align:center;border:1px solid #cbdcf1;max-width:760px;margin-left:auto;margin-right:auto}
+.profile .eyebrow{color:#167e83;font-size:12px;font-weight:800;letter-spacing:1.5px}
+.profile h2{margin:7px 0;color:#172b4d}
+.profile p{margin:3px 0;color:#475569}
+.hero-copy{max-width:720px}
+.hero h1{font-size:clamp(32px,5vw,48px);line-height:1.12;margin-bottom:14px;letter-spacing:-1px}
+.hero-copy p{color:#dce8f7;max-width:620px}
+.primary-link{display:inline-block;margin-top:24px;padding:12px 20px;border-radius:9px;background:var(--gold);color:#17243a;text-decoration:none;font-weight:800}
+section{padding:54px 7%}
+.section-inner{max-width:1180px;margin:auto}
+.section-title{margin-bottom:25px}
+.section-title h2{font-size:28px;letter-spacing:-.4px}
+.section-title p{color:var(--muted);margin-top:5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#fff;padding:24px;border-radius:15px;border:1px solid var(--line);box-shadow:0 7px 22px #132b4b08;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px #132b4b12}
+.symbol{font-size:28px}
+.card h3{margin:12px 0 7px}
+.card p{color:var(--muted);font-size:14px;line-height:1.6}
+.card a{display:inline-block;margin-top:15px;color:#176b83;text-decoration:none;font-weight:800}
+.card a:hover{text-decoration:underline}
+.notice{background:#fff;padding:23px;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:12px;line-height:1.8;color:#475569}
+footer{background:var(--navy);color:#dce6f4;text-align:center;padding:28px 15px;line-height:1.9;font-size:13px}
+@media(max-width:600px){header{padding:16px 5%}nav{align-items:flex-start}.logo{font-size:19px}nav a{margin:0 14px 0 0;display:inline-block}.hero{padding:24px 5% 50px}section{padding:42px 5%}.profile{padding:18px}}
 </style>
 </head>
-
-<header>
-  <nav>
-    <div class="logo">KITS CSE HUB</div>
-    <div>
-      <a href="#home">Home</a>
-      <a href="#resources">Resources</a>
-      <a href="#about">About</a>
-    </div>
-  </nav>
-</header>
-
-<div class="hero" id="home">
-  <img src="images/IMG-20261220-WA0006~2.jpg"
-alt="KITS College Campus"
-style="width:100%; max-height:350px; object-fit:cover; border-radius:12px; margin-bottom:25px;">
-
-<div style="background:#eaf1ff; color:#172554; padding:22px; border-radius:12px; margin-bottom:25px; text-align:center; border:1px solid #c7d7f5;">
-
-    <p style="color:#1d4ed8; font-weight:bold; margin-bottom:10px;">
-        STUDENT-CREATED PROJECT
-    </p>
-
-    <h2 style="color:#172554; margin:8px 0;">
-        Created by Vardhan M.
-    </h2>
-
-    <p style="color:#334155; margin:5px 0;">
-        CSE – 1st Year Student
-    </p>
-
-    <p style="color:#334155; margin:5px 0;">
-        KITS, Guntur
-    </p>
-
-    <p style="color:#475569; margin:15px 0 5px;">
-        Under the guidance of
-    </p>
-
-    <h3 style="color:#172554; margin:5px 0;">
-        T. Ashok
-    </h3>
-
-    <p style="color:#334155; margin:5px 0;">
-        Faculty, KITS Guntur
-    </p>
-
+<body>
+<header><nav><div class="logo">KITS CSE <span>HUB</span></div><div><a href="#home">Home</a><a href="#resources">Resources</a><a href="#about">About</a></div></nav></header>
+<main>
+<div class="hero" id="home"><div class="hero-inner">
+<img class="campus" src="images/IMG-20261220-WA0006~2.jpg" alt="KITS College Campus">
+<div class="profile">
+<p class="eyebrow">STUDENT-CREATED PROJECT</p>
+<h2>Created by Vardhan M.</h2>
+<p>CSE – 1st Year Student</p><p>KITS, Guntur</p>
+<p style="margin-top:13px">Under the guidance of</p><h3 style="color:#172b4d;margin:3px 0">T. Ashok</h3><p>Faculty, KITS Guntur</p>
 </div>
- 
-
-<h1>Your CSE Learning Hub</h1>
-  <p>
-    One place for learning resources, notes, lab programs,
-    previous papers and placement preparation.
-    Learn, practise and grow together.
-  </p>
-  <button onclick="document.getElementById('resources').scrollIntoView({behavior:'smooth'})">
-    Explore Resources
-  </button>
-</div>
-
-<section id="resources">
-  <div class="section-title">
-    <h2>Learning Resources</h2>
-    <p>Find the materials you need for your CSE journey.</p>
-  </div>
-
-  <div class="cards">
-    <div class="card">
-      <div class="symbol">📚</div>
-      <h3>Study Notes</h3>
-      <p>Subject-wise notes and study materials.</p>
-     <a href="study-notes.html">Explore →</a>
-    </div>
-
-    <div class="card">
-      <div class="symbol">📝</div>
-      <h3>Previous Papers</h3>
-      <p>Previous examination question papers.</p>
-      <a href="#">Explore →</a>
-    </div>
-
-    <div class="card">
-      <div class="symbol">💻</div>
-      <h3>Lab Programs</h3>
-      <p>Programming practice and lab resources.</p>
-      <a href="#">Explore →</a>
-    </div>
-
-    <div class="card">
-      <div class="symbol">📢</div>
-      <h3>Announcements</h3>
-      <p>Important academic updates and notices.</p>
-      <a href="#">Explore →</a>
-    </div>
-
-    <div class="card">
-  <div class="symbol">📖</div>
-  <h3>Syllabus</h3>
-  <p>Subjects and semester-wise syllabus.</p>
-  <a href="CS_GATE2027_Syllabus.pdf" target="_blank">
-    GATE CSE 2027 Syllabus →
-  </a>
-    </div>
-
-    <div class="card">
-  <div class="symbol">🚀</div>
-  <h3>Placement Preparation</h3>
-  <p>Technical learning and interview resources.</p>
-  <a href="CSE_Placement_Preparation_Skills_Guide.pdf" target="_blank">
-    Explore →
-  </a>
-</div>
-  </div>
-</section>
-
-<section id="about">
-  <div class="section-title">
-    <h2>About This Hub</h2>
-  </div>
-  <div class="notice">
-    A student-created resource platform for learning and
-    sharing academic materials. This is an independent,
-    unofficial student project and is not an official
-    KITS college website.
-  </div>
-</section>
-
-<footer>
-  <p>KITS CSE Student Hub</p>
-  <p>Created and managed by Vardhan</p>
-  <p>Independent student project · 2026</p>
-</footer>
-
-</body>
-</html>
-<a href="resources/CS_GATE2027_Syllabus.pdf" target="_blank">
-  GATE CSE 2027 Syllabus
-</a>
+<div class="hero-copy"><h1>Your CSE Learning Hub</h1><p>One place for learning resources, notes, lab programs, previous papers and placement preparation. Learn, practise and grow together.</p><a class="primary-link" href="#resources">Explore Resources&nbsp; →</a></div>
+</div></div>
+<section id="resources"><div class="section-inner">
+<div class="section-title"><h2>Learning Resources</h2><p>Find the materials you need for your CSE journey.</p></div>
+<div class="cards">
+<div class="card"><div class="symbol">📚</div><h3>Study Notes</h3><p>Subject-wise notes and study materials.</p><a href="study-notes.html">Explore →</a></div>
+<div class="card"><div class="symbol">📝</div><h3>Previous Papers</h3><p>Previous examination question papers.</p><a href="#">Explore →</a></div>
+<div class="card"><div class="symbol">💻</div><h3>Lab Programs</h3><p>Programming practice and lab resources.</p><a href="#">Explore →</a></div>
+<div class="card"><div class="symbol">📢</div><h3>Announcements</h3><p>Important academic updates and notices.</p><a href="#">Explore →</a></div>
+<div class="card"><div class="symbol">📖</div><h3>Syllabus</h3><p>Subjects and semester-wise syllabus.</p><a href="CS_GATE2027_Syllabus.pdf" target="_blank" rel="noopener">GATE CSE 2027 Syllabus →</a></div>
+<div class="card"><div class="symbol">🚀</div><h3>Placement Preparation</h3><p>Technical learning and interview resources.</p><a href="CSE_Placement_Preparation_Skills_Guide.pdf" target="_blank" rel="noopener">Explore →</a></div>
+</div></div></section>
+<section id="about"><div class="section-inner"><div class="section-title"><h2>About This Hub</h2></div><div class="notice">A student-created resource platform for learning and sharing academic materials. This is an independent, unofficial student project and is not an official KITS college website.</div></div></section>
+</main>
+<footer><p>KITS CSE Student Hub</p><p>Created and managed by Vardhan</p><p>Independent student project · 2026</p></footer>
+</body></html>
