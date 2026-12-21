@@ -1,98 +1,57 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Study Notes | KITS CSE Student Hub</title>
+<meta name="theme-color" content="#101c35">
+<title>Study Materials | KITS CSE Student Hub</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f3f6fc;
-  color: #172554;
-}
-header {
-  background: #142d5c;
-  color: white;
-  text-align: center;
-  padding: 30px 15px;
-}
-main {
-  max-width: 850px;
-  margin: 25px auto;
-  padding: 15px;
-}
-.card {
-  background: white;
-  margin: 15px 0;
-  padding: 22px;
-  border-radius: 12px;
-  box-shadow: 0 3px 12px #00000012;
-}
-.card h2 { margin-top: 0; }
-a {
-  display: inline-block;
-  background: #1764c0;
-  color: white;
-  padding: 10px 16px;
-  border-radius: 7px;
-  text-decoration: none;
-}
-footer {
-  text-align: center;
-  padding: 20px;
-  color: #64748b;
-}
+:root{--navy:#101c35;--navy2:#172b4d;--teal:#20b6aa;--gold:#f2bd63;--ink:#17243a;--muted:#64748b;--paper:#f4f7fb;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:32px 6% 36px}
+.top{max-width:1050px;margin:auto}header a{color:#cde5f1;text-decoration:none;font-weight:700;font-size:14px}header h1{margin:20px 0 4px;font-size:clamp(27px,5vw,38px)}header p{color:#dce8f7;margin:3px 0}
+main{max-width:1050px;margin:28px auto;padding:0 18px 45px}
+.active{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#e7f7f5;border:1px solid #bce9e2;border-radius:13px;padding:15px 18px;margin-bottom:22px}
+.active strong{color:#116d6a}.active small{color:#55717b}
+.search-wrap{margin:18px 0 24px}.search-wrap label{display:block;font-weight:800;margin-bottom:8px}.search{width:100%;padding:14px 15px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font-size:16px;outline:none}.search:focus{border-color:var(--teal);box-shadow:0 0 0 3px #20b6aa25}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.subject{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 6px 18px #132b4b08}
+.subject h2{font-size:19px;margin:0 0 6px}.subject p{font-size:13px;color:var(--muted);margin:0 0 14px}
+.subject button{background:var(--navy2);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}
+.subject button:hover{background:#245b9e}
+.topics{display:none;margin-top:15px;padding-top:13px;border-top:1px solid var(--line)}.topics.open{display:block}.topics h3{font-size:13px;color:#167e83;margin-bottom:8px}.topics ul{padding-left:19px;color:#475569;font-size:14px}.topics li{margin:5px 0}
+.empty{display:none;background:#fff;border:1px dashed #cbd5e1;border-radius:12px;padding:22px;text-align:center;color:var(--muted)}
+footer{text-align:center;padding:22px;color:var(--muted);font-size:13px}footer a{display:inline-block;margin-top:8px;color:#176b83;text-decoration:none;font-weight:800}
+@media(max-width:600px){header{padding:25px 5%}main{padding:0 14px 35px}}
 </style>
 </head>
 <body>
-
-<header>
-<h1>Programming Study Notes</h1>
-<p>KITS CSE Student Hub</p>
-<p>From Beginner to Advanced</p>
-</header>
-
+<header><div class="top"><a href="index.html">← Back to Home</a><h1>Study Materials</h1><p>KITS CSE Student Hub · Subject-wise resource centre</p></div></header>
 <main>
-<div class="card">
-<h2>C Programming</h2>
-<p>Learn C from fundamentals to pointers, memory management and advanced concepts.</p>
-<a href="notes/c-programming.html">Explore C Notes →</a>
+<div class="active"><div><strong>Currently active: Semester 1</strong><br><small>Only the selected semester is displayed here.</small></div><span aria-label="Active semester">SEM 01</span></div>
+<div class="search-wrap"><label for="topicSearch">Search subjects or topics</label><input class="search" id="topicSearch" type="search" placeholder="Try: loops, functions, OOP, SQL joins..." autocomplete="off"></div>
+<div class="grid" id="subjectGrid">
+<article class="subject" data-search="c programming basics variables data types operators conditional statements loops arrays functions pointers strings"><h2>C Programming</h2><p>Programming fundamentals and problem-solving.</p><button type="button" aria-expanded="false">View topics</button><div class="topics"><h3>TOPICS</h3><ul><li>Introduction, structure and compilation</li><li>Variables, data types and operators</li><li>Input and output</li><li>Decision making and loops</li><li>Arrays and strings</li><li>Functions and pointers</li></ul></div></article>
+<article class="subject" data-search="python basics syntax variables data types conditions loops functions lists dictionaries oop"><h2>Python</h2><p>Core Python concepts and programming practice.</p><button type="button" aria-expanded="false">View topics</button><div class="topics"><h3>TOPICS</h3><ul><li>Python setup, syntax and variables</li><li>Data types and operators</li><li>Conditions and loops</li><li>Functions and modules</li><li>Lists, tuples, sets and dictionaries</li><li>Object-oriented programming</li></ul></div></article>
+<article class="subject" data-search="java basics syntax variables data types conditions loops methods classes objects inheritance polymorphism"><h2>Java</h2><p>Java fundamentals and object-oriented concepts.</p><button type="button" aria-expanded="false">View topics</button><div class="topics"><h3>TOPICS</h3><ul><li>Java setup, syntax and data types</li><li>Operators, conditions and loops</li><li>Methods, classes and objects</li><li>Constructors and encapsulation</li><li>Inheritance and polymorphism</li><li>Exception handling</li></ul></div></article>
+<article class="subject" data-search="sql database queries select insert update delete where joins group by subqueries"><h2>SQL</h2><p>Database concepts and query practice.</p><button type="button" aria-expanded="false">View topics</button><div class="topics"><h3>TOPICS</h3><ul><li>Database and relational concepts</li><li>SELECT, INSERT, UPDATE and DELETE</li><li>WHERE, ORDER BY and constraints</li><li>Aggregate functions and GROUP BY</li><li>Joins and subqueries</li><li>Normalization basics</li></ul></div></article>
+<article class="subject" data-search="data structures algorithms dsa arrays linked lists stacks queues trees graphs sorting searching recursion complexity"><h2>Data Structures &amp; Algorithms</h2><p>Core data structures and problem-solving concepts.</p><button type="button" aria-expanded="false">View topics</button><div class="topics"><h3>TOPICS</h3><ul><li>Algorithm basics and complexity</li><li>Arrays and linked lists</li><li>Stacks and queues</li><li>Searching and sorting</li><li>Trees and graphs</li><li>Recursion fundamentals</li></ul></div></article>
 </div>
-
-<div class="card">
-<h2>Python</h2>
-<p>Learn Python basics, functions, OOP, modules and advanced programming.</p>
-<a href="notes/python.html">Explore Python Notes →</a>
-</div>
-
-<div class="card">
-<h2>Java</h2>
-<p>Learn Java fundamentals, object-oriented programming and advanced concepts.</p>
-<a href="notes/java.html">Explore Java Notes →</a>
-</div>
-
-<div class="card">
-<h2>SQL</h2>
-<p>Learn databases, queries, joins, subqueries and advanced SQL.</p>
-<a href="notes/sql.html">Explore SQL Notes →</a>
-</div>
-
-<div class="card">
-<h2>Data Structures and Algorithms</h2>
-<p>Learn problem-solving, data structures, algorithms and complexity analysis.</p>
-<a href="notes/dsa.html">Explore DSA Notes →</a>
-</div>
-
+<div class="empty" id="emptyState">No matching subject or topic found. Try another keyword.</div>
 </main>
-
-<footer>
-<p>Created for KITS CSE Students</p>
-<a href="index.html">Back to Home</a>
-</footer>
-
-</body>
-</html>
-
+<footer>Created for KITS CSE Students<br><a href="index.html">Back to Home</a></footer>
+<script>
+const search=document.getElementById('topicSearch');
+const cards=[...document.querySelectorAll('.subject')];
+const empty=document.getElementById('emptyState');
+search.addEventListener('input',()=>{
+ const q=search.value.trim().toLowerCase();let visible=0;
+ cards.forEach(card=>{const match=(card.dataset.search+' '+card.innerText).toLowerCase().includes(q);card.style.display=match?'block':'none';if(match)visible++;});
+ empty.style.display=visible?'none':'block';
+});
+cards.forEach(card=>{
+ const btn=card.querySelector('button'),topics=card.querySelector('.topics');
+ btn.addEventListener('click',()=>{const open=topics.classList.toggle('open');btn.textContent=open?'Hide topics':'View topics';btn.setAttribute('aria-expanded',String(open));});
+});
+</script>
+</body></html>
