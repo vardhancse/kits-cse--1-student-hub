@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Python Programming | KITS CSE Student Hub</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#172554;line-height:1.65}
+header{background:linear-gradient(120deg,#10264b,#245c9e);color:#fff;padding:30px 7%}
+header a{color:#fff}main{max-width:980px;margin:25px auto;padding:0 18px 35px}
+section,.panel{background:#fff;border:1px solid #e3eaf5;border-radius:12px;padding:20px;margin:16px 0}
+h2{color:#174b86;margin-top:0}h3{color:#245c9e}pre{overflow:auto;background:#101d33;color:#e8f0ff;padding:15px;border-radius:9px}
+code{font-family:Consolas,monospace}.tag{display:inline-block;background:#eaf1ff;color:#174b86;padding:4px 9px;border-radius:20px;margin:3px;font-size:13px}
+a.btn{display:inline-block;background:#1764b0;color:white;padding:9px 14px;border-radius:7px;text-decoration:none}
+li{margin:6px 0}footer{text-align:center;padding:20px;color:#64748b}
+</style></head><body><header><p>KITS CSE STUDENT HUB · STUDY LIBRARY</p><h1>Python Programming</h1><p>Readable syntax, problem solving, automation and object-oriented programming.</p><a href="../study-notes.html">← All Study Notes</a></header><main>
+<section><h2>1. First steps</h2><p>Python is a high-level interpreted language known for readable syntax and a large standard library.</p><pre><code>print("Hello, Python!")
+name = input("Your name: ")
+print("Welcome", name)</code></pre><p>Learn indentation, comments, variables, naming rules, input and output.</p></section>
+<section><h2>2. Data types and operators</h2><ul><li>Numbers: <code>int</code>, <code>float</code>, <code>complex</code>; Boolean; strings</li><li>Collections: list, tuple, set and dictionary</li><li>Arithmetic, comparison, logical, assignment, membership and identity operators</li><li>Type conversion, slicing, formatting and f-strings</li></ul><pre><code>student = {"name": "Asha", "year": 1}
+marks = [82, 91, 76]
+print(f"{student['name']} average: {sum(marks)/len(marks):.1f}")</code></pre></section>
+<section><h2>3. Conditions and loops</h2><ul><li><code>if</code>, <code>elif</code>, <code>else</code></li><li><code>for</code>, <code>while</code>, <code>range()</code></li><li><code>break</code>, <code>continue</code>, <code>pass</code></li><li>Comprehensions and nested loops</li></ul><p>Practice: even/odd, prime test, factorial, Fibonacci sequence and number guessing with safe input validation.</p></section>
+<section><h2>4. Functions and modules</h2><ul><li>Parameters, return values, default and keyword arguments</li><li>*args, **kwargs, scope, lambda and recursion</li><li>Importing modules, creating packages and using <code>pip</code></li><li>Useful standard modules: <code>math</code>, <code>random</code>, <code>datetime</code>, <code>pathlib</code>, <code>json</code></li></ul></section>
+<section><h2>5. Object-oriented programming</h2><ul><li>Classes, objects, constructors and instance attributes</li><li>Encapsulation, inheritance, polymorphism and abstraction</li><li>Class/static methods, properties and special methods</li></ul><pre><code>class Student:
+    def __init__(self, name):
+        self.name = name
+
+    def introduce(self):
+        return f"I am {self.name}"
+
+print(Student("Ravi").introduce())</code></pre></section>
+<section><h2>6. Practical and advanced Python</h2><ul><li>Exceptions: <code>try</code>, <code>except</code>, <code>else</code>, <code>finally</code></li><li>File handling, context managers and JSON</li><li>Iterators, generators, decorators and type hints</li><li>Virtual environments, testing with <code>unittest</code> or <code>pytest</code></li><li>APIs, databases, web development and data analysis (learn each separately)</li></ul></section>
+<section><h2>7. Mini projects</h2><ol><li>Command-line calculator</li><li>Quiz with score tracking</li><li>Contact book using JSON</li><li>Expense tracker using CSV</li><li>Student marks manager with tests</li></ol></section></main><footer>Independent student learning resource · KITS CSE Student Hub</footer></body></html>
