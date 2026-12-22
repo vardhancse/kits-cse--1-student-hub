@@ -1,6 +1,6 @@
 {
-  "version": "1.0",
-  "about": "Curated learning knowledge pack for Radhima. Generated and validated by tools/build_knowledge.py.",
+  "version": "2.0",
+  "about": "Expanded Radhima learning and conversation pack: technical concepts, website guidance, Python, casual conversation and safe general help.",
   "topics": [
     {
       "title": "C programming",
@@ -196,6 +196,291 @@
       "title": "Radhima capabilities",
       "answer": "I can explain many computer science and engineering topics, provide examples, compare concepts, suggest practice problems and help debug code you share. I run as a browser-based knowledge assistant, not a live all-knowing model.",
       "keywords": "radhima help capabilities"
+    },
+    {
+      "title": "Website overview",
+      "answer": "This is the KITS CSE Student Hub, an independent student-created learning resource website. It brings together learning resources, Semester 1 subject information and study support. It is not the official KITS college website.",
+      "keywords": "website student hub overview"
+    },
+    {
+      "title": "Website creator and purpose",
+      "answer": "The website identifies itself as a student-created project by Vardhan M., a first-year CSE student at KITS Guntur. Its purpose is to organise learning resources and help students learn, practise and grow. It is unofficial and not maintained as the college's official site.",
+      "keywords": "creator vardhan purpose about"
+    },
+    {
+      "title": "Website navigation",
+      "answer": "Use the top navigation links: Home returns to the hero section, Semester 1 jumps to the subject cards, Resources opens the learning-resource cards, and About explains the student project.",
+      "keywords": "website navigation menu pages"
+    },
+    {
+      "title": "Website learning resources",
+      "answer": "The Resources section currently includes Study Notes, Previous Papers, Lab Programs, Announcements, Syllabus and Placement Preparation. Some cards may be placeholders until their resources or links are added.",
+      "keywords": "website resources notes papers labs announcements"
+    },
+    {
+      "title": "Website study notes",
+      "answer": "The Study Notes card links to study-notes.html. It is intended to organise notes for C, Python, Java, SQL, DSA and other CSE topics. If a page or file does not open, check that the linked file exists in the GitHub repository with the same spelling and letter case.",
+      "keywords": "study notes website page"
+    },
+    {
+      "title": "Website Semester 1 subjects",
+      "answer": "The Semester 1 section lists Physics, C Programming, AI Lab, DTI, UHV, Mathematics (LAC), BEEE – Electronics and BEER – Electrical. Select a subject card to see its description; subject-specific notes can be added as the site grows.",
+      "keywords": "semester 1 subjects kits"
+    },
+    {
+      "title": "Website syllabus link",
+      "answer": "The Resources section has a syllabus card linking to the GATE CSE 2027 syllabus PDF. This is a GATE syllabus resource, not necessarily the official KITS Semester 1 syllabus. Check the document title before relying on it for college exams.",
+      "keywords": "website syllabus pdf gate"
+    },
+    {
+      "title": "Website placement guide",
+      "answer": "The Placement Preparation card links to a CSE placement preparation PDF. Use it as a study resource alongside your college syllabus and verified placement notices.",
+      "keywords": "website placement preparation guide"
+    },
+    {
+      "title": "Website owner and official status",
+      "answer": "The About section describes the hub as an independent, unofficial student project. It should not be treated as an official college notice source. Confirm exams, holidays, fees and schedules with KITS official channels.",
+      "keywords": "website about official unofficial kits"
+    },
+    {
+      "title": "Website chatbot Radhima",
+      "answer": "Radhima is the chatbot built into the KITS CSE Student Hub. She can answer from a curated offline knowledge pack, help explain technical concepts and chat about common topics. Her answers are not live internet research and may not cover every question.",
+      "keywords": "radhima chatbot website"
+    },
+    {
+      "title": "Website chatbot limitations",
+      "answer": "Radhima's current website version uses prepared knowledge stored in JSON and browser JavaScript matching. It does not learn automatically from conversations, access private accounts, or have ChatGPT-level generative reasoning. New knowledge must be added and published by the site maintainer.",
+      "keywords": "radhima limitations offline ai"
+    },
+    {
+      "title": "Website not loading",
+      "answer": "If the website does not show a recent update, refresh the page, try a private/incognito tab, and allow a short time for GitHub Pages to publish. Check that the changed file was committed to the published branch and that the script or data filename matches exactly.",
+      "keywords": "website not updated github pages refresh"
+    },
+    {
+      "title": "GitHub Pages publishing",
+      "answer": "GitHub Pages publishes static website files from a configured repository branch or folder. HTML, CSS, JavaScript, JSON and static assets can be served. It does not run a persistent Python Flask or FastAPI server by itself.",
+      "keywords": "github pages publish deploy"
+    },
+    {
+      "title": "How to add a website resource",
+      "answer": "To add a resource, upload the file into the repository, then add or update the relevant HTML link using the exact relative path. Keep filenames simple and verify the link on the published website after deployment.",
+      "keywords": "add upload file resource website"
+    },
+    {
+      "title": "Website feedback",
+      "answer": "If a link, subject card or chatbot answer seems incorrect, note the exact section and what happened. The site maintainer can then correct the HTML, resource file or Radhima knowledge entry.",
+      "keywords": "website feedback bug report"
+    },
+    {
+      "title": "Friendly conversation",
+      "answer": "I'm here to help. We can talk about college, technology, learning goals, hobbies or everyday questions. What would you like to chat about?",
+      "keywords": "chat casual conversation talk"
+    },
+    {
+      "title": "How are you",
+      "answer": "I'm doing well and ready to help. How is your day going?",
+      "keywords": "how are you how r u"
+    },
+    {
+      "title": "Good morning",
+      "answer": "Good morning! Hope your day goes smoothly. What are you working on today?",
+      "keywords": "good morning"
+    },
+    {
+      "title": "Good afternoon",
+      "answer": "Good afternoon! How are your classes or plans going today?",
+      "keywords": "good afternoon"
+    },
+    {
+      "title": "Good evening",
+      "answer": "Good evening! Ready to explore something interesting or just have a casual chat?",
+      "keywords": "good evening"
+    },
+    {
+      "title": "Good night",
+      "answer": "Good night! Take rest and have a peaceful night.",
+      "keywords": "good night goodnight"
+    },
+    {
+      "title": "I'm bored",
+      "answer": "We can try a quick riddle, talk about an interesting technology fact, plan a mini project or simply have a casual conversation. Pick whichever feels fun.",
+      "keywords": "bored boredom"
+    },
+    {
+      "title": "Tell me a joke",
+      "answer": "Why do programmers prefer dark mode? Because light attracts bugs!",
+      "keywords": "joke funny laugh"
+    },
+    {
+      "title": "Tell me a riddle",
+      "answer": "Riddle: What has keys but cannot open locks? Answer: A keyboard. Want another one?",
+      "keywords": "riddle puzzle"
+    },
+    {
+      "title": "Motivation",
+      "answer": "You do not need to learn everything in one day. Pick one small concept, understand it, practise it and build on it tomorrow. Consistency beats rushing.",
+      "keywords": "motivation encourage inspire"
+    },
+    {
+      "title": "I feel stressed",
+      "answer": "That sounds difficult. Try pausing and choosing one manageable next step. If it is about studies, we can break the task into smaller parts. If it feels bigger than that, talking with someone you trust can help.",
+      "keywords": "stressed stress overwhelmed"
+    },
+    {
+      "title": "I feel happy",
+      "answer": "That's great to hear! What made today a good day?",
+      "keywords": "happy excited good mood"
+    },
+    {
+      "title": "Thank you",
+      "answer": "You're welcome! I'm glad I could help. Ask whenever you want to explore another topic.",
+      "keywords": "thanks thank you"
+    },
+    {
+      "title": "Goodbye",
+      "answer": "See you later! Keep learning at your own pace. Take care.",
+      "keywords": "bye goodbye see you"
+    },
+    {
+      "title": "Explain simply",
+      "answer": "Sure. I can explain a topic in simple language, give an everyday example and then show a short technical example. Tell me the exact term or question you have in mind.",
+      "keywords": "explain simply meaning"
+    },
+    {
+      "title": "How to ask Radhima",
+      "answer": "Ask one clear question at a time. Mention the language or subject when relevant, such as 'Python list example' or 'Explain DNS'. You can ask for a definition, difference, example or beginner-level explanation.",
+      "keywords": "ask question prompt help"
+    },
+    {
+      "title": "Python variables",
+      "answer": "A variable is a name that refers to a value. Example: name = 'Ravi' and score = 95. Python determines the type at runtime; use clear names and assign values before reading them.",
+      "keywords": "python variable"
+    },
+    {
+      "title": "Python conditions",
+      "answer": "Use if, elif and else to choose a path. Example: if marks >= 40: print('Pass') else: print('Try again'). Indentation defines the blocks in Python.",
+      "keywords": "python if elif else condition"
+    },
+    {
+      "title": "Python loops",
+      "answer": "A for loop iterates over items, while a while loop repeats while a condition is true. Example: for number in range(5): print(number). Ensure while loops eventually stop.",
+      "keywords": "python for while loop"
+    },
+    {
+      "title": "Python lists",
+      "answer": "A list stores an ordered, changeable sequence. Example: marks = [80, 75, 92]. Use marks[0] to access the first item and append() to add an item.",
+      "keywords": "python list append index"
+    },
+    {
+      "title": "Python dictionaries",
+      "answer": "A dictionary maps keys to values. Example: student = {'name': 'Ravi', 'year': 1}. Access a value with student['name']; use get() when a key may be missing.",
+      "keywords": "python dictionary dict key value"
+    },
+    {
+      "title": "Python errors and exceptions",
+      "answer": "A syntax error means code does not follow language grammar. A runtime exception occurs while code runs. Read the traceback from the bottom for the exception type and relevant line; use try/except for expected recoverable errors.",
+      "keywords": "python error exception traceback"
+    },
+    {
+      "title": "Python modules",
+      "answer": "A module is a Python file or importable component containing reusable code. Use import math, then math.sqrt(25). The standard library provides many useful modules without extra installation.",
+      "keywords": "python module import"
+    },
+    {
+      "title": "Python classes",
+      "answer": "A class defines a type of object. It can contain attributes and methods. Example: class Student: def __init__(self, name): self.name = name. Create an instance with Student('Ravi').",
+      "keywords": "python class object init"
+    },
+    {
+      "title": "Python file handling",
+      "answer": "Use with open('notes.txt', 'r', encoding='utf-8') as file: text = file.read(). The with statement closes the file automatically. Use 'w' to overwrite and 'a' to append; be careful with important files.",
+      "keywords": "python file open read write"
+    },
+    {
+      "title": "Python virtual environments",
+      "answer": "A virtual environment keeps project dependencies separate. Create one with python -m venv .venv, activate it using the command for your operating system, then install project packages inside it.",
+      "keywords": "python venv pip environment"
+    },
+    {
+      "title": "Python testing",
+      "answer": "Testing checks that code behaves as expected. Start with small test cases for normal input, boundary values and invalid input. Python includes unittest; pytest is a popular third-party option.",
+      "keywords": "python testing unittest pytest"
+    },
+    {
+      "title": "Web browser basics",
+      "answer": "A browser requests web resources, interprets HTML and CSS, runs JavaScript and displays pages. Developer tools help inspect elements, network requests, console errors and performance.",
+      "keywords": "browser chrome web page"
+    },
+    {
+      "title": "Frontend vs backend",
+      "answer": "The frontend is the part users interact with in a browser. The backend handles server-side logic, authentication and data access. Never put secret API keys or privileged credentials in frontend JavaScript.",
+      "keywords": "frontend backend difference"
+    },
+    {
+      "title": "JSON",
+      "answer": "JSON is a text format for structured data using objects, arrays, strings, numbers, booleans and null. JavaScript can parse it with JSON.parse(); Python can read it with json.load().",
+      "keywords": "json data format"
+    },
+    {
+      "title": "Responsive design",
+      "answer": "Responsive design makes a website usable on different screen sizes. Use flexible layouts, CSS grid or flexbox, relative widths, readable text and media queries; test on both mobile and desktop.",
+      "keywords": "responsive design mobile website"
+    },
+    {
+      "title": "Accessibility",
+      "answer": "Accessible websites support people using keyboards, screen readers and different display settings. Use semantic HTML, labels for form fields, useful alt text, visible focus indicators and sufficient colour contrast.",
+      "keywords": "accessibility a11y website"
+    },
+    {
+      "title": "GitHub repository",
+      "answer": "A repository stores project files and their change history. Keep files organised, write clear commit messages, review changes and avoid committing passwords, tokens or private data.",
+      "keywords": "github repository repo"
+    },
+    {
+      "title": "GitHub Pages vs Python hosting",
+      "answer": "GitHub Pages serves static files such as HTML, CSS, JavaScript and JSON. A Python application such as Flask or FastAPI needs a separate server host. The browser can run Python through a WebAssembly runtime such as Pyodide, but that is different from running a server.",
+      "keywords": "github pages python flask fastapi pyodide"
+    },
+    {
+      "title": "API key safety",
+      "answer": "An API key is a secret credential. Do not commit it to GitHub or place it in public browser JavaScript. Keep it on a secure backend, restrict its permissions and rotate it if exposed.",
+      "keywords": "api key secret security"
+    },
+    {
+      "title": "Debugging website JavaScript",
+      "answer": "Open browser developer tools and inspect the Console for errors. Check the Network tab for missing scripts or JSON files and confirm paths and letter case. Reproduce the problem after a hard refresh.",
+      "keywords": "debug website javascript console network"
+    },
+    {
+      "title": "College study planning",
+      "answer": "List the subjects and upcoming deadlines, then divide each subject into small units. Balance concept learning with writing answers and solving problems. Use the official syllabus and faculty instructions as the source of truth.",
+      "keywords": "college study plan semester exams"
+    },
+    {
+      "title": "Project ideas for beginners",
+      "answer": "Beginner CSE projects include a student marks manager, expense tracker, quiz app, personal portfolio, library catalogue and simple notes organiser. Start with a small working version and document how it works.",
+      "keywords": "project ideas beginner cse"
+    },
+    {
+      "title": "Interview preparation",
+      "answer": "Practise explaining your projects, programming fundamentals, data structures, SQL and basic operating-system and networking concepts. Be honest about what you built and what you are still learning.",
+      "keywords": "interview preparation placements"
+    },
+    {
+      "title": "English communication practice",
+      "answer": "Practise short explanations: describe one concept in 3–4 sentences, read aloud, listen carefully and ask clear follow-up questions. Clear and accurate communication is more useful than complicated vocabulary.",
+      "keywords": "english communication speaking"
+    },
+    {
+      "title": "Everyday general knowledge",
+      "answer": "I can help explain everyday science, technology, geography, common terms and practical concepts. For current news, prices, schedules or official announcements, check a current reliable source because my offline knowledge may be outdated.",
+      "keywords": "general knowledge everyday questions"
+    },
+    {
+      "title": "Privacy and safe browsing",
+      "answer": "Avoid sharing passwords, OTPs, bank details, private addresses or personal documents in a chatbot. Use trusted websites, check the domain carefully and ask a trusted adult for help if an online request feels suspicious.",
+      "keywords": "privacy safe browsing personal information"
     }
   ]
 }
