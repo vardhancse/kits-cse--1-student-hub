@@ -1,6 +1,6 @@
 {
-  "version": "2.0",
-  "about": "Expanded Radhima learning and conversation pack: technical concepts, website guidance, Python, casual conversation and safe general help.",
+  "version": "3.0",
+  "about": "Expanded Radhima learning pack with more beginner C programming, debugging, Big-O, SQL, GitHub Pages and PDF study topics.",
   "topics": [
     {
       "title": "C programming",
@@ -481,6 +481,66 @@
       "title": "Privacy and safe browsing",
       "answer": "Avoid sharing passwords, OTPs, bank details, private addresses or personal documents in a chatbot. Use trusted websites, check the domain carefully and ask a trusted adult for help if an online request feels suspicious.",
       "keywords": "privacy safe browsing personal information"
+    },
+    {
+      "title": "C program structure",
+      "keywords": "c main include header program structure",
+      "answer": "A basic C program has preprocessor directives, a main function and statements. Example:\n#include <stdio.h>\nint main(void) {\n    printf(\"Hello, world!\\n\");\n    return 0;\n}\n#include includes a header, main is where execution begins, printf displays output, and return 0 indicates successful completion."
+    },
+    {
+      "title": "C decision making",
+      "keywords": "c if else nested if switch decision condition",
+      "answer": "C uses if, else if and else to choose between paths. Use switch when comparing one expression against fixed case values. Example: if (marks >= 40) printf(\"Pass\"); else printf(\"Try again\");. Use braces to make blocks clear."
+    },
+    {
+      "title": "C loops",
+      "keywords": "c for while do while loop iteration",
+      "answer": "Loops repeat instructions. A for loop is useful when the number of repetitions is known; while repeats while a condition remains true; do-while runs its body at least once. Always check that the loop can finish."
+    },
+    {
+      "title": "C arrays and strings",
+      "keywords": "c array string character array index",
+      "answer": "An array stores multiple values of the same type in indexed positions. C indexes start at 0. Example: int marks[3] = {80, 75, 90}; marks[0] is 80. A C string is a character array ending with the null character '\\0'. Never access beyond array bounds."
+    },
+    {
+      "title": "C functions",
+      "keywords": "c function parameter argument return void",
+      "answer": "A function is a named reusable block of code. It may receive parameters and return a value. Example: int add(int a, int b) { return a + b; }. A function prototype tells the compiler its name, return type and parameters before use."
+    },
+    {
+      "title": "C pointers",
+      "keywords": "c pointer address dereference ampersand asterisk",
+      "answer": "A pointer stores a memory address. Example: int value = 10; int *ptr = &value; printf(\"%d\", *ptr);. The & operator obtains an object's address and * dereferences a valid pointer. Initialise pointers and never dereference invalid or uninitialised pointers."
+    },
+    {
+      "title": "C debugging checklist",
+      "keywords": "c compiler error warning gcc debugging",
+      "answer": "When a C program fails: read the first compiler error; check the reported line and the line before it; verify spelling and data types; match every brace and quote; check scanf format specifiers and addresses; test with small inputs. Compile with warnings enabled and fix warnings you understand."
+    },
+    {
+      "title": "Big O examples",
+      "keywords": "big o examples complexity time space",
+      "answer": "Big-O describes growth as input size increases. O(1): access an array element by index. O(log n): binary search in sorted data. O(n): scan every element. O(n log n): efficient comparison sorting. O(n²): compare every pair with nested loops. It describes growth, not an exact runtime."
+    },
+    {
+      "title": "SQL beginner queries",
+      "keywords": "sql select where order by insert update",
+      "answer": "Example table query: SELECT name, marks FROM students WHERE marks >= 80 ORDER BY marks DESC;. SELECT chooses columns, FROM chooses a table, WHERE filters rows and ORDER BY sorts results. Use parameterised queries in applications rather than joining untrusted input into SQL strings."
+    },
+    {
+      "title": "GitHub Pages deployment",
+      "keywords": "github pages deploy publish website cache",
+      "answer": "GitHub Pages hosts static HTML, CSS, JavaScript, images and JSON from a configured branch or folder. After committing changes, wait for the Pages workflow to finish, refresh the site and check the browser console if a script or JSON file fails. GitHub Pages does not run a Python FastAPI server."
+    },
+    {
+      "title": "How to explain a code error",
+      "keywords": "error message debug code help",
+      "answer": "To investigate a coding error, share the programming language, the smallest relevant code sample, the exact error message and what you expected to happen. Remove passwords, API keys and personal data first. Then test one possible cause at a time."
+    },
+    {
+      "title": "Responsible PDF study",
+      "keywords": "pdf explain notes summarize document study",
+      "answer": "When studying from a PDF, identify the title, chapter headings, definitions, worked examples and exercises. Ask for one heading at a time. Text extraction can miss scanned pages, equations, tables and diagrams, so compare explanations with the original document."
     }
   ]
 }
