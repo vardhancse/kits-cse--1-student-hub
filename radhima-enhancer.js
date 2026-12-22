@@ -1,4 +1,4 @@
-/* Radhima 4.0 — PDF study helper + guided technical tutor.
+/* Radhima 6.0 — PDF study helper + guided technical tutor.
    Static browser-side assistant: curated knowledge, rule-based explanations and local PDF text extraction.
    Selected PDFs are processed in this browser and are not uploaded by this script. */
 (()=> {
@@ -15,7 +15,7 @@ style.textContent=`
 .radhima-progress{height:4px;background:#e8eef7;border-radius:5px;overflow:hidden;margin:5px 0}.radhima-progress span{display:block;height:100%;width:100%;background:#12a6a0}
 `;
 document.head.appendChild(style);
-const status=document.createElement("span");status.className="radhima-status";status.textContent="Radhima 4.0 • starting";head?.appendChild(status);
+const status=document.createElement("span");status.className="radhima-status";status.textContent="Radhima 6.0 • starting";head?.appendChild(status);
 const tools=document.createElement("div");tools.className="radhima-tools";
 tools.innerHTML='<button type="button" data-prompt="Teach me C programming from the beginning with a tiny example and one exercise.">C tutor</button><button type="button" data-prompt="Teach me Python from the beginning with a tiny example and one exercise.">Python tutor</button><button type="button" data-prompt="Explain HTML, CSS and JavaScript and how they work together.">Web tutor</button><button type="button" data-prompt="Give me a beginner technical debugging checklist.">Debug help</button><button type="button" data-prompt="Give me a 5-question beginner CSE quiz, one question at a time.">Quiz me</button><label class="radhima-pdf-label">📄 Explain my PDF<input id="radhima-pdf-file" type="file" accept=".pdf,application/pdf"></label>';
 form.parentNode.insertBefore(tools,form);
@@ -23,7 +23,7 @@ let topics=[],pdfText="",pdfName="",lastTopic=null,quizStep=0;
 const norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9+#. ]/g," ").replace(/\s+/g," ").trim();
 function add(t,who){const e=document.createElement("div");e.className="kits-msg "+who;e.textContent=t;box.appendChild(e);box.scrollTop=box.scrollHeight;return e;}
 function say(t){add(t,"bot");}
-fetch("./radhima-knowledge.json?v=4").then(r=>{if(!r.ok)throw Error("knowledge file unavailable");return r.json();}).then(d=>{topics=Array.isArray(d.topics)?d.topics:[];status.textContent="Radhima 4.0 • "+topics.length+" topics";}).catch(()=>status.textContent="Radhima 4.0 • basic mode");
+fetch("./radhima-knowledge.json?v=6").then(r=>{if(!r.ok)throw Error("knowledge file unavailable");return r.json();}).then(d=>{topics=Array.isArray(d.topics)?d.topics:[];status.textContent="Radhima 6.0 • "+topics.length+" topics";}).catch(()=>status.textContent="Radhima 6.0 • basic mode");
 function match(q){let best=null,high=0;const nq=norm(q);for(const t of topics){const ws=norm((t.title||"")+" "+(t.keywords||"")).split(" ").filter(w=>w.length>2);let score=0;for(const w of ws)if(nq.includes(w))score+=w.length>6?3:1;if(nq.includes(norm(t.title||"")))score+=8;if(score>high){best=t;high=score;}}return high>=3?best:null;}
 function pdfSummary(){if(!pdfText)return "Choose a PDF using the Explain my PDF button first. The PDF text is extracted in this browser.";const paras=pdfText.split(/\n{2,}/).map(x=>x.replace(/\s+/g," ").trim()).filter(x=>x.length>45);const intro=paras.slice(0,7).join("\n\n");return "PDF: "+pdfName+"\nExtracted text: "+pdfText.length+" characters.\n\nHere is the opening content, cleaned for study:\n"+intro.slice(0,4200)+"\n\nI can help explain a section. Ask about a heading, formula or paragraph from this PDF. This is a text-based explanation; complex diagrams and scanned pages may need OCR and may not be extracted.";}
 function pdfAnswer(q){if(!pdfText)return null;const words=norm(q).split(" ").filter(w=>w.length>3);const paras=pdfText.split(/\n+/).map(x=>x.trim()).filter(x=>x.length>35);let ranked=paras.map(p=>({p,s:words.reduce((n,w)=>n+(norm(p).includes(w)?1:0),0)})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,4);if(!ranked.length)return "I have "+pdfName+" loaded, but I couldn't match that question to extracted text. Mention the exact heading or paste the paragraph you want explained.\n\n"+pdfSummary().slice(0,900);return "From "+pdfName+", these passages look relevant:\n\n"+ranked.map(x=>"• "+x.p).join("\n\n")+"\n\nIn simple words: these are the closest matching passages I found. I can explain the terminology and concepts, but verify formulas and values against your original PDF.";}
@@ -36,7 +36,7 @@ if(pdfText&&/\b(in this pdf|from this pdf|according to pdf|this document|in the 
 if(/\b(debug|error|bug|not working|fix my code|compile error|exception)\b/.test(q))return debug(raw);
 if(/\b(quiz|test me|ask me questions)\b/.test(q)){quizStep=0;return "Let's practise one question at a time.\n\nQuestion 1: Which C statement displays text on the screen? Reply with your answer.";}
 if(quizStep&&/^(printf|print|a|option a)$/.test(q)){quizStep=0;return "Correct! printf() displays formatted output in C. Example: printf(\"Hello\");\n\nNext, try writing a program that prints your name.";}
-if(/^(hi|hello|hey|hii|hai)$/.test(q))return "Hello! I'm Radhima 4.0 🤖 I can teach beginner technical topics, help debug code and explain text extracted from PDFs. What shall we learn?";
+if(/^(hi|hello|hey|hii|hai)$/.test(q))return "Hello! I'm Radhima 6.0 🤖 I can teach beginner technical topics, help debug code and explain text extracted from PDFs. What shall we learn?";
 if(/\b(who are you|your name)\b/.test(q))return "I'm Radhima, the KITS CSE Student Hub's browser-based study assistant. I use a curated knowledge pack and rule-based tutoring. I'm not a live generative AI model.";
 if(/\b(what can you do|capabilities|help)\b/.test(q))return "I can explain CSE concepts, show beginner examples, suggest exercises, help inspect common coding errors, and extract text from a PDF you select so we can discuss it. I work offline for prepared topics; I don't browse the live web.";
 if(/\b(simple|simpler|explain like beginner|easy words)\b/.test(q)&&lastTopic)return lastTopic.title+": "+lastTopic.answer+"\n\nTry this: explain the idea back in one sentence, and I can help check it.";
