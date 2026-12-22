@@ -21,6 +21,19 @@ a { display:inline-block; background:#087f8c; color:white; padding:11px 17px; bo
 a:hover { background:#5b4bd8; transform:translateY(-1px); }
 footer { text-align:center; padding:25px; color:#66738b; }
 footer a { margin-top:10px; }
+
+/* Refined visual theme */
+:root{--navy:#0b1530;--teal:#35d0bd;--gold:#ffd27d;--ink:#14213a;--muted:#65748b}
+body{background:linear-gradient(145deg,#f7f9fd,#eaf2fa);color:var(--ink)}
+header{background:radial-gradient(circle at 90% 0%,#356da0,transparent 40%),linear-gradient(120deg,#09142b,#172e51);border-bottom:3px solid var(--teal)}
+main{max-width:980px}
+.card{position:relative;overflow:hidden;border-radius:18px;border-color:#e3eaf4;box-shadow:0 10px 30px #142b4b0a;padding:27px}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--teal),#6b9fe0,var(--gold))}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 36px #142b4b16}
+.card h2{letter-spacing:-.3px}
+a{background:linear-gradient(110deg,#087f8c,#245b9e);border-radius:999px}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
 </style>
 </head>
 <body>
