@@ -1,0 +1,201 @@
+{
+  "version": "1.0",
+  "about": "Curated learning knowledge pack for Radhima. Generated and validated by tools/build_knowledge.py.",
+  "topics": [
+    {
+      "title": "C programming",
+      "answer": "C is a compiled, procedural language used for systems programming and learning memory concepts. Core topics: variables, data types, operators, conditions, loops, functions, arrays, strings, pointers, structures and files. Start with small programs and compile with warnings enabled.",
+      "keywords": "c language programming printf scanf"
+    },
+    {
+      "title": "Python",
+      "answer": "Python is a high-level, general-purpose language known for readable syntax. Learn variables, built-in types, conditions, loops, functions, collections, modules, exceptions, files, classes, testing and virtual environments. Example: print('Hello, world!').",
+      "keywords": "python programming"
+    },
+    {
+      "title": "C++",
+      "answer": "C++ is a compiled language that supports procedural, object-oriented and generic programming. Important topics include references, classes, constructors, inheritance, polymorphism, templates, STL containers and algorithms.",
+      "keywords": "c++ cpp"
+    },
+    {
+      "title": "Java",
+      "answer": "Java is a class-based language that runs on the Java Virtual Machine. Learn variables, control flow, methods, classes, objects, inheritance, interfaces, exceptions, collections, generics and JVM basics.",
+      "keywords": "java programming jvm"
+    },
+    {
+      "title": "JavaScript",
+      "answer": "JavaScript adds behaviour to web pages and also runs on servers with environments such as Node.js. Learn variables, functions, arrays, objects, promises, async/await, DOM events and fetch.",
+      "keywords": "javascript js"
+    },
+    {
+      "title": "HTML",
+      "answer": "HTML structures web content using elements such as headings, paragraphs, links, images, forms, tables and semantic landmarks. Use meaningful elements and accessible labels.",
+      "keywords": "html markup"
+    },
+    {
+      "title": "CSS",
+      "answer": "CSS styles web pages: layout, colours, typography, spacing and responsive design. Learn selectors, box model, flexbox, grid, positioning, media queries and custom properties.",
+      "keywords": "css styling"
+    },
+    {
+      "title": "SQL",
+      "answer": "SQL queries relational databases. SELECT reads rows; INSERT adds rows; UPDATE changes rows; DELETE removes rows. Use WHERE to filter and JOIN to combine related tables. Example: SELECT name FROM students WHERE marks >= 80;",
+      "keywords": "sql query"
+    },
+    {
+      "title": "Database and DBMS",
+      "answer": "A database stores organised data. A DBMS creates, queries, secures and maintains databases. Relational databases organise information into tables with rows, columns, constraints and relationships.",
+      "keywords": "database dbms"
+    },
+    {
+      "title": "Data structures",
+      "answer": "Data structures organise data for efficient operations. Learn arrays, linked lists, stacks, queues, hash tables, trees, heaps and graphs. Compare their time and space complexity before choosing one.",
+      "keywords": "data structure stack queue linked list tree graph"
+    },
+    {
+      "title": "Algorithms and complexity",
+      "answer": "An algorithm is a finite sequence of steps that solves a problem. Big-O describes how resource use grows with input size: O(1), O(log n), O(n), O(n log n), O(n²). Analyse correctness as well as efficiency.",
+      "keywords": "algorithm big o time complexity"
+    },
+    {
+      "title": "Operating systems",
+      "answer": "An operating system manages processes, memory, files, devices, security and user interaction. Study processes vs threads, scheduling, virtual memory, file systems, system calls and synchronization.",
+      "keywords": "operating system os linux windows"
+    },
+    {
+      "title": "Computer networks",
+      "answer": "Computer networks connect devices to exchange data. Learn LAN/WAN, switches, routers, MAC and IP addresses, DNS, DHCP, TCP/UDP, HTTP/HTTPS, ports and basic network security.",
+      "keywords": "network networking tcp udp"
+    },
+    {
+      "title": "Cybersecurity",
+      "answer": "Cybersecurity protects systems and information. Learn authentication, authorization, encryption, updates, backups, phishing awareness and least privilege. Practise only in systems you own or have permission to test.",
+      "keywords": "cybersecurity security"
+    },
+    {
+      "title": "Artificial intelligence",
+      "answer": "Artificial intelligence is the broad field of building systems that perform tasks associated with human intelligence, such as perception, language and decision support. AI systems can be limited and make mistakes.",
+      "keywords": "artificial intelligence ai"
+    },
+    {
+      "title": "Machine learning",
+      "answer": "Machine learning is a branch of AI in which models learn patterns from data. Supervised learning uses labelled examples; unsupervised learning finds structure; reinforcement learning learns from feedback and rewards.",
+      "keywords": "machine learning ml"
+    },
+    {
+      "title": "Deep learning",
+      "answer": "Deep learning uses neural networks with multiple layers to learn complex patterns. It supports image, speech and language tasks and often needs substantial data and computing resources.",
+      "keywords": "deep learning neural network"
+    },
+    {
+      "title": "Generative AI and LLMs",
+      "answer": "Generative AI creates new content such as text, images, audio or code. Large language models predict text from context; they can be useful but may produce incorrect information, so verify important claims.",
+      "keywords": "generative ai llm chatbot"
+    },
+    {
+      "title": "Cloud computing",
+      "answer": "Cloud computing provides on-demand computing, storage, databases and services over a network. Common service models are IaaS, PaaS and SaaS; deployment models include public, private and hybrid cloud.",
+      "keywords": "cloud computing aws azure"
+    },
+    {
+      "title": "Git and GitHub",
+      "answer": "Git is a version-control system that records changes. GitHub hosts Git repositories and collaboration tools. Common commands: git status, git add, git commit, git pull and git push. Review changes before committing.",
+      "keywords": "git github version control"
+    },
+    {
+      "title": "APIs",
+      "answer": "An application programming interface defines how software components communicate. A web API commonly accepts an HTTP request and returns a response, often JSON. Keep credentials private and validate data.",
+      "keywords": "api rest json"
+    },
+    {
+      "title": "Web development",
+      "answer": "A web application commonly has a front end, a back end and a data store. HTML structures content, CSS styles it, JavaScript adds interaction, and a server handles trusted business logic and data access.",
+      "keywords": "web development frontend backend"
+    },
+    {
+      "title": "Python functions",
+      "answer": "A function groups reusable instructions. In Python, define one with def: def square(n): return n*n. Parameters receive inputs; return sends a result back to the caller.",
+      "keywords": "python function def return"
+    },
+    {
+      "title": "Python lists and dictionaries",
+      "answer": "A list is an ordered, changeable collection, such as [10, 20]. A dictionary stores key-value pairs, such as {'name': 'Asha'}. Use lists for sequences and dictionaries for lookups by key.",
+      "keywords": "python list dictionary collection"
+    },
+    {
+      "title": "Pointers in C",
+      "answer": "A pointer stores the address of an object. If int n=5; then int *p=&n; makes p point to n and *p reads or changes n. Understand object lifetime and valid addresses before using pointers.",
+      "keywords": "pointer pointers c memory address"
+    },
+    {
+      "title": "Object-oriented programming",
+      "answer": "OOP organises programs around objects that combine state and behaviour. Core ideas commonly taught are encapsulation, abstraction, inheritance and polymorphism. Use composition when it makes relationships simpler.",
+      "keywords": "oop object oriented programming"
+    },
+    {
+      "title": "Software engineering",
+      "answer": "Software engineering applies disciplined methods to build and maintain software. Typical activities include requirements, design, implementation, testing, deployment, documentation and maintenance.",
+      "keywords": "software engineering sdlc testing"
+    },
+    {
+      "title": "Computer architecture",
+      "answer": "Computer architecture studies how computer systems are organised. Learn instruction cycles, CPU registers, ALU, control unit, memory hierarchy, cache, buses and input/output.",
+      "keywords": "computer architecture cpu alu"
+    },
+    {
+      "title": "Digital logic",
+      "answer": "Digital logic uses binary values and logic gates to build circuits. Study AND, OR, NOT, NAND, NOR, XOR, truth tables, Boolean algebra, combinational circuits and sequential circuits.",
+      "keywords": "digital logic gates boolean"
+    },
+    {
+      "title": "Engineering mathematics",
+      "answer": "Engineering mathematics includes functions, limits, differentiation, integration, matrices, determinants, vectors, probability and differential equations. Practise the method and check units and assumptions.",
+      "keywords": "mathematics calculus matrix"
+    },
+    {
+      "title": "Physics fundamentals",
+      "answer": "Physics explains matter, energy and interactions through models and experiments. For engineering, build strong foundations in units, vectors, mechanics, waves, electricity, magnetism and optics.",
+      "keywords": "physics engineering"
+    },
+    {
+      "title": "Semiconductors",
+      "answer": "A semiconductor has electrical conductivity between a conductor and an insulator. Doping creates n-type or p-type material; a p-n junction is the basis of diodes and many electronic devices.",
+      "keywords": "semiconductor diode electronics"
+    },
+    {
+      "title": "Electronics basics",
+      "answer": "Electronics studies circuits that control electrical signals. Start with voltage, current, resistance, Ohm's law, series and parallel circuits, power, diodes, transistors and basic measurement safety.",
+      "keywords": "electronics circuit ohms law"
+    },
+    {
+      "title": "Project planning",
+      "answer": "Start a project by defining the problem, intended users and a small set of requirements. Build a minimum working version, test it, document setup and limitations, then improve it using feedback.",
+      "keywords": "project build plan"
+    },
+    {
+      "title": "Debugging",
+      "answer": "Debugging is the systematic process of finding and fixing a defect. Reproduce the issue, read the exact error, isolate a small example, inspect values, change one thing at a time and retest.",
+      "keywords": "debugging error bug"
+    },
+    {
+      "title": "Study methods",
+      "answer": "Use active recall and spaced practice: close your notes and explain a concept, solve a few problems, then revisit difficult ideas later. Break large topics into small, achievable sessions.",
+      "keywords": "study learn exam"
+    },
+    {
+      "title": "Placement preparation",
+      "answer": "Build fundamentals in one programming language, practise data structures and algorithms, understand SQL and operating systems, create projects you can explain, and practise communication and problem-solving.",
+      "keywords": "placement interview career sde"
+    },
+    {
+      "title": "Responsible AI",
+      "answer": "Use AI as a learning aid, not as unquestioned authority. Check facts, protect private information, understand limitations and follow academic integrity rules. Do not paste passwords, API keys or personal records into prompts.",
+      "keywords": "responsible ai privacy ethics"
+    },
+    {
+      "title": "Radhima capabilities",
+      "answer": "I can explain many computer science and engineering topics, provide examples, compare concepts, suggest practice problems and help debug code you share. I run as a browser-based knowledge assistant, not a live all-knowing model.",
+      "keywords": "radhima help capabilities"
+    }
+  ]
+}
