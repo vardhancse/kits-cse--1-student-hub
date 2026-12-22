@@ -53,14 +53,19 @@ footer{text-align:center;background:#0b1530;color:#dbe6f5;padding:27px 15px;font
 </div>
 <main>
  <div class="notice"><strong>Submission system setup in progress.</strong> The project showcase page is ready, but online uploads are not active yet. We need to connect the secure database and file storage before students can submit projects. No files are uploaded or stored by this page yet.</div>
- <div class="heading"><h2>Explore project areas</h2><p>Choose a field to start planning your mini project.</p></div>
+ <div class="heading"><h2>Explore project areas</h2><p>Find an idea, choose your technology and start building.</p></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px">
+  <input id="projectSearch" type="search" placeholder="Search project ideas or technologies..." aria-label="Search projects" style="flex:1;min-width:220px">
+  <select id="levelFilter" aria-label="Filter by difficulty" style="max-width:190px"><option value="all">All difficulty levels</option><option value="Beginner">Beginner</option><option value="Intermediate">Intermediate</option></select>
+ </div>
+ <p id="projectCount" class="small" aria-live="polite" style="margin:0 0 14px">Showing all project areas</p>
  <div class="grid">
   <article class="project"><div class="emoji">💻</div><h3>C Programming</h3><p>Console applications, problem-solving tools and beginner-friendly programs.</p><span class="tag">C LANGUAGE</span></article>
-  <article class="project"><div class="emoji">🐍</div><h3>Python</h3><p>Automation, simple utilities, data handling and beginner projects.</p><span class="tag">PYTHON</span></article>
-  <article class="project"><div class="emoji">🌐</div><h3>Web Development</h3><p>Responsive websites, student portals and useful web applications.</p><span class="tag">HTML · CSS · JS</span></article>
-  <article class="project"><div class="emoji">🤖</div><h3>AI & Machine Learning</h3><p>Responsible beginner AI demos, classifiers and learning assistants.</p><span class="tag">AI / ML</span></article>
-  <article class="project"><div class="emoji">🔌</div><h3>IoT & Electronics</h3><p>Sensor-based prototypes and practical electronics projects.</p><span class="tag">IOT</span></article>
-  <article class="project"><div class="emoji">🗃️</div><h3>Database Projects</h3><p>Small applications that organise information using SQL databases.</p><span class="tag">SQL / DBMS</span></article>
+  <article class="project" data-search="python automation expense tracker quiz app file organiser" data-level="Beginner"><div class="emoji">🐍</div><h3>Python</h3><p>Expense tracker, quiz application and file organiser.</p><span class="tag">PYTHON</span><span class="tag">BEGINNER</span></article>
+  <article class="project" data-search="web development portfolio website student portal timetable" data-level="Beginner"><div class="emoji">🌐</div><h3>Web Development</h3><p>Personal portfolio, student portal and timetable website.</p><span class="tag">HTML · CSS · JS</span><span class="tag">BEGINNER</span></article>
+  <article class="project" data-search="artificial intelligence machine learning study assistant faq classifier" data-level="Intermediate"><div class="emoji">🤖</div><h3>AI & Machine Learning</h3><p>FAQ assistant, simple image classifier and study helper demo.</p><span class="tag">AI / ML</span><span class="tag">INTERMEDIATE</span></article>
+  <article class="project" data-search="iot electronics sensor temperature monitoring smart light" data-level="Intermediate"><div class="emoji">🔌</div><h3>IoT & Electronics</h3><p>Temperature monitor, sensor dashboard and smart-light demo.</p><span class="tag">IOT</span><span class="tag">INTERMEDIATE</span></article>
+  <article class="project" data-search="database sql dbms attendance inventory student records" data-level="Intermediate"><div class="emoji">🗃️</div><h3>Database Projects</h3><p>Attendance manager, inventory tracker and student records app.</p><span class="tag">SQL / DBMS</span><span class="tag">INTERMEDIATE</span></article>
  </div>
  <section class="formbox" aria-labelledby="submit-title">
   <div class="heading" style="margin-top:0"><h2 id="submit-title">Submit your mini project</h2><p>Submission form preview — it will be enabled after the secure upload backend is connected.</p></div>
