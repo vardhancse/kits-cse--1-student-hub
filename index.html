@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,54 +12,34 @@ body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6fb; color: #
 header { background: #10172b; color: white; padding: 20px 7%; box-shadow: 0 5px 24px #10172b22; }
 nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:15px; }
 .logo { font-size:23px; font-weight:800; letter-spacing:.5px; color:#8be9df; }
-nav a { color:#e6edf8; text-decoration:none; margin-left:17px; font-size:14px; font-weight:600; transition:color .2s; }
-nav a:hover { color:#8be9df; }
-.hero { background:linear-gradient(130deg,#111a35 0%,#263d70 55%,#087f8c 100%); color:white; padding:58px 7% 70px; }
-.hero h1 { font-size:clamp(30px,5vw,46px); margin-bottom:15px; letter-spacing:-.8px; }
+nav a { color:#e6edf8; text-decoration:none; margin-left:17px; font-size:14px; font-weight:600; transition:color .2s; padding:8px 10px; border-radius:8px; }
+nav a:hover { background:#ffffff14; color:#35d0bd; }
+.hero { background:radial-gradient(ellipse at 88% 0%,#3e83b866,transparent 36%),linear-gradient(130deg,#09142b,#142c50 65%,#1e4a72); color:white; padding:58px 7% 70px; }
+.hero h1 { font-size:clamp(30px,5vw,46px); margin-bottom:15px; letter-spacing:-1.4px; font-weight:850; }
 .hero p { line-height:1.75; max-width:600px; color:#e5edf9; }
 .hero button { margin-top:25px; padding:14px 24px; background:#8be9df; color:#102238; border:0; border-radius:9px; font-weight:800; cursor:pointer; box-shadow:0 8px 22px #06172d55; transition:transform .2s, background .2s; }
 .hero button:hover { transform:translateY(-2px); background:#b5fff4; }
-section { padding:52px 7%; }
+section { padding:62px 7%; }
 section:nth-of-type(even) { background:#edf2fa; }
 .section-title { margin-bottom:26px; }
-.section-title h2 { font-size:28px; color:#17264a; }
+.section-title h2 { font-size:clamp(25px,4vw,32px); color:#17264a; letter-spacing:-.6px; }
 .section-title p { color:#68758d; margin-top:8px; }
 .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:20px; }
-.card { background:white; padding:25px; border-radius:16px; border:1px solid #e3e9f3; box-shadow:0 8px 25px #14264a0b; transition:transform .22s,box-shadow .22s,border-color .22s; }
-.card:hover { transform:translateY(-5px); box-shadow:0 16px 34px #14264a18; border-color:#8be9df; }
-.card .symbol { font-size:32px; }
+.card { position:relative; overflow:hidden; background:white; padding:25px; border-radius:18px; border:1px solid #e7edf6; box-shadow:0 10px 30px #142b4b0a; transition:transform .22s,box-shadow .22s,border-color .22s; }
+.card:before { content:""; position:absolute; inset:0 0 auto; height:4px; background:linear-gradient(90deg,#35d0bd,#6b9fe0,#ffd27d); }
+.card:hover { transform:translateY(-6px); box-shadow:0 20px 38px #142b4b16; border-color:#c8d9ed; }
+.card .symbol { display:inline-grid; place-items:center; min-width:54px; min-height:54px; border-radius:15px; background:#eaf5f7; font-size:32px; }
 .card h3 { margin:15px 0 9px; color:#1b2d52; }
 .card p { color:#66738b; line-height:1.6; font-size:14px; }
 .card a { display:inline-block; margin-top:17px; color:#087f8c; text-decoration:none; font-weight:800; }
 .card a:hover { color:#5b4bd8; }
-.notice { background:white; padding:24px; border-left:5px solid #12a89d; border-radius:12px; line-height:1.7; box-shadow:0 8px 25px #14264a0b; }
-footer { background:#10172b; color:#dbe6f5; text-align:center; padding:30px 15px; line-height:1.9; font-size:13px; }
-@media(max-width:600px) { .hero { padding:40px 6%; } .hero h1 { font-size:30px; } nav a { margin-left:0; margin-right:10px; } section { padding:40px 6%; } }
-
-/* Refined visual theme */
-:root{--navy:#0b1530;--navy2:#152b50;--teal:#35d0bd;--gold:#ffd27d;--ink:#14213a;--muted:#65748b;--line:#e3eaf4}
-body{background:linear-gradient(180deg,#f7f9fd,#edf3fb);color:var(--ink)}
-header{background:rgba(9,20,43,.97);backdrop-filter:blur(12px);border-bottom:1px solid #ffffff18}
-.logo{letter-spacing:1px}
-nav a{padding:8px 10px;border-radius:8px}
-nav a:hover{background:#ffffff14;color:var(--teal)}
-.hero{background:radial-gradient(ellipse at 88% 0%,#3e83b866,transparent 36%),linear-gradient(130deg,#09142b,#142c50 65%,#1e4a72)}
-.hero h1{font-weight:850;letter-spacing:-1.4px}
-section{padding-top:62px;padding-bottom:62px}
-.section-title h2{font-size:clamp(25px,4vw,32px);letter-spacing:-.6px}
-.cards{gap:20px}
-.card{position:relative;overflow:hidden;border-radius:18px;border-color:#e7edf6;box-shadow:0 10px 30px #142b4b0a}
-.card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--teal),#6b9fe0,var(--gold))}
-.card:hover{transform:translateY(-6px);box-shadow:0 20px 38px #142b4b16;border-color:#c8d9ed}
-.card .symbol{display:inline-grid;place-items:center;min-width:54px;min-height:54px;border-radius:15px;background:#eaf5f7}
-.notice{border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:16px;background:linear-gradient(120deg,#fff,#f1f8fb);box-shadow:0 10px 28px #142b4b09}
-footer{background:linear-gradient(120deg,#09142b,#172e51);border-top:3px solid var(--teal)}
-a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-@media(max-width:600px){.hero{padding:40px 6%}.card{padding:21px}}
-
+.notice { background:linear-gradient(120deg,#fff,#f1f8fb); padding:24px; border:1px solid #e3eaf4; border-left:5px solid #35d0bd; border-radius:16px; line-height:1.7; box-shadow:0 10px 28px #142b4b09; }
+footer { background:linear-gradient(120deg,#09142b,#172e51); color:#dbe6f5; text-align:center; padding:30px 15px; line-height:1.9; font-size:13px; border-top:3px solid #35d0bd; }
+a:focus-visible,button:focus-visible { outline:3px solid #ffd27d; outline-offset:3px; }
+@media(max-width:600px) { .hero { padding:40px 6%; } .hero h1 { font-size:30px; } nav a { margin-left:0; margin-right:10px; } section { padding:40px 6%; } .card { padding:21px; } }
 </style>
 </head>
-
+<body>
 <header>
   <nav>
     <div class="logo">KITS CSE HUB</div>
@@ -68,7 +47,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
       <a href="#home">Home</a>
       <a href="#semester">Semester 1</a>
       <a href="#resources">Resources</a>
-      <a href="./c-lab.html" aria-label="Open C Programming Lab">C Coding Lab</a>
       <a href="./mini-projects.html">Mini Projects</a>
       <a href="#about">About</a>
     </div>
@@ -76,24 +54,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 </header>
 
 <div class="hero" id="home">
-  <img src="images/IMG-20261220-WA0006~2.jpg"
-alt="KITS College Campus"
-loading="lazy" decoding="async"
-style="width:100%; max-height:350px; object-fit:cover; border-radius:12px; margin-bottom:25px;">
-
-
- 
-
-<h1>Your CSE Learning Hub</h1>
-  <p>
-    One place for learning resources, notes, lab programs,
-    previous papers and placement preparation.
-    Learn, practise and grow together.
-  </p>
-  <button onclick="document.getElementById('resources').scrollIntoView({behavior:'smooth'})">
-    Explore Resources
-  </button>
-  <a id="hero-c-lab-link" href="./c-lab.html" style="display:inline-block;margin:25px 0 0 10px;padding:14px 24px;background:#ffffff;color:#102238;border-radius:9px;font-weight:800;text-decoration:none;box-shadow:0 8px 22px #06172d55;">⌨️ Open C Coding Lab</a>
+  <img src="images/IMG-20261220-WA0006~2.jpg" alt="KITS College Campus" loading="lazy" decoding="async" style="width:100%; max-height:350px; object-fit:cover; border-radius:12px; margin-bottom:25px;">
+  <h1>Your CSE Learning Hub</h1>
+  <p>One place for learning resources, notes, lab programs, previous papers and placement preparation. Learn, practise and grow together.</p>
+  <button onclick="document.getElementById('resources').scrollIntoView({behavior:'smooth'})">Explore Resources</button>
 </div>
 
 <section id="resources">
@@ -101,69 +65,18 @@ style="width:100%; max-height:350px; object-fit:cover; border-radius:12px; margi
     <h2>Learning Resources</h2>
     <p>Find the materials you need for your CSE journey.</p>
   </div>
-
   <div class="cards">
-    <div class="card">
-      <div class="symbol">📚</div>
-      <h3>Study Notes</h3>
-      <p>Complete study notes for C, Python, Java, SQL, DSA and more CSE subjects — from basics to advanced.</p>
-     <a href="study-notes.html">Explore →</a>
-    </div>
-
-    <div class="card">
-      <div class="symbol">📝</div>
-      <h3>Previous Papers</h3>
-      <p>Previous examination question papers.</p>
-      <a href="#">Explore →</a>
-    </div>
-
-    <div class="card">
-      <div class="symbol">💻</div>
-      <h3>C Programming Lab</h3>
-      <p>Write, compile and run C programs online. Practise with examples, custom input and instant output.</p>
-      <a href="c-lab.html">Open C Coding Lab →</a>
-    </div>
-
-    <div class="card">
-      <div class="symbol">🚀</div>
-      <h3>Mini Projects</h3>
-      <p>Explore student project ideas and showcase your own CSE mini projects.</p>
-      <a href="mini-projects.html">Explore Projects →</a>
-    </div>
-
-    <div class="card">
-      <div class="symbol">📢</div>
-      <h3>Announcements</h3>
-      <p>Important academic updates and notices.</p>
-      <a href="#">Explore →</a>
-    </div>
-
-    <div class="card">
-  <div class="symbol">📖</div>
-  <h3>Syllabus</h3>
-  <p>Subjects and semester-wise syllabus.</p>
-  <a href="CS_GATE2027_Syllabus.pdf" target="_blank">
-    GATE CSE 2027 Syllabus →
-  </a>
-    </div>
-
-    <div class="card">
-  <div class="symbol">🚀</div>
-  <h3>Placement Preparation</h3>
-  <p>Technical learning and interview resources.</p>
-  <a href="CSE_Placement_Preparation_Skills_Guide.pdf" target="_blank">
-    Explore →
-  </a>
-</div>
+    <div class="card"><div class="symbol">📚</div><h3>Study Notes</h3><p>Complete study notes for C, Python, Java, SQL, DSA and more CSE subjects — from basics to advanced.</p><a href="study-notes.html">Explore →</a></div>
+    <div class="card"><div class="symbol">📝</div><h3>Previous Papers</h3><p>Previous examination question papers.</p><a href="#">Explore →</a></div>
+    <div class="card"><div class="symbol">💻</div><h3>C Programming Lab</h3><p>Write, compile and run C programs online. Practise with examples, custom input and instant output.</p><a href="c-lab.html">Open C Coding Lab →</a></div>
+    <div class="card"><div class="symbol">🚀</div><h3>Mini Projects</h3><p>Explore student project ideas and showcase your own CSE mini projects.</p><a href="mini-projects.html">Explore Projects →</a></div>
+    <div class="card"><div class="symbol">📢</div><h3>Announcements</h3><p>Important academic updates and notices.</p><a href="#">Explore →</a></div>
+    <div class="card"><div class="symbol">🚀</div><h3>Placement Preparation</h3><p>Technical learning and interview resources.</p><a href="CSE_Placement_Preparation_Skills_Guide.pdf" target="_blank">Explore →</a></div>
   </div>
 </section>
 
-
 <section id="semester">
-  <div class="section-title">
-    <h2>Semester 1 – Subjects</h2>
-    <p>Explore the subjects in your first semester of B.Tech CSE.</p>
-  </div>
+  <div class="section-title"><h2>Semester 1 – Subjects</h2><p>Explore the subjects in your first semester of B.Tech CSE.</p></div>
   <div class="cards">
     <div class="card"><div class="symbol">⚛️</div><h3>Physics</h3><p>Semester 1 subject.</p></div>
     <div class="card"><div class="symbol">💻</div><h3>C Programming</h3><p>Programming fundamentals and problem-solving.</p></div>
@@ -177,46 +90,19 @@ style="width:100%; max-height:350px; object-fit:cover; border-radius:12px; margi
 </section>
 
 <section id="about">
-  <div class="section-title">
-    <h2>About This Hub</h2>
-  </div>
+  <div class="section-title"><h2>About This Hub</h2></div>
   <div class="notice">
-    A student-created resource platform for learning and
-    sharing academic materials. This is an independent,
-    unofficial student project and is not an official
-    KITS college website.
-  <div style="background:#eaf1ff; color:#172554; padding:22px; border-radius:12px; margin-bottom:25px; text-align:center; border:1px solid #c7d7f5;">
-
-    <p style="color:#1d4ed8; font-weight:bold; margin-bottom:10px;">
-        STUDENT-CREATED PROJECT
-    </p>
-
-    <h2 style="color:#172554; margin:8px 0;">
-        Created by Vardhan M.
-    </h2>
-
-    <p style="color:#334155; margin:5px 0;">
-        CSE – 1st Year Student
-    </p>
-
-    <p style="color:#334155; margin:5px 0;">
-        KITS, Guntur
-    </p>
-
-    <p style="color:#475569; margin:15px 0 5px;">
-        Under the guidance of
-    </p>
-
-    <h3 style="color:#172554; margin:5px 0;">
-        T. Ashok
-    </h3>
-
-    <p style="color:#334155; margin:5px 0;">
-        Faculty, KITS Guntur
-    </p>
-
-</div>
-</div>
+    <p>A student-created resource platform for learning and sharing academic materials. This is an independent, unofficial student project and is not an official KITS college website.</p>
+    <div style="background:#eaf1ff; color:#172554; padding:22px; border-radius:12px; margin-top:25px; text-align:center; border:1px solid #c7d7f5;">
+      <p style="color:#1d4ed8; font-weight:bold; margin-bottom:10px;">STUDENT-CREATED PROJECT</p>
+      <h2 style="color:#172554; margin:8px 0;">Created by Vardhan M.</h2>
+      <p style="color:#334155; margin:5px 0;">CSE – 1st Year Student</p>
+      <p style="color:#334155; margin:5px 0;">KITS, Guntur</p>
+      <p style="color:#475569; margin:15px 0 5px;">Under the guidance of</p>
+      <h3 style="color:#172554; margin:5px 0;">T. Ashok</h3>
+      <p style="color:#334155; margin:5px 0;">Faculty, KITS Guntur</p>
+    </div>
+  </div>
 </section>
 
 <footer>
@@ -224,12 +110,8 @@ style="width:100%; max-height:350px; object-fit:cover; border-radius:12px; margi
   <p>Created and managed by Vardhan</p>
   <p>Independent student project · 2026</p>
 </footer>
-
-  <button id="kits-ai-launcher" type="button" aria-label="Ask Radhima">✦ Ask Radhima</button>
-  <script src="./chatbot.js?v=20261222-6" defer></script>
-  <script src="./radhima-enhancer.js?v=20261222-5" defer></script>
+<button id="kits-ai-launcher" type="button" aria-label="Ask Radhima">✦ Ask Radhima</button>
+<script src="./chatbot.js?v=20261222-6" defer></script>
+<script src="./radhima-enhancer.js?v=20261222-5" defer></script>
 </body>
 </html>
-<a href="resources/CS_GATE2027_Syllabus.pdf" target="_blank">
-  GATE CSE 2027 Syllabus
-</a>
