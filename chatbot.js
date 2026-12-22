@@ -38,75 +38,91 @@
   if (!launcher.isConnected) document.body.appendChild(launcher);
   document.body.appendChild(panel);
 
-  // Make the floating Radhima launcher and chat window draggable on touch and mouse.
-  let radhimaAnchor = null;
+  // Draggable launcher and chat panel (mouse, pen and touch).
+  let launcherPosition = null;
+  let panelPosition = null;
   let suppressLauncherClick = false;
-  function placeRadhima(x, y) {
+
+  function clampPosition(x, y, element) {
     const margin = 8;
-    const launcherW = launcher.offsetWidth || 170;
-    const launcherH = launcher.offsetHeight || 60;
-    x = Math.max(margin, Math.min(window.innerWidth - launcherW - margin, x));
-    y = Math.max(margin, Math.min(window.innerHeight - launcherH - margin, y));
-    radhimaAnchor = { x, y };
-    launcher.style.position = "fixed";
-    launcher.style.left = x + "px";
-    launcher.style.top = y + "px";
-    launcher.style.right = "auto";
-    launcher.style.bottom = "auto";
-    if (panel.classList.contains("kits-open")) {
-      const panelW = panel.offsetWidth || Math.min(440, window.innerWidth - 16);
-      const panelH = panel.offsetHeight || Math.min(660, window.innerHeight - 94);
-      const px = Math.max(margin, Math.min(window.innerWidth - panelW - margin, x));
-      const py = Math.max(margin, Math.min(window.innerHeight - panelH - margin, y - panelH - 12));
-      panel.style.left = px + "px";
-      panel.style.top = py + "px";
-      panel.style.right = "auto";
-      panel.style.bottom = "auto";
-    }
+    const rect = element.getBoundingClientRect();
+    const width = rect.width || element.offsetWidth || 170;
+    const height = rect.height || element.offsetHeight || 60;
+    return {
+      x: Math.max(margin, Math.min(window.innerWidth - width - margin, x)),
+      y: Math.max(margin, Math.min(window.innerHeight - height - margin, y))
+    };
   }
-  function enableRadhimaDrag(handle, getAnchor) {
-    let startX = 0, startY = 0, originX = 0, originY = 0, moved = false;
+  function setLauncherPosition(x, y) {
+    const p = clampPosition(x, y, launcher);
+    launcherPosition = p;
+    launcher.style.setProperty("position", "fixed", "important");
+    launcher.style.setProperty("left", p.x + "px", "important");
+    launcher.style.setProperty("top", p.y + "px", "important");
+    launcher.style.setProperty("right", "auto", "important");
+    launcher.style.setProperty("bottom", "auto", "important");
+  }
+  function setPanelPosition(x, y) {
+    const p = clampPosition(x, y, panel);
+    panelPosition = p;
+    panel.style.left = p.x + "px";
+    panel.style.top = p.y + "px";
+    panel.style.right = "auto";
+    panel.style.bottom = "auto";
+  }
+  function enableDrag(handle, onMove, ignoreInteractive) {
+    let pointerId = null, startX = 0, startY = 0, originX = 0, originY = 0, moved = false;
     handle.style.touchAction = "none";
     handle.addEventListener("pointerdown", event => {
       if (event.button !== undefined && event.button !== 0) return;
-      const anchor = getAnchor();
+      if (ignoreInteractive && event.target.closest("button, a, input, textarea, select")) return;
+      pointerId = event.pointerId;
       startX = event.clientX;
       startY = event.clientY;
-      originX = anchor.x;
-      originY = anchor.y;
+      const origin = onMove.getPosition();
+      originX = origin.x;
+      originY = origin.y;
       moved = false;
-      try { handle.setPointerCapture(event.pointerId); } catch (_) {}
+      try { handle.setPointerCapture(pointerId); } catch (_) {}
       event.preventDefault();
     });
     handle.addEventListener("pointermove", event => {
-      if (!handle.hasPointerCapture || !handle.hasPointerCapture(event.pointerId)) return;
+      if (pointerId !== event.pointerId) return;
       const dx = event.clientX - startX;
       const dy = event.clientY - startY;
       if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
       if (moved) {
-        suppressLauncherClick = true;
-        placeRadhima(originX + dx, originY + dy);
+        onMove(originX + dx, originY + dy);
+        if (handle === launcher) suppressLauncherClick = true;
       }
     });
     const finish = event => {
-      if (handle.hasPointerCapture && handle.hasPointerCapture(event.pointerId)) {
-        try { handle.releasePointerCapture(event.pointerId); } catch (_) {}
+      if (pointerId !== event.pointerId) return;
+      try { if (handle.hasPointerCapture(pointerId)) handle.releasePointerCapture(pointerId); } catch (_) {}
+      pointerId = null;
+      if (moved && handle === launcher) {
+        setTimeout(() => { suppressLauncherClick = false; }, 250);
       }
-      if (moved) setTimeout(() => { suppressLauncherClick = false; }, 300);
     };
     handle.addEventListener("pointerup", finish);
     handle.addEventListener("pointercancel", finish);
   }
-  enableRadhimaDrag(launcher, () => radhimaAnchor || {
-    x: launcher.getBoundingClientRect().left,
-    y: launcher.getBoundingClientRect().top
-  });
+
+  enableDrag(launcher, Object.assign((x, y) => setLauncherPosition(x, y), {
+    getPosition: () => launcherPosition || {
+      x: launcher.getBoundingClientRect().left,
+      y: launcher.getBoundingClientRect().top
+    }
+  }));
   const chatHeader = panel.querySelector(".kits-chat-head");
   chatHeader.style.cursor = "grab";
-  enableRadhimaDrag(chatHeader, () => {
-    const rect = panel.getBoundingClientRect();
-    return { x: rect.left, y: rect.bottom + 12 };
-  });
+  enableDrag(chatHeader, Object.assign((x, y) => setPanelPosition(x, y), {
+    getPosition: () => {
+      const r = panel.getBoundingClientRect();
+      return { x: r.left, y: r.top };
+    }
+  }), true);
+
   launcher.addEventListener("click", event => {
     if (suppressLauncherClick) {
       event.preventDefault();
@@ -114,7 +130,10 @@
     }
   }, true);
   window.addEventListener("resize", () => {
-    if (radhimaAnchor) placeRadhima(radhimaAnchor.x, radhimaAnchor.y);
+    if (launcherPosition) setLauncherPosition(launcherPosition.x, launcherPosition.y);
+    if (panelPosition && panel.classList.contains("kits-open")) {
+      setPanelPosition(panelPosition.x, panelPosition.y);
+    }
   });
   const messages=panel.querySelector("#kits-ai-messages"),input=panel.querySelector("#kits-ai-input");
   function add(text,who){const el=document.createElement("div");el.className="kits-msg "+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;}
@@ -250,7 +269,7 @@
     recognition.onend=()=>{listening=false;mic.textContent="🎙️";mic.setAttribute("aria-pressed","false");mic.title="Speak your question";};
     mic.addEventListener("click",()=>{if(listening)recognition.stop();else{try{recognition.start();}catch(err){add("Voice input is busy. Please wait a moment and try again.","bot");}}});
   }
-  launcher.addEventListener("click",()=>{panel.classList.add("kits-open");launcher.style.display="none";input.focus();});
+  launcher.addEventListener("click",()=>{panel.classList.add("kits-open");launcher.style.display="none";if(panelPosition)setPanelPosition(panelPosition.x,panelPosition.y);input.focus();});
   panel.querySelector("#kits-ai-close").addEventListener("click",()=>{panel.classList.remove("kits-open");launcher.style.display="block";});
   panel.querySelectorAll(".kits-quick button").forEach(b=>b.addEventListener("click",()=>{input.value=b.textContent;panel.querySelector("#kits-ai-form").requestSubmit();}));
   panel.querySelector("#kits-ai-form").addEventListener("submit",e=>{e.preventDefault();const q=input.value.trim();if(!q)return;add(q,"user");input.value="";const reply=answer(q);add(reply,"bot");speak(reply);});
