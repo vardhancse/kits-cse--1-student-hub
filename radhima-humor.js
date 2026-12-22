@@ -1,4 +1,4 @@
-/* Radhima 5.0 humour pack: 1,000 varied student-safe jokes. */
+/* Radhima 6.0 humour pack: 1,000 varied student-safe jokes. */
 (()=>{"use strict";
 const setups=["Why did the student open the laptop?","Why did the programmer bring a ladder?","Why did the bug visit the developer?","Why did the C student carry a pencil?","Why did the database go to therapy?","Why did the Wi-Fi attend class?","Why did the computer go to the doctor?","Why did the algorithm join a gym?","Why did the keyboard get promoted?","Why did the student talk to the compiler?","Why was the notebook confident?","Why did the Java developer wear glasses?","Why did the server stay calm?","Why did the loop refuse to leave?","Why did the array feel crowded?","Why did the function get invited?","Why did the robot join college?","Why did the mouse cross the desk?","Why did the browser take a holiday?","Why did the code go to school?"];
 const endings=["Because the assignment deadline had entered the room.","Because the next level was above their current understanding.","To ask for a second opinion about its errors.","To draw attention to the missing semicolon.","Because it had too many unresolved issues.","Because it wanted a stronger connection with people.","Because it had too many bytes to digest.","Because it wanted to improve its core strength.","Because it finally found its key role.","Because it wanted its logic checked.","Because it had all the right answers written down.","Because it couldn't C clearly without them.","Because it knew panic wouldn't improve uptime.","Because it was stuck in a never-ending situation.","Because everyone kept indexing its personal space.","Because it always knew how to return a favour.","Because it wanted to make some new connections.","Because it wanted to move the cursor forward.","Because it needed a break from browsing.","Because it wanted to pass with flying colours."];
@@ -16,5 +16,5 @@ if(/exam|test tomorrow/.test(q))return "Exam mode activated! 📚 First revise t
 if(/debug|error|bug/.test(q))return "A bug is just an unexpected feature asking for attention. 😂 Share the exact error and a small code sample (remove passwords/API keys); let's debug it step by step.";
 return null;
 }
-window.RadhimaHumor={version:"5.0",count:jokes.length,reply,jokes};
+window.RadhimaHumor={version:"6.0",count:jokes.length,reply,jokes};
 })();
