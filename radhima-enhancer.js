@@ -4,16 +4,16 @@
   const box=document.getElementById("kits-ai-messages");
   const input=document.getElementById("kits-ai-input");
   if(!form||!box||!input)return;
-  let topics=[];
-  fetch("./radhima-knowledge.json").then(r=>{if(!r.ok)throw new Error("Knowledge pack unavailable");return r.json();})
-    .then(data=>{topics=Array.isArray(data.topics)?data.topics:[];status.textContent=topics.length+" topic groups loaded";})
-    .catch(()=>{status.textContent="Built-in help mode";});
   const status=document.createElement("div");
   status.style.cssText="font-size:11px;color:#c9f7ef;margin-left:auto";
   const head=document.querySelector(".kits-chat-head");
   if(head)head.appendChild(status);
+  let topics=[];
+  fetch("./radhima-knowledge.json").then(r=>{if(!r.ok)throw new Error("Knowledge pack unavailable");return r.json();})
+    .then(data=>{topics=Array.isArray(data.topics)?data.topics:[];status.textContent=topics.length+" topic groups loaded";})
+    .catch(()=>{status.textContent="Built-in help mode";});
   function add(text,who){const el=document.createElement("div");el.className="kits-msg "+who;el.textContent=text;box.appendChild(el);box.scrollTop=box.scrollHeight;}
-  function normalise(s){return s.toLowerCase().replace(/[^a-z0-9+#. ]/g," ").replace(/\\s+/g," ").trim();}
+  function normalise(s){return s.toLowerCase().replace(/[^a-z0-9+#. ]/g," ").replace(/\s+/g," ").trim();}
   function findAnswer(q){
     const query=normalise(q);
     let best=null,bestScore=0;
@@ -24,13 +24,13 @@
       if(query.includes(normalise(item.title)))score+=5;
       if(score>bestScore){bestScore=score;best=item;}
     }
-    if(best&&bestScore>=2)return best.title+"\\n\\n"+best.answer+"\\n\\nAsk a follow-up if you want an example or a step-by-step explanation.";
+    if(best&&bestScore>=2)return best.title+"\n\n"+best.answer+"\n\nAsk a follow-up if you want an example or a step-by-step explanation.";
     return null;
   }
   function localReply(q){
     const answer=findAnswer(q);
     if(answer)return answer;
-    if(/^(hi|hello|hey|hii|hai)\\b/i.test(q))return "Hello! I'm Radhima. Ask me about programming, CSE subjects, AI, networks, databases, projects or study skills.";
+    if(/^(hi|hello|hey|hii|hai)\b/i.test(q))return "Hello! I'm Radhima. Ask me about programming, CSE subjects, AI, networks, databases, projects or study skills.";
     if(/who are you|your name/i.test(q))return "I'm Radhima, the KITS CSE Student Hub learning assistant. I use a curated technical knowledge pack in your browser.";
     if(/thank/i.test(q))return "You're welcome! Keep learning one concept at a time.";
     if(/example|code|program/i.test(q))return "Tell me the language and the exact task—for example, 'Python program to check even or odd'—and I'll try to guide you.";
