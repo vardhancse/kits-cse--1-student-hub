@@ -7,7 +7,9 @@
     #kits-ai-panel{position:fixed;right:22px;bottom:100px;z-index:9999;width:min(440px,calc(100vw - 28px));height:min(660px,calc(100dvh - 125px));display:none;flex-direction:column;background:#fff;border:1px solid #dbe5f2;border-radius:19px;box-shadow:0 18px 60px #0b1c3b35;overflow:hidden;font-family:'Segoe UI',Arial,sans-serif;color:#182238}
     #kits-ai-panel.kits-open{display:flex}
     .kits-chat-head{display:flex;align-items:center;gap:11px;padding:16px;background:linear-gradient(120deg,#111a35,#087f8c);color:white}
-    .kits-chat-avatar{width:40px;height:40px;display:grid;place-items:center;border-radius:13px;background:#ffffff20;font-size:22px}
+    .kits-chat-avatar{width:48px;height:48px;display:grid;place-items:center;flex:0 0 48px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffffff 0%,#e8f7ff 35%,#9cc9e8 70%,#4b79b6 100%);border:2px solid #8edcff;box-shadow:0 0 0 3px #ffffff20,0 0 18px #42c8ff88;color:#102b50;font-size:0;position:relative;overflow:hidden}
+    .kits-chat-avatar:before{content:"";position:absolute;width:31px;height:23px;left:7px;top:10px;border-radius:11px;background:#071a36;border:1px solid #4ccaff;box-shadow:inset 0 0 8px #000}
+    .kits-chat-avatar:after{content:"•  •";position:absolute;left:11px;top:11px;color:#44eaff;font:bold 15px/20px Arial;letter-spacing:2px;text-shadow:0 0 7px #28dfff}
     .kits-chat-title{font-weight:800;font-size:18px}.kits-chat-sub{font-size:13px;color:#d9f4f3;margin-top:3px}
     #kits-ai-close{margin-left:auto;border:0;background:#ffffff20;color:white;border-radius:9px;width:34px;height:34px;font-size:20px;cursor:pointer}
     #kits-ai-messages{flex:1;overflow:auto;padding:15px;background:#f4f7fc;display:flex;flex-direction:column;gap:11px}
@@ -29,7 +31,7 @@
   const panel=document.createElement("section");
   panel.id="kits-ai-panel";panel.setAttribute("aria-label","Radhima student help chatbot");
   panel.innerHTML=`
-    <div class="kits-chat-head"><div class="kits-chat-avatar">✦</div><div><div class="kits-chat-title">Radhima</div><div class="kits-chat-sub">KITS CSE Student Assistant</div></div><button id="kits-ai-close" type="button" aria-label="Close chat">×</button></div>
+    <div class="kits-chat-head"><div class="kits-chat-avatar" role="img" aria-label="Radhima friendly classic robot avatar">🤖</div><div><div class="kits-chat-title">Radhima</div><div class="kits-chat-sub">KITS CSE Student Assistant</div></div><button id="kits-ai-close" type="button" aria-label="Close chat">×</button></div>
     <div id="kits-ai-messages" aria-live="polite"><div class="kits-msg bot">Hi! I'm Radhima, your KITS CSE study helper. I can explain beginner concepts in simple steps, share small code examples and help you explore Semester 1 subjects. What shall we learn today?</div><div class="kits-quick"><button type="button">Computer basics</button><button type="button">C programming basics</button><button type="button">Python basics</button><button type="button">Semester 1 subjects</button><button type="button">Study notes</button><button type="button">DSA basics</button></div></div>
     <form class="kits-chat-form" id="kits-ai-form"><button class="kits-voice-btn" id="kits-ai-mic" type="button" aria-label="Speak your question" title="Speak your question">🎙️</button><input id="kits-ai-input" type="text" maxlength="700" placeholder="Type or tap mic..." autocomplete="off" aria-label="Your question"><button id="kits-ai-send" type="submit">Send</button></form><div style="display:flex;justify-content:center;gap:8px;padding:0 10px 8px;background:#fff"><button class="kits-voice-btn" id="kits-ai-voice" type="button" aria-pressed="false">🔊 Voice replies: Off</button></div>
     <div class="kits-chat-note">Voice features depend on browser support and microphone permission • Answers are predefined</div>`;
