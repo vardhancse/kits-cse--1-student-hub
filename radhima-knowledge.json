@@ -1,6 +1,6 @@
 {
-  "version": "3.0",
-  "about": "Expanded Radhima learning pack with more beginner C programming, debugging, Big-O, SQL, GitHub Pages and PDF study topics.",
+  "version": "6.0",
+  "about": "Radhima 6.0 expanded first-year KITS CSE subject support, practical lab guidance, project documentation and beginner technical learning.",
   "topics": [
     {
       "title": "C programming",
@@ -541,6 +541,46 @@
       "title": "Responsible PDF study",
       "keywords": "pdf explain notes summarize document study",
       "answer": "When studying from a PDF, identify the title, chapter headings, definitions, worked examples and exercises. Ask for one heading at a time. Text extraction can miss scanned pages, equations, tables and diagrams, so compare explanations with the original document."
+    },
+    {
+      "title": "BEEE — Basic Electrical and Electronics Engineering",
+      "answer": "BEEE introduces voltage, current, resistance, Ohm's law, electrical power, series and parallel circuits, diodes, transistors and basic measuring instruments. Learn circuit symbols and follow your laboratory safety instructions.",
+      "keywords": "beee basic electrical electronics engineering circuits ohms law"
+    },
+    {
+      "title": "Engineering Physics — Semester 1",
+      "answer": "Engineering Physics connects physical principles to technology. Revise units and dimensions, vectors, waves, optics, electricity and magnetism, and the experiments in your prescribed syllabus. Keep a formula sheet with symbol meanings and SI units.",
+      "keywords": "physics semester 1 engineering waves optics"
+    },
+    {
+      "title": "Mathematics — Linear Algebra and Calculus (LAC)",
+      "answer": "Linear Algebra and Calculus commonly covers matrices, determinants, systems of linear equations, limits, differentiation and integration. Follow your course unit order and practise worked examples.",
+      "keywords": "lac maths mathematics linear algebra calculus semester 1"
+    },
+    {
+      "title": "Design Thinking and Innovation (DTI)",
+      "answer": "Design Thinking and Innovation focuses on understanding a real user problem, defining it clearly, brainstorming ideas, building a simple prototype and testing it with feedback. Explain the user, problem, proposed solution and what was learned.",
+      "keywords": "dti design thinking innovation empathy prototype ideate"
+    },
+    {
+      "title": "Universal Human Values (UHV)",
+      "answer": "Universal Human Values encourages reflection on values, relationships, responsibility and harmony in personal and social life. Use your prescribed class material and explain concepts in your own words with everyday examples.",
+      "keywords": "uhv universal human values ethics"
+    },
+    {
+      "title": "AI Lab — Semester 1",
+      "answer": "For an introductory AI lab, understand the problem, identify input and expected output, choose a simple method, test sample data and explain limitations. Record the objective, algorithm, code, output and conclusion for each experiment.",
+      "keywords": "ai lab artificial intelligence practical experiment"
+    },
+    {
+      "title": "C Programming Lab — Beginner workflow",
+      "answer": "For each C lab program: write the problem statement, identify inputs and outputs, make an algorithm or flowchart, write code, compile with warnings, test normal and edge cases, then record output and explain the logic.",
+      "keywords": "c lab practical record programs compiler"
+    },
+    {
+      "title": "Mini project documentation",
+      "answer": "A clear mini project report includes title, problem statement, objectives, tools and technologies, design or flowchart, implementation, test cases, screenshots, limitations, conclusion and references. Never include passwords, private student records or API keys.",
+      "keywords": "mini project report documentation showcase github"
     }
   ]
 }
