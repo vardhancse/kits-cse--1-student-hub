@@ -1,5 +1,5 @@
 /* Radhima — offline beginner-friendly FAQ chatbot for KITS CSE Student Hub.
-   Answers are predefined in this file; no API key or backend is needed. */
+   Answers use a curated offline knowledge library in this file; no API key or backend is needed. */
 (() => {
   const style=document.createElement("style");
   style.textContent=`
@@ -219,6 +219,42 @@
     return "I don't have a reliable prepared answer for that exact question yet. Try asking in a more specific way—for example, 'Explain pointers in C', 'What is DNS?', 'Difference between RAM and ROM', 'What is machine learning?' or 'How does a database JOIN work?'. I'm an offline FAQ assistant, so I cannot answer every open-ended or current-events question. Please verify important or time-sensitive information with an authoritative source.";
   }
 
+
+  // Radhima Knowledge Pack: clearer answers for common beginner questions.
+  const originalAnswer = answer;
+  answer = function(raw) {
+    const q = raw.toLowerCase().trim().replace(/\\s+/g," ");
+    const rules = [
+      [/\\b(html|what is html)\\b/, "HTML (HyperText Markup Language) gives a web page its structure. Tags describe headings, paragraphs, links, images, forms and other elements. CSS controls appearance; JavaScript adds behaviour. Example: <h1>Hello</h1> creates a heading."],
+      [/\\bcss\\b|what is styling/, "CSS (Cascading Style Sheets) controls how HTML looks: colours, fonts, spacing, layouts, borders and responsive design. Example: h1 { color: teal; } changes heading text colour."],
+      [/\\bjavascript\\b|what is js/, "JavaScript is a programming language commonly used to make websites interactive. It can respond to clicks, validate forms, update page content and communicate with web APIs. It is different from Java."],
+      [/\\bsql\\b|structured query language/, "SQL is used to work with relational databases. SELECT reads data, INSERT adds rows, UPDATE changes rows and DELETE removes rows. Example: SELECT name FROM students; reads the name column."],
+      [/\\bdatabase\\b|dbms/, "A database stores organised information. A DBMS (Database Management System) helps create, query, secure and maintain it. Tables contain rows (records) and columns (fields); keys connect related tables."],
+      [/\\bprimary key\\b/, "A primary key uniquely identifies each row in a table. It must be unique and cannot be NULL. Example: student_id can identify each student record."],
+      [/\\bforeign key\\b/, "A foreign key is a column (or set of columns) that refers to a key in another table. It helps maintain relationships and referential integrity between tables."],
+      [/\\bapi\\b|application programming interface/, "An API is a defined way for software systems to communicate. A website might call a weather API, send a request, and receive data—often in JSON—in response."],
+      [/\\bdns\\b|domain name system/, "DNS (Domain Name System) translates domain names such as example.com into IP addresses that computers use to find servers. It works like a distributed internet directory."],
+      [/\\bip address\\b|internet protocol address/, "An IP address identifies a device or network interface for communication using the Internet Protocol. IPv4 uses addresses such as 192.0.2.1; IPv6 uses a longer hexadecimal format."],
+      [/\\bhttp\\b|https\\b/, "HTTP is the protocol browsers and servers use to exchange web requests and responses. HTTPS protects that connection using encryption (TLS), helping prevent eavesdropping and tampering."],
+      [/\\bmachine learning\\b|\\bml\\b/, "Machine learning is a branch of AI where systems learn patterns from data to make predictions or decisions. Common types include supervised, unsupervised and reinforcement learning. Training data quality matters."],
+      [/\\bdeep learning\\b/, "Deep learning is a part of machine learning that uses multi-layer neural networks. It is widely used in image recognition, speech, language and other pattern-recognition tasks."],
+      [/\\bcybersecurity\\b|online safety/, "Cybersecurity protects devices, accounts, networks and data. Use unique passwords, multi-factor authentication, software updates and trusted downloads. Never share OTPs, passwords or private student information."],
+      [/\\bcloud computing\\b/, "Cloud computing provides computing resources such as servers, databases and storage over the internet. Examples of service models are IaaS, PaaS and SaaS."],
+      [/\\bgithub\\b/, "GitHub is a platform for hosting Git repositories and collaborating on code. You can store project files, track issues, review changes and publish static websites with GitHub Pages."],
+      [/\\bgit\\b|version control/, "Git tracks changes to files over time. A simple workflow is: git status, git add ., git commit -m \"message\", then git push. Use git pull to bring remote changes into your local work."],
+      [/\\bpointer\\b/, "In C, a pointer is a variable that stores the memory address of another object. Example: int n=10; int *p=&n; Here p stores the address of n and *p accesses its value. Practise with small examples and understand that pointers must be used carefully."],
+      [/\\brecursion\\b/, "Recursion is when a function calls itself to solve a smaller version of a problem. Every correct recursive solution needs a base case to stop and a recursive step that moves toward it."],
+      [/\\bobject oriented programming\\b|\\boop\\b/, "Object-oriented programming organises software around objects that combine data and behaviour. Four commonly taught ideas are encapsulation, abstraction, inheritance and polymorphism."],
+      [/\\bdata structure\\b|\\bstack\\b|\\bqueue\\b|\\blinked list\\b/, "A data structure organises data for efficient use. Arrays store indexed elements; linked lists connect nodes; stacks use Last-In, First-Out; queues use First-In, First-Out. Choose based on the operations your program needs."],
+      [/\\bwhat is a project\\b|how to build a project/, "A good beginner project starts with a small real problem. Write down the users, required features and pages; build one feature at a time; test it; document how to run it; and never include private user data."]
+    ];
+    for (const [pattern, response] of rules) if (pattern.test(q)) return response;
+    if (/\\b(explain|meaning|define)\\b/.test(q) && q.length < 100) {
+      return "Sure! I can explain that in simple words. Please include the exact topic or term—for example, \"Explain pointers in C\" or \"Meaning of semiconductor\"—so I don't guess what you mean.";
+    }
+    return originalAnswer(raw);
+  };
+
   const mic=panel.querySelector("#kits-ai-mic"),voice=panel.querySelector("#kits-ai-voice");
   let speakReplies=false,recognition=null,listening=false;
   const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -251,7 +287,7 @@
     recognition.onend=()=>{listening=false;mic.textContent="🎙️";mic.setAttribute("aria-pressed","false");mic.title="Speak your question";};
     mic.addEventListener("click",()=>{if(listening)recognition.stop();else{try{recognition.start();}catch(err){add("Voice input is busy. Please wait a moment and try again.","bot");}}});
   }
-  launcher.addEventListener("click",()=>{panel.classList.add("kits-open");launcher.style.display="none";if(panelPosition)setPanelPosition(panelPosition.x,panelPosition.y);input.focus();});
+  launcher.addEventListener("click",()=>{panel.classList.add("kits-open");launcher.style.display="none";if(panelPosition)movePanel(panelPosition.x,panelPosition.y);input.focus();});
   panel.querySelector("#kits-ai-close").addEventListener("click",()=>{panel.classList.remove("kits-open");launcher.style.display="block";});
   panel.querySelectorAll(".kits-quick button").forEach(b=>b.addEventListener("click",()=>{input.value=b.textContent;panel.querySelector("#kits-ai-form").requestSubmit();}));
   panel.querySelector("#kits-ai-form").addEventListener("submit",e=>{e.preventDefault();const q=input.value.trim();if(!q)return;add(q,"user");input.value="";const reply=answer(q);add(reply,"bot");speak(reply);});
