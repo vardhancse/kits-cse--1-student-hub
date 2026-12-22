@@ -37,6 +37,85 @@
     <div class="kits-chat-note">Voice features depend on browser support and microphone permission • Answers are predefined</div>`;
   if (!launcher.isConnected) document.body.appendChild(launcher);
   document.body.appendChild(panel);
+
+  // Make the floating Radhima launcher and chat window draggable on touch and mouse.
+  let radhimaAnchor = null;
+  let suppressLauncherClick = false;
+  function placeRadhima(x, y) {
+    const margin = 8;
+    const launcherW = launcher.offsetWidth || 170;
+    const launcherH = launcher.offsetHeight || 60;
+    x = Math.max(margin, Math.min(window.innerWidth - launcherW - margin, x));
+    y = Math.max(margin, Math.min(window.innerHeight - launcherH - margin, y));
+    radhimaAnchor = { x, y };
+    launcher.style.position = "fixed";
+    launcher.style.left = x + "px";
+    launcher.style.top = y + "px";
+    launcher.style.right = "auto";
+    launcher.style.bottom = "auto";
+    if (panel.classList.contains("kits-open")) {
+      const panelW = panel.offsetWidth || Math.min(440, window.innerWidth - 16);
+      const panelH = panel.offsetHeight || Math.min(660, window.innerHeight - 94);
+      const px = Math.max(margin, Math.min(window.innerWidth - panelW - margin, x));
+      const py = Math.max(margin, Math.min(window.innerHeight - panelH - margin, y - panelH - 12));
+      panel.style.left = px + "px";
+      panel.style.top = py + "px";
+      panel.style.right = "auto";
+      panel.style.bottom = "auto";
+    }
+  }
+  function enableRadhimaDrag(handle, getAnchor) {
+    let startX = 0, startY = 0, originX = 0, originY = 0, moved = false;
+    handle.style.touchAction = "none";
+    handle.addEventListener("pointerdown", event => {
+      if (event.button !== undefined && event.button !== 0) return;
+      const anchor = getAnchor();
+      startX = event.clientX;
+      startY = event.clientY;
+      originX = anchor.x;
+      originY = anchor.y;
+      moved = false;
+      try { handle.setPointerCapture(event.pointerId); } catch (_) {}
+      event.preventDefault();
+    });
+    handle.addEventListener("pointermove", event => {
+      if (!handle.hasPointerCapture || !handle.hasPointerCapture(event.pointerId)) return;
+      const dx = event.clientX - startX;
+      const dy = event.clientY - startY;
+      if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+      if (moved) {
+        suppressLauncherClick = true;
+        placeRadhima(originX + dx, originY + dy);
+      }
+    });
+    const finish = event => {
+      if (handle.hasPointerCapture && handle.hasPointerCapture(event.pointerId)) {
+        try { handle.releasePointerCapture(event.pointerId); } catch (_) {}
+      }
+      if (moved) setTimeout(() => { suppressLauncherClick = false; }, 300);
+    };
+    handle.addEventListener("pointerup", finish);
+    handle.addEventListener("pointercancel", finish);
+  }
+  enableRadhimaDrag(launcher, () => radhimaAnchor || {
+    x: launcher.getBoundingClientRect().left,
+    y: launcher.getBoundingClientRect().top
+  });
+  const chatHeader = panel.querySelector(".kits-chat-head");
+  chatHeader.style.cursor = "grab";
+  enableRadhimaDrag(chatHeader, () => {
+    const rect = panel.getBoundingClientRect();
+    return { x: rect.left, y: rect.bottom + 12 };
+  });
+  launcher.addEventListener("click", event => {
+    if (suppressLauncherClick) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }, true);
+  window.addEventListener("resize", () => {
+    if (radhimaAnchor) placeRadhima(radhimaAnchor.x, radhimaAnchor.y);
+  });
   const messages=panel.querySelector("#kits-ai-messages"),input=panel.querySelector("#kits-ai-input");
   function add(text,who){const el=document.createElement("div");el.className="kits-msg "+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;}
   function answer(raw){
