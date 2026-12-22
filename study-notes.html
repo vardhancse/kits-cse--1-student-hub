@@ -23,6 +23,36 @@ main{max-width:1050px;margin:28px auto;padding:0 18px 45px}
 .empty{display:none;background:#fff;border:1px dashed #cbd5e1;border-radius:12px;padding:22px;text-align:center;color:var(--muted)}
 footer{text-align:center;padding:22px;color:var(--muted);font-size:13px}footer a{display:inline-block;margin-top:8px;color:#176b83;text-decoration:none;font-weight:800}
 @media(max-width:600px){header{padding:25px 5%}main{padding:0 14px 35px}}
+
+/* Refined study portal visual system */
+:root{--navy:#0b1530;--navy2:#172f56;--teal:#35d0bd;--gold:#ffd27d;--ink:#14213a;--muted:#65748b;--paper:#f3f6fc;--line:#e3eaf4}
+body{background:radial-gradient(ellipse at 90% 0%,#dcecf8 0,transparent 32%),linear-gradient(180deg,#f7f9fd,#edf3fb);letter-spacing:.05px}
+header{position:relative;overflow:hidden;background:radial-gradient(circle at 90% 5%,#3e83b855,transparent 34%),linear-gradient(125deg,#09142b,#172f56 70%,#205178);padding-top:38px;padding-bottom:48px}
+header:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff22;border-radius:50%;right:-70px;bottom:-130px}
+header h1{font-weight:850;letter-spacing:-1px}
+header a{display:inline-block;padding:8px 12px;border:1px solid #ffffff38;border-radius:999px;background:#ffffff0c}
+main{max-width:1120px;margin:34px auto 0}
+.active{background:linear-gradient(110deg,#e4faf5,#f1fbff);border:1px solid #bce9e2;border-radius:17px;padding:18px 21px;box-shadow:0 8px 24px #0d6b6810}
+.active span{background:#0e756e;color:white;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:850;letter-spacing:1px}
+.search-wrap{margin:24px 0 28px}.search-wrap label{font-size:15px}
+.search{border:1px solid #d8e2ef;border-radius:13px;padding:16px 17px;box-shadow:0 7px 22px #152b4b08}
+.grid{gap:19px}
+.subject{position:relative;overflow:hidden;border-radius:18px;padding:22px;border:1px solid #e2eaf4;box-shadow:0 9px 26px #142b4b0a;transition:transform .22s,box-shadow .22s,border-color .22s}
+.subject:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--teal),#6b9fe0,var(--gold))}
+.subject:hover{transform:translateY(-4px);box-shadow:0 16px 32px #142b4b14;border-color:#c9d9eb}
+.subject h2{font-size:20px;letter-spacing:-.35px}
+.subject button{border-radius:999px;padding:10px 16px;background:linear-gradient(110deg,#13294d,#245b87);transition:transform .2s,filter .2s}
+.subject button:hover{background:linear-gradient(110deg,#176c78,#245b87);transform:translateY(-1px)}
+.topics{background:#f7fafc;border-radius:12px;padding:14px;margin-top:15px}
+.topics.open{border:1px solid #e3edf4}
+.topics h3{letter-spacing:1px}
+.topics li{padding:3px 0}
+.empty{border-radius:15px;box-shadow:0 8px 24px #142b4b08}
+footer{padding:28px 15px 34px}
+footer a{background:#e7f5f5;padding:8px 15px;border-radius:999px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:600px){header{padding:28px 5% 38px}main{margin-top:22px}.subject{padding:20px}.grid{gap:14px}}
+
 </style>
 </head>
 <body>
