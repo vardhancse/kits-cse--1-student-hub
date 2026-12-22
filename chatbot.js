@@ -7,9 +7,9 @@
     #kits-ai-panel{position:fixed;right:22px;bottom:100px;z-index:9999;width:min(440px,calc(100vw - 28px));height:min(660px,calc(100dvh - 125px));display:none;flex-direction:column;background:#fff;border:1px solid #dbe5f2;border-radius:19px;box-shadow:0 18px 60px #0b1c3b35;overflow:hidden;font-family:'Segoe UI',Arial,sans-serif;color:#182238}
     #kits-ai-panel.kits-open{display:flex}
     .kits-chat-head{display:flex;align-items:center;gap:11px;padding:16px;background:linear-gradient(120deg,#111a35,#087f8c);color:white}
-    .kits-chat-avatar{width:48px;height:48px;display:grid;place-items:center;flex:0 0 48px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ffffff 0%,#e8f7ff 35%,#9cc9e8 70%,#4b79b6 100%);border:2px solid #8edcff;box-shadow:0 0 0 3px #ffffff20,0 0 18px #42c8ff88;color:#102b50;font-size:0;position:relative;overflow:hidden}
-    .kits-chat-avatar:before{content:"";position:absolute;width:31px;height:23px;left:7px;top:10px;border-radius:11px;background:#071a36;border:1px solid #4ccaff;box-shadow:inset 0 0 8px #000}
-    .kits-chat-avatar:after{content:"•  •";position:absolute;left:11px;top:11px;color:#44eaff;font:bold 15px/20px Arial;letter-spacing:2px;text-shadow:0 0 7px #28dfff}
+    .kits-chat-avatar{width:52px;height:52px;display:grid;place-items:center;flex:0 0 52px;border-radius:16px;background:linear-gradient(145deg,#f8fdff,#b9e4f5);border:1px solid #83d9f4;box-shadow:0 0 0 3px #ffffff20,0 0 20px #42c8ff77;overflow:hidden}
+    .kits-chat-avatar svg{display:block;width:46px;height:46px}
+    .kits-chat-avatar:before,.kits-chat-avatar:after{content:none}
     .kits-chat-title{font-weight:800;font-size:18px}.kits-chat-sub{font-size:13px;color:#d9f4f3;margin-top:3px}
     #kits-ai-close{margin-left:auto;border:0;background:#ffffff20;color:white;border-radius:9px;width:34px;height:34px;font-size:20px;cursor:pointer}
     #kits-ai-messages{flex:1;overflow:auto;padding:15px;background:#f4f7fc;display:flex;flex-direction:column;gap:11px}
@@ -31,30 +31,29 @@
   const panel=document.createElement("section");
   panel.id="kits-ai-panel";panel.setAttribute("aria-label","Radhima student help chatbot");
   panel.innerHTML=`
-    <div class="kits-chat-head"><div class="kits-chat-avatar" role="img" aria-label="Radhima friendly classic robot avatar">🤖</div><div><div class="kits-chat-title">Radhima</div><div class="kits-chat-sub">KITS CSE Student Assistant</div></div><button id="kits-ai-close" type="button" aria-label="Close chat">×</button></div>
+    <div class="kits-chat-head"><div class="kits-chat-avatar" role="img" aria-label="Radhima friendly blue-eyed robot face"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5v7" stroke="#087f8c" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="5" r="4" fill="#35d0bd"/><rect x="8" y="17" width="48" height="39" rx="13" fill="#f8fdff" stroke="#367da7" stroke-width="2.5"/><path d="M8 30H4v13h4M56 30h4v13h-4" fill="#a9d8ee" stroke="#367da7" stroke-width="2"/><rect x="14" y="25" width="36" height="19" rx="8" fill="#102b50"/><ellipse cx="24" cy="34.5" rx="3.5" ry="4.5" fill="#43eaff"/><ellipse cx="40" cy="34.5" rx="3.5" ry="4.5" fill="#43eaff"/><path d="M25 49h14" stroke="#087f8c" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="49" r="2" fill="#35d0bd"/><circle cx="47" cy="49" r="2" fill="#35d0bd"/></svg></div><div><div class="kits-chat-title">Radhima</div><div class="kits-chat-sub">KITS CSE Student Assistant</div></div><button id="kits-ai-close" type="button" aria-label="Close chat">×</button></div>
     <div id="kits-ai-messages" aria-live="polite"><div class="kits-msg bot">Hi! I'm Radhima, your KITS CSE study helper. I can explain beginner concepts in simple steps, share small code examples and help you explore Semester 1 subjects. What shall we learn today?</div><div class="kits-quick"><button type="button">Computer basics</button><button type="button">C programming basics</button><button type="button">Python basics</button><button type="button">Semester 1 subjects</button><button type="button">Study notes</button><button type="button">DSA basics</button></div></div>
     <form class="kits-chat-form" id="kits-ai-form"><button class="kits-voice-btn" id="kits-ai-mic" type="button" aria-label="Speak your question" title="Speak your question">🎙️</button><input id="kits-ai-input" type="text" maxlength="700" placeholder="Type or tap mic..." autocomplete="off" aria-label="Your question"><button id="kits-ai-send" type="submit">Send</button></form><div style="display:flex;justify-content:center;gap:8px;padding:0 10px 8px;background:#fff"><button class="kits-voice-btn" id="kits-ai-voice" type="button" aria-pressed="false">🔊 Voice replies: Off</button></div>
     <div class="kits-chat-note">Voice features depend on browser support and microphone permission • Answers are predefined</div>`;
   if (!launcher.isConnected) document.body.appendChild(launcher);
   document.body.appendChild(panel);
 
-  // Draggable launcher and chat panel (mouse, pen and touch).
+  // Reliable drag support for the floating launcher and the chat header.
   let launcherPosition = null;
   let panelPosition = null;
+  let activeDrag = null;
   let suppressLauncherClick = false;
 
-  function clampPosition(x, y, element) {
-    const margin = 8;
-    const rect = element.getBoundingClientRect();
-    const width = rect.width || element.offsetWidth || 170;
-    const height = rect.height || element.offsetHeight || 60;
+  function bounded(x, y, element) {
+    const r = element.getBoundingClientRect();
+    const w = r.width || 170, h = r.height || 58, pad = 8;
     return {
-      x: Math.max(margin, Math.min(window.innerWidth - width - margin, x)),
-      y: Math.max(margin, Math.min(window.innerHeight - height - margin, y))
+      x: Math.max(pad, Math.min(window.innerWidth - w - pad, x)),
+      y: Math.max(pad, Math.min(window.innerHeight - h - pad, y))
     };
   }
-  function setLauncherPosition(x, y) {
-    const p = clampPosition(x, y, launcher);
+  function moveLauncher(x, y) {
+    const p = bounded(x, y, launcher);
     launcherPosition = p;
     launcher.style.setProperty("position", "fixed", "important");
     launcher.style.setProperty("left", p.x + "px", "important");
@@ -62,78 +61,61 @@
     launcher.style.setProperty("right", "auto", "important");
     launcher.style.setProperty("bottom", "auto", "important");
   }
-  function setPanelPosition(x, y) {
-    const p = clampPosition(x, y, panel);
+  function movePanel(x, y) {
+    const p = bounded(x, y, panel);
     panelPosition = p;
+    panel.style.position = "fixed";
     panel.style.left = p.x + "px";
     panel.style.top = p.y + "px";
     panel.style.right = "auto";
     panel.style.bottom = "auto";
   }
-  function enableDrag(handle, onMove, ignoreInteractive) {
-    let pointerId = null, startX = 0, startY = 0, originX = 0, originY = 0, moved = false;
-    handle.style.touchAction = "none";
-    handle.addEventListener("pointerdown", event => {
-      if (event.button !== undefined && event.button !== 0) return;
-      if (ignoreInteractive && event.target.closest("button, a, input, textarea, select")) return;
-      pointerId = event.pointerId;
-      startX = event.clientX;
-      startY = event.clientY;
-      const origin = onMove.getPosition();
-      originX = origin.x;
-      originY = origin.y;
-      moved = false;
-      try { handle.setPointerCapture(pointerId); } catch (_) {}
-      event.preventDefault();
-    });
-    handle.addEventListener("pointermove", event => {
-      if (pointerId !== event.pointerId) return;
-      const dx = event.clientX - startX;
-      const dy = event.clientY - startY;
-      if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
-      if (moved) {
-        onMove(originX + dx, originY + dy);
-        if (handle === launcher) suppressLauncherClick = true;
-      }
-    });
-    const finish = event => {
-      if (pointerId !== event.pointerId) return;
-      try { if (handle.hasPointerCapture(pointerId)) handle.releasePointerCapture(pointerId); } catch (_) {}
-      pointerId = null;
-      if (moved && handle === launcher) {
-        setTimeout(() => { suppressLauncherClick = false; }, 250);
-      }
+  function beginDrag(handle, target, event) {
+    if (event.button !== undefined && event.button !== 0) return;
+    if (target === panel && event.target.closest("button")) return;
+    const r = target.getBoundingClientRect();
+    activeDrag = {
+      handle, target, pointerId: event.pointerId,
+      startX: event.clientX, startY: event.clientY,
+      originX: r.left, originY: r.top, moved: false
     };
-    handle.addEventListener("pointerup", finish);
-    handle.addEventListener("pointercancel", finish);
+    handle.style.touchAction = "none";
+    try { handle.setPointerCapture(event.pointerId); } catch (_) {}
+    event.preventDefault();
   }
-
-  enableDrag(launcher, Object.assign((x, y) => setLauncherPosition(x, y), {
-    getPosition: () => launcherPosition || {
-      x: launcher.getBoundingClientRect().left,
-      y: launcher.getBoundingClientRect().top
+  function dragMove(event) {
+    const d = activeDrag;
+    if (!d || d.pointerId !== event.pointerId) return;
+    const dx = event.clientX - d.startX, dy = event.clientY - d.startY;
+    if (Math.abs(dx) + Math.abs(dy) > 5) d.moved = true;
+    if (!d.moved) return;
+    if (d.target === launcher) {
+      moveLauncher(d.originX + dx, d.originY + dy);
+      suppressLauncherClick = true;
+    } else {
+      movePanel(d.originX + dx, d.originY + dy);
     }
-  }));
+  }
+  function endDrag(event) {
+    if (!activeDrag || activeDrag.pointerId !== event.pointerId) return;
+    const d = activeDrag;
+    try { if (d.handle.hasPointerCapture(event.pointerId)) d.handle.releasePointerCapture(event.pointerId); } catch (_) {}
+    activeDrag = null;
+    if (d.moved && d.target === launcher) setTimeout(() => { suppressLauncherClick = false; }, 350);
+  }
+  launcher.addEventListener("pointerdown", e => beginDrag(launcher, launcher, e));
   const chatHeader = panel.querySelector(".kits-chat-head");
   chatHeader.style.cursor = "grab";
-  enableDrag(chatHeader, Object.assign((x, y) => setPanelPosition(x, y), {
-    getPosition: () => {
-      const r = panel.getBoundingClientRect();
-      return { x: r.left, y: r.top };
-    }
-  }), true);
-
-  launcher.addEventListener("click", event => {
-    if (suppressLauncherClick) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-    }
+  chatHeader.addEventListener("pointerdown", e => beginDrag(chatHeader, panel, e));
+  window.addEventListener("pointermove", dragMove);
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
+  launcher.addEventListener("click", e => {
+    if (suppressLauncherClick) { e.preventDefault(); e.stopImmediatePropagation(); }
   }, true);
   window.addEventListener("resize", () => {
-    if (launcherPosition) setLauncherPosition(launcherPosition.x, launcherPosition.y);
-    if (panelPosition && panel.classList.contains("kits-open")) {
-      setPanelPosition(panelPosition.x, panelPosition.y);
-    }
+    if (launcherPosition) moveLauncher(launcherPosition.x, launcherPosition.y);
+    if (panelPosition && panel.classList.contains("kits-open")) movePanel(panelPosition.x, panelPosition.y);
   });
   const messages=panel.querySelector("#kits-ai-messages"),input=panel.querySelector("#kits-ai-input");
   function add(text,who){const el=document.createElement("div");el.className="kits-msg "+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;}
