@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Share and explore student mini projects from the KITS CSE community.">
+<title>Mini Projects | KITS CSE Student Hub</title>
+<style>
+:root{--navy:#0b1530;--navy2:#18345c;--teal:#35d0bd;--ink:#14213a;--muted:#65748b;--line:#e3eaf4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f4f7fc;color:var(--ink);line-height:1.6}
+header{background:#0b1530;color:#fff;padding:17px 6%;box-shadow:0 5px 24px #10172b22}
+nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.logo{font-weight:850;font-size:20px;letter-spacing:.7px;color:#8be9df}
+nav a{color:#e6edf8;text-decoration:none;font-size:14px;font-weight:650;margin-left:15px}
+nav a:hover{color:var(--teal)}
+.hero{padding:58px 7%;color:#fff;background:radial-gradient(ellipse at 90% 0%,#3e83b866,transparent 35%),linear-gradient(130deg,#09142b,#142c50 65%,#1e4a72)}
+.eyebrow{color:#8be9df;font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.hero h1{font-size:clamp(31px,5vw,46px);line-height:1.15;margin:12px 0}
+.hero p{max-width:650px;color:#e2eaf6}
+.hero .sub{margin-top:17px;font-size:13px;color:#bdcce0}
+main{max-width:1150px;margin:auto;padding:38px 6% 65px}
+.notice{padding:17px 19px;background:#fff8e8;border:1px solid #f2d99c;border-left:5px solid #e8b34e;border-radius:12px;color:#684c17;margin-bottom:30px;font-size:14px}
+.heading{margin:30px 0 17px}
+.heading h2{font-size:25px;color:#17264a}
+.heading p{color:var(--muted);font-size:14px;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px}
+.project{background:#fff;border:1px solid var(--line);border-radius:16px;padding:21px;box-shadow:0 8px 25px #14264a0a}
+.project .emoji{font-size:29px}
+.project h3{margin:10px 0 6px;color:#1b2d52}
+.project p{font-size:13px;color:var(--muted)}
+.tag{display:inline-block;margin-top:13px;padding:5px 10px;background:#eaf5f7;color:#087f8c;border-radius:20px;font-size:11px;font-weight:800}
+.formbox{margin-top:38px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 10px 30px #142b4b0a}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+label{display:block;font-size:13px;font-weight:750;color:#273957;margin-bottom:6px}
+input,select,textarea{width:100%;padding:12px 13px;border:1px solid #d7e0ec;border-radius:9px;font:inherit;font-size:14px;background:#fbfcff;color:var(--ink)}
+textarea{min-height:105px;resize:vertical}
+.full{grid-column:1/-1}
+input:focus,select:focus,textarea:focus{outline:2px solid #35d0bd66;border-color:#35b9ac}
+button{border:0;border-radius:9px;padding:13px 18px;background:#aab6c7;color:#fff;font-weight:800;font-size:14px;cursor:not-allowed}
+.small{font-size:12px;color:#738097;margin-top:10px}
+footer{text-align:center;background:#0b1530;color:#dbe6f5;padding:27px 15px;font-size:13px}
+@media(max-width:620px){.hero{padding:42px 6%}main{padding:28px 5% 48px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}nav a{margin-left:0;margin-right:10px}.formbox{padding:19px}}
+</style>
+</head>
+<body>
+<header><nav><div class="logo">KITS CSE HUB</div><div><a href="./index.html">Home</a><a href="./index.html#semester">Semester 1</a><a href="./index.html#resources">Resources</a><a href="./c-lab.html">C Coding Lab</a></div></nav></header>
+<div class="hero">
+ <div class="eyebrow">Build · Share · Learn</div>
+ <h1>Student Mini Projects</h1>
+ <p>A space for KITS CSE students to discover project ideas, showcase what they build and learn from one another.</p>
+ <div class="sub">Begin with a small idea. Keep building. Make it useful.</div>
+</div>
+<main>
+ <div class="notice"><strong>Submission system setup in progress.</strong> The project showcase page is ready, but online uploads are not active yet. We need to connect the secure database and file storage before students can submit projects. No files are uploaded or stored by this page yet.</div>
+ <div class="heading"><h2>Explore project areas</h2><p>Choose a field to start planning your mini project.</p></div>
+ <div class="grid">
+  <article class="project"><div class="emoji">💻</div><h3>C Programming</h3><p>Console applications, problem-solving tools and beginner-friendly programs.</p><span class="tag">C LANGUAGE</span></article>
+  <article class="project"><div class="emoji">🐍</div><h3>Python</h3><p>Automation, simple utilities, data handling and beginner projects.</p><span class="tag">PYTHON</span></article>
+  <article class="project"><div class="emoji">🌐</div><h3>Web Development</h3><p>Responsive websites, student portals and useful web applications.</p><span class="tag">HTML · CSS · JS</span></article>
+  <article class="project"><div class="emoji">🤖</div><h3>AI & Machine Learning</h3><p>Responsible beginner AI demos, classifiers and learning assistants.</p><span class="tag">AI / ML</span></article>
+  <article class="project"><div class="emoji">🔌</div><h3>IoT & Electronics</h3><p>Sensor-based prototypes and practical electronics projects.</p><span class="tag">IOT</span></article>
+  <article class="project"><div class="emoji">🗃️</div><h3>Database Projects</h3><p>Small applications that organise information using SQL databases.</p><span class="tag">SQL / DBMS</span></article>
+ </div>
+ <section class="formbox" aria-labelledby="submit-title">
+  <div class="heading" style="margin-top:0"><h2 id="submit-title">Submit your mini project</h2><p>Submission form preview — it will be enabled after the secure upload backend is connected.</p></div>
+  <form>
+   <div class="formgrid">
+    <div><label for="pname">Project title</label><input id="pname" placeholder="e.g. Student Attendance Tracker" disabled></div>
+    <div><label for="student">Student name</label><input id="student" placeholder="Your name" disabled></div>
+    <div><label for="branch">Department / year</label><input id="branch" placeholder="e.g. CSE – 1st Year" disabled></div>
+    <div><label for="tech">Technology</label><select id="tech" disabled><option>Select technology</option><option>C</option><option>Python</option><option>Web Development</option><option>AI / ML</option><option>IoT</option><option>Other</option></select></div>
+    <div class="full"><label for="description">Project description</label><textarea id="description" placeholder="What does your project do? What problem does it solve?" disabled></textarea></div>
+    <div><label for="github">GitHub repository link (optional)</label><input id="github" placeholder="https://github.com/..." disabled></div>
+    <div><label for="file">Project file / screenshots</label><input id="file" type="file" disabled></div>
+   </div>
+   <p style="margin-top:17px"><button type="button" disabled>Uploads will open after setup</button></p>
+   <p class="small">Safety: Never upload passwords, personal identity documents, private keys or other sensitive information.</p>
+  </form>
+ </section>
+</main>
+<footer><p>KITS CSE Student Hub · Independent student-created project</p><p>Mini Projects Showcase</p></footer>
+</body>
+</html>
