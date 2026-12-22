@@ -1,47 +1,88 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>C Code Lab | KITS CSE Student Hub</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Interactive C programming practice lab for KITS CSE students.">
+<title>C Programming Lab 3.0 | KITS CSE Student Hub</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#f3f6fc;color:#17243d}header{background:#0b1530;color:white;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header strong{font-size:20px;color:#75e4d7}header a{color:#e8f1ff;text-decoration:none;font-weight:700}.hero{padding:34px 6%;background:linear-gradient(125deg,#101b38,#1d4771);color:white}.hero h1{margin:0 0 8px;font-size:clamp(27px,5vw,40px)}.hero p{margin:0;color:#dce9f8;line-height:1.6}.wrap{max-width:1150px;margin:25px auto;padding:0 16px}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.toolbar label{font-weight:700}.toolbar select,.toolbar button,.action{border:0;border-radius:9px;padding:11px 15px;font-weight:700;cursor:pointer}.toolbar select{background:white;border:1px solid #d6e0ed;color:#17243d}.run{background:#087f70;color:white}.reset{background:#e5edf8;color:#25446b}.editor-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:15px}.pane{background:white;border:1px solid #dfe7f1;border-radius:15px;overflow:hidden;box-shadow:0 8px 25px #10284b0b}.pane-head{padding:13px 16px;background:#edf3fa;font-weight:800;display:flex;justify-content:space-between;align-items:center}.pane-head small{font-weight:500;color:#66758d}textarea{display:block;width:100%;resize:vertical;border:0;outline:none;padding:17px;font:14px/1.65 Consolas,monospace;color:#e6f0ff;background:#101a2e;min-height:390px;tab-size:4}#stdin{min-height:105px;background:#fbfdff;color:#1b2b45;border-top:1px solid #e4eaf2}#output{min-height:245px;margin:0;padding:16px;background:#101a2e;color:#c9f7df;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 Consolas,monospace}.hint{padding:13px 16px;color:#64748b;font-size:13px;line-height:1.55}.status{font-size:13px;color:#62728a;margin-left:auto}.examples{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.examples button{border:1px solid #cbd9ea;background:white;border-radius:20px;padding:8px 12px;color:#24517b;font-weight:700}.note{margin-top:17px;background:#fff8e8;border:1px solid #f2dfb5;padding:13px 15px;border-radius:12px;color:#715522;font-size:13px;line-height:1.6}.foot{text-align:center;color:#718096;font-size:12px;padding:25px}@media(max-width:760px){.editor-grid{grid-template-columns:1fr}textarea{min-height:330px}.wrap{margin-top:18px}}
-</style></head>
-<body><header><strong>KITS CSE HUB</strong><a href="index.html">← Back to Student Hub</a></header>
-<div class="hero"><h1>💻 C Programming Lab</h1><p>Write C code, provide input and run your program in the browser. Practise safely, experiment and learn by doing.</p></div>
+:root{--bg:#f3f6fc;--panel:#fff;--ink:#17243d;--muted:#718096;--line:#dfe7f1;--navy:#0b1530;--teal:#35d0bd;--code:#0c1425;--codeink:#e6efff;--soft:#edf3fa;--green:#087f70;--red:#c24141}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif}button,select,textarea{font:inherit}button{cursor:pointer}header{background:var(--navy);color:white;padding:14px max(5%,calc((100% - 1280px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #ffffff18}header strong{font-size:19px;letter-spacing:.5px;color:#75e4d7}header nav{display:flex;gap:16px;align-items:center}header a{color:#e8f1ff;text-decoration:none;font-weight:650;font-size:13px}.hero{padding:35px max(5%,calc((100% - 1280px)/2)) 38px;background:radial-gradient(circle at 90% 5%,#2b8d9a66,transparent 30%),linear-gradient(125deg,#101a35,#1d4771);color:white}.eyebrow{display:inline-block;padding:6px 10px;border:1px solid #9cebe055;background:#ffffff12;border-radius:30px;color:#9df4e7;font-size:11px;font-weight:800;letter-spacing:1px}.hero h1{font-size:clamp(28px,5vw,42px);margin:13px 0 8px}.hero p{max-width:680px;color:#d9e8f8;line-height:1.65;margin:0}.wrap{max-width:1280px;margin:24px auto;padding:0 18px}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.topline h2{font-size:19px;margin:0}.version{font-size:12px;color:#52718e;font-weight:800;background:#e3f5f3;padding:7px 11px;border-radius:20px}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;background:var(--panel);padding:12px;border:1px solid var(--line);border-radius:14px;margin-bottom:14px;box-shadow:0 5px 18px #142b4b08}.toolbar label{font-size:12px;font-weight:800;color:#52627a}.toolbar select,.btn{border:1px solid #d7e1ee;border-radius:9px;padding:10px 12px;background:white;color:#253956;font-size:12px;font-weight:750}.btn.primary{background:var(--green);color:white;border-color:var(--green)}.btn.dark{background:#142746;color:white;border-color:#142746}.btn:disabled{opacity:.55;cursor:wait}.status{margin-left:auto;font-size:12px;color:#64748b;font-weight:700}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#17a783;margin-right:6px}.workspace{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr);gap:14px;align-items:stretch}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:0 8px 24px #142b4b09;min-width:0}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 15px;background:var(--soft);font-size:13px;font-weight:850;color:#253956}.panelhead small{font-size:10px;color:#738198;font-weight:600}.editor-tools{display:flex;gap:6px}.tiny{border:1px solid #d4dfec;background:#fff;border-radius:7px;padding:6px 8px;font-size:10px;font-weight:800;color:#405675}.editor-wrap{background:var(--code);position:relative}.editor-wrap textarea{display:block;width:100%;min-height:430px;resize:vertical;border:0;outline:none;padding:18px;color:var(--codeink);background:var(--code);font:13px/1.7 "SFMono-Regular",Consolas,monospace;tab-size:4;white-space:pre;overflow:auto;caret-color:#61e7d3}.editorfoot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 13px;background:#111d33;color:#a9bad1;font-size:10px}.side{display:flex;flex-direction:column;gap:14px}.inputbox textarea{width:100%;min-height:100px;resize:vertical;border:0;outline:0;padding:13px;color:#243653;background:#fff;font:12px/1.6 Consolas,monospace}.output{min-height:225px;padding:14px;background:#0c1425;color:#b9f5d2;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.65 Consolas,monospace}.output.error{color:#ffb6b6}.output.muted{color:#8494ab}.help{padding:14px;line-height:1.6;font-size:12px;color:#5e6d82}.examples{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.examples button{border:1px solid #d2deed;background:white;border-radius:20px;padding:8px 11px;color:#31577d;font-size:11px;font-weight:750}.below{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.info{background:white;border:1px solid var(--line);border-radius:14px;padding:16px}.info h3{font-size:14px;margin:0 0 9px}.info p,.info li{font-size:12px;color:#66758b;line-height:1.65}.info ul{padding-left:18px;margin:0}.info p{margin:0}.note{margin-top:14px;background:#fff8e8;border:1px solid #f0dfb8;padding:13px 15px;border-radius:12px;color:#735a27;font-size:11px;line-height:1.6}.foot{text-align:center;color:#7b8799;font-size:11px;padding:24px 12px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#122443;color:white;padding:10px 15px;border-radius:10px;font-size:12px;box-shadow:0 8px 30px #0003;display:none;z-index:5}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr}.side .output-panel{grid-column:1/-1}.editor-wrap textarea{min-height:350px}}
+@media(max-width:560px){header{padding:13px 5%}header nav{gap:10px}.hero{padding:28px 5%}.wrap{padding:0 12px;margin-top:15px}.toolbar{gap:7px}.status{width:100%;margin:3px 0 0}.toolbar select{flex:1;min-width:130px}.side,.below{grid-template-columns:1fr}.side .output-panel{grid-column:auto}.editor-wrap textarea{min-height:320px}.btn{padding:10px}.panelhead{padding:11px}}
+</style>
+</head>
+<body>
+<header><strong>KITS CSE HUB</strong><nav><a href="index.html">← Student Hub</a><a href="study-notes.html">Study Notes</a></nav></header>
+<section class="hero"><span class="eyebrow">CODING WORKSPACE · VERSION 3.0</span><h1>💻 C Programming Lab</h1><p>Write C code, test your logic and practise programming right in your browser. Start with a sample or create your own program.</p></section>
 <main class="wrap">
-<div class="toolbar"><label for="level">Practice:</label><select id="level"><option value="hello">Hello World</option><option value="sum">Add two numbers</option><option value="even">Even or Odd</option><option value="factorial">Factorial</option><option value="array">Sum of array</option></select><button class="run" id="run">▶ Run C Code</button><button class="reset" id="reset">↺ Reset</button><span class="status" id="status">Ready</span></div>
-<div class="editor-grid"><section class="pane"><div class="pane-head">main.c <small>C language · GCC</small></div><textarea id="code" spellcheck="false" aria-label="C code editor">#include <stdio.h>
+<div class="topline"><h2>Your coding workspace</h2><span class="version">● LAB 3.0</span></div>
+<div class="toolbar">
+<label for="sample">START WITH</label><select id="sample"><option value="hello">Hello World</option><option value="sum">Add two numbers</option><option value="even">Even or Odd</option><option value="largest">Largest of three</option><option value="factorial">Factorial</option><option value="table">Multiplication table</option><option value="array">Array sum</option><option value="prime">Prime number</option><option value="string">String length</option><option value="loop">For loop demo</option></select>
+<button class="btn primary" id="run">▶ Run code</button><button class="btn" id="reset">↺ Reset</button><button class="btn" id="download">↓ Download .c</button><button class="btn" id="copy">Copy code</button><span class="status" id="status"><i class="dot"></i>Ready to code</span>
+</div>
+<div class="workspace">
+<section class="panel">
+<div class="panelhead"><span>⌨ main.c</span><div class="editor-tools"><small>C · GCC</small><button class="tiny" id="clear">Clear editor</button></div></div>
+<div class="editor-wrap"><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="C code editor">#include <stdio.h>
 
 int main(void) {
     printf("Hello, KITS CSE!\\n");
     return 0;
-}</textarea><div class="hint">Tip: use <b>scanf()</b> to read input. Your program's output appears in the panel on the right.</div></section>
-<section class="pane"><div class="pane-head">Program input <small>stdin</small></div><textarea id="stdin" spellcheck="false" aria-label="Program input" placeholder="Enter input values here..."></textarea><div class="pane-head">Output <small id="result-label">Waiting to run</small></div><pre id="output">Your program output will appear here.</pre><div class="hint">Compiler errors and program output are shown here.</div></section></div>
-<div class="examples"><button data-example="hello">Hello World</button><button data-example="sum">Sum of two numbers</button><button data-example="even">Even / Odd</button><button data-example="factorial">Factorial</button><button data-example="array">Array sum</button></div>
-<div class="note"><b>How it works:</b> This page sends your code to the Piston online compiler service to compile and run it. Internet access is required. Do not enter passwords, private information or confidential code. This is a learning tool; review code before running it.</div>
-</main><div class="foot">KITS CSE Student Hub · Independent student project</div>
+}</textarea></div>
+<div class="editorfoot"><span>Tip: Ctrl + Enter to run</span><span id="chars">0 characters</span><span>UTF-8 · C</span></div>
+</section>
+<div class="side">
+<section class="panel inputbox"><div class="panelhead"><span>⌁ Program input</span><small>stdin</small></div><textarea id="stdin" spellcheck="false" placeholder="Type input values here, one per line..."></textarea><div class="help">Enter values that your program reads using <b>scanf()</b>. Example: <code>12 8</code></div></section>
+<section class="panel output-panel"><div class="panelhead"><span>▣ Console output</span><small id="result-label">Waiting to run</small></div><pre class="output muted" id="output">Your program output will appear here.</pre><div class="help">Program output, compilation messages and errors appear here.</div></section>
+</div>
+</div>
+<div class="examples"><button data-example="hello">Hello World</button><button data-example="sum">Addition</button><button data-example="even">Even / Odd</button><button data-example="largest">Largest number</button><button data-example="factorial">Factorial</button><button data-example="table">Tables</button><button data-example="array">Array sum</button><button data-example="prime">Prime check</button><button data-example="string">String length</button></div>
+<div class="below">
+<div class="info"><h3>🚀 How to use the lab</h3><ul><li>Choose a sample program or type your own C code.</li><li>Enter input values in the Program input box if needed.</li><li>Press <b>Run code</b> and check the Console output.</li><li>Fix errors, edit your code and run it again.</li><li>Download your work as a <code>.c</code> file to keep it.</li></ul></div>
+<div class="info"><h3>📘 Beginner coding checklist</h3><ul><li>Input and output: <code>printf()</code>, <code>scanf()</code></li><li>Variables, data types and operators</li><li><code>if</code>, <code>else</code> and <code>switch</code></li><li><code>for</code>, <code>while</code> and <code>do while</code></li><li>Arrays, strings, functions and pointers</li></ul></div>
+</div>
+<div class="note"><b>External compiler notice:</b> Running code sends the program text and input to the Piston online compiler service. Internet access is required. Do not enter passwords, personal information, API keys or confidential code. Only run code you understand. This page does not save programs to an account.</div>
+</main>
+<div class="foot">KITS CSE Student Hub · Independent student project · C Programming Lab 3.0</div><div class="toast" id="toast" role="status"></div>
 <script>
 const samples={
-hello:{code:'#include <stdio.h>\\n\\nint main(void) {\\n    printf("Hello, KITS CSE!\\\\n");\\n    return 0;\\n}',input:''},
-sum:{code:'#include <stdio.h>\\n\\nint main(void) {\\n    int a, b;\\n    printf("Enter two numbers: ");\\n    scanf("%d %d", &a, &b);\\n    printf("Sum = %d\\\\n", a + b);\\n    return 0;\\n}',input:'12 8'},
-even:{code:'#include <stdio.h>\\n\\nint main(void) {\\n    int n;\\n    scanf("%d", &n);\\n    if (n % 2 == 0) printf("Even\\\\n");\\n    else printf("Odd\\\\n");\\n    return 0;\\n}',input:'17'},
-factorial:{code:'#include <stdio.h>\\n\\nint main(void) {\\n    int n;\\n    unsigned long long f = 1;\\n    scanf("%d", &n);\\n    if (n < 0 || n > 20) { printf("Enter a number from 0 to 20\\\\n"); return 0; }\\n    for (int i = 1; i <= n; i++) f *= i;\\n    printf("Factorial = %llu\\\\n", f);\\n    return 0;\\n}',input:'5'},
-array:{code:'#include <stdio.h>\\n\\nint main(void) {\\n    int n, a[100], sum = 0;\\n    scanf("%d", &n);\\n    if (n < 1 || n > 100) return 0;\\n    for (int i = 0; i < n; i++) { scanf("%d", &a[i]); sum += a[i]; }\\n    printf("Sum = %d\\\\n", sum);\\n    return 0;\\n}',input:'5\\n10 20 30 40 50'}
+hello:{code:'#include <stdio.h>\n\nint main(void) {\n    printf("Hello, KITS CSE!\\\\n");\n    return 0;\n}',input:''},
+sum:{code:'#include <stdio.h>\n\nint main(void) {\n    int a, b;\n    printf("Enter two numbers: ");\n    scanf("%d %d", &a, &b);\n    printf("Sum = %d\\\\n", a + b);\n    return 0;\n}',input:'12 8'},
+even:{code:'#include <stdio.h>\n\nint main(void) {\n    int n;\n    printf("Enter a number: ");\n    scanf("%d", &n);\n    if (n % 2 == 0) printf("Even\\\\n");\n    else printf("Odd\\\\n");\n    return 0;\n}',input:'17'},
+largest:{code:'#include <stdio.h>\n\nint main(void) {\n    int a, b, c;\n    scanf("%d %d %d", &a, &b, &c);\n    if (a >= b && a >= c) printf("Largest = %d\\\\n", a);\n    else if (b >= a && b >= c) printf("Largest = %d\\\\n", b);\n    else printf("Largest = %d\\\\n", c);\n    return 0;\n}',input:'12 45 28'},
+factorial:{code:'#include <stdio.h>\n\nint main(void) {\n    int n;\n    unsigned long long f = 1;\n    scanf("%d", &n);\n    if (n < 0 || n > 20) { printf("Enter 0 to 20\\\\n"); return 0; }\n    for (int i = 1; i <= n; i++) f *= i;\n    printf("Factorial = %llu\\\\n", f);\n    return 0;\n}',input:'5'},
+table:{code:'#include <stdio.h>\n\nint main(void) {\n    int n;\n    scanf("%d", &n);\n    for (int i = 1; i <= 10; i++)\n        printf("%d x %d = %d\\\\n", n, i, n * i);\n    return 0;\n}',input:'7'},
+array:{code:'#include <stdio.h>\n\nint main(void) {\n    int n, a[100], sum = 0;\n    scanf("%d", &n);\n    if (n < 1 || n > 100) return 0;\n    for (int i = 0; i < n; i++) { scanf("%d", &a[i]); sum += a[i]; }\n    printf("Sum = %d\\\\n", sum);\n    return 0;\n}',input:'5\n10 20 30 40 50'},
+prime:{code:'#include <stdio.h>\n\nint main(void) {\n    int n, prime = 1;\n    scanf("%d", &n);\n    if (n <= 1) prime = 0;\n    for (int i = 2; i <= n / i; i++) if (n % i == 0) { prime = 0; break; }\n    if (prime) printf("Prime\\\\n"); else printf("Not prime\\\\n");\n    return 0;\n}',input:'29'},
+string:{code:'#include <stdio.h>\n#include <string.h>\n\nint main(void) {\n    char name[100];\n    fgets(name, sizeof(name), stdin);\n    name[strcspn(name, "\\\\n")] = '\\0';\n    printf("Length = %zu\\\\n", strlen(name));\n    return 0;\n}',input:'KITS CSE'},
+loop:{code:'#include <stdio.h>\n\nint main(void) {\n    for (int i = 1; i <= 5; i++)\n        printf("Count: %d\\\\n", i);\n    return 0;\n}',input:''}
 };
-const code=document.getElementById('code'),stdin=document.getElementById('stdin'),output=document.getElementById('output'),status=document.getElementById('status');
-function load(k){code.value=samples[k].code;stdin.value=samples[k].input;output.textContent='Ready to run.';document.getElementById('result-label').textContent='Waiting to run';status.textContent='Ready';}
-document.querySelectorAll('[data-example]').forEach(b=>b.addEventListener('click',()=>load(b.dataset.example)));
-document.getElementById('level').addEventListener('change',e=>load(e.target.value));
-document.getElementById('reset').addEventListener('click',()=>load('hello'));
-document.getElementById('run').addEventListener('click',async()=>{
-const btn=document.getElementById('run');btn.disabled=true;status.textContent='Compiling…';output.textContent='Sending code to compiler…';document.getElementById('result-label').textContent='Running';
+const $=id=>document.getElementById(id),code=$('code'),stdin=$('stdin'),output=$('output'),status=$('status'),run=$('run');
+function message(s){const t=$('toast');t.textContent=s;t.style.display='block';clearTimeout(message.timer);message.timer=setTimeout(()=>t.style.display='none',1800);}
+function refreshCount(){$('chars').textContent=code.value.length+' characters';}
+function load(k){const x=samples[k]||samples.hello;code.value=x.code;stdin.value=x.input;output.textContent='Ready to run.';output.className='output muted';$('result-label').textContent='Waiting to run';status.textContent='Ready to code';refreshCount();}
+$('sample').addEventListener('change',e=>load(e.target.value));
+document.querySelectorAll('[data-example]').forEach(b=>b.addEventListener('click',()=>{$('sample').value=b.dataset.example;load(b.dataset.example);}));
+$('reset').addEventListener('click',()=>{$('sample').value='hello';load('hello');});
+$('clear').addEventListener('click',()=>{code.value='';refreshCount();code.focus();});
+code.addEventListener('input',refreshCount);
+code.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const a=code.selectionStart,b=code.selectionEnd;code.setRangeText('    ',a,b,'end');refreshCount();}if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run.click();}});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(code.value);message('Code copied');}catch(e){code.select();message('Select and copy your code');}});
+$('download').addEventListener('click',()=>{const blob=new Blob([code.value],{type:'text/x-c'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='main.c';a.click();URL.revokeObjectURL(url);message('main.c downloaded');});
+run.addEventListener('click',async()=>{
+if(!code.value.trim()){message('Write some C code first');return;}
+run.disabled=true;status.textContent='Compiling…';output.className='output muted';output.textContent='Sending code to the online compiler…';$('result-label').textContent='Running';
 try{
-const response=await fetch('https://emkc.org/api/v2/piston/execute',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({language:'c',version:'10.2.0',files:[{name:'main.c',content:code.value}],stdin:stdin.value,args:[],compile_timeout:10000,run_timeout:3000})});
+const response=await fetch('https://emkc.org/api/v2/piston/execute',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({language:'c',version:'10.2.0',files:[{name:'main.c',content:code.value}],stdin:stdin.value,args:[],compile_timeout:10000,run_timeout:4000})});
 if(!response.ok)throw new Error('Compiler service returned HTTP '+response.status);
-const data=await response.json();const compile=data.compile||{},run=data.run||{};
-const result=[compile.output,run.output,compile.stderr,run.stderr].filter(Boolean).join('\\n');
-output.textContent=result||'Program finished with no output.';
-document.getElementById('result-label').textContent=run.code===0?'Finished':'Check result';
-status.textContent=run.code===0?'Completed':'Finished with errors';
-}catch(err){output.textContent='Unable to reach the online compiler. Check your internet connection and try again.\\n\\n'+err.message+'\\n\\nYou can still write and practise code here.';status.textContent='Connection issue';document.getElementById('result-label').textContent='Unavailable';}
-finally{btn.disabled=false;}
+const data=await response.json(),compile=data.compile||{},result=data.run||{};
+const parts=[];if(compile.output)parts.push(compile.output);if(result.output)parts.push(result.output);if(compile.stderr)parts.push('Compilation messages:\n'+compile.stderr);if(result.stderr)parts.push('Runtime messages:\n'+result.stderr);
+output.textContent=parts.join('\n')||'Program finished with no output.';
+const failed=(compile.code&&compile.code!==0)||(result.code&&result.code!==0)||compile.stderr||result.stderr;
+output.className='output'+(failed?' error':'');$('result-label').textContent=failed?'Check errors':'Finished successfully';status.textContent=failed?'Finished with messages':'Run complete';
+}catch(err){output.className='output error';output.textContent='Could not connect to the online compiler. Check your internet connection and try again.\n\n'+err.message;status.textContent='Connection issue';$('result-label').textContent='Compiler unavailable';}
+finally{run.disabled=false;}
 });
-</script></body></html>
+refreshCount();
+</script>
+</body></html>
