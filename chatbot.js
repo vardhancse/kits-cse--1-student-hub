@@ -15,6 +15,16 @@
     #kits-ai-messages{flex:1;overflow:auto;padding:15px;background:#f4f7fc;display:flex;flex-direction:column;gap:11px}
     .kits-msg{max-width:90%;padding:13px 15px;border-radius:14px;font-size:15px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
     .kits-msg.bot{align-self:flex-start;background:#fff;border:1px solid #e3eaf4;border-bottom-left-radius:4px}
+    /* High-contrast Radhima replies for the charcoal site theme */
+    #kits-ai-panel .kits-msg.bot{background:#303947!important;color:#ffffff!important;border:1px solid #566274!important;text-shadow:none!important}
+    #kits-ai-panel .kits-msg.bot *{color:#ffffff!important}
+    #kits-ai-messages{background:#1b2029!important}
+    #kits-ai-panel{background:#202631!important;color:#f5f7fa!important}
+    #kits-ai-panel .kits-quick button{background:#303947!important;color:#ffffff!important;border-color:#596579!important}
+    #kits-ai-panel .kits-chat-form{background:#202631!important;border-top-color:#3b4554!important}
+    #kits-ai-panel #kits-ai-input{background:#303947!important;color:#ffffff!important;border-color:#596579!important}
+    #kits-ai-panel #kits-ai-input::placeholder{color:#c0c8d4!important}
+    #kits-ai-panel .kits-chat-note{background:#202631!important;color:#c0c8d4!important}
     .kits-msg.user{align-self:flex-end;background:#dceafe;color:#12346a;border-bottom-right-radius:4px}
     .kits-quick{display:flex;flex-wrap:wrap;gap:7px;margin-top:3px}
     .kits-quick button{border:1px solid #b9d4ef;background:#fff;color:#14528a;border-radius:20px;padding:9px 12px;font-size:13px;cursor:pointer}
