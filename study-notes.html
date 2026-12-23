@@ -1,104 +1,87 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Beginner-friendly CSE study notes for programming, databases, DSA and core computer science subjects.">
 <title>Study Notes | KITS CSE Student Hub</title>
 <style>
-* { box-sizing:border-box; }
-html { scroll-behavior:smooth; }
-body { margin:0; font-family:'Segoe UI',Arial,sans-serif; background:linear-gradient(145deg,#f4f6fb,#eaf2f8); color:#182238; }
-header { background:linear-gradient(120deg,#111a35,#087f8c); color:white; text-align:center; padding:42px 15px; box-shadow:0 8px 24px #10172b22; }
-header h1 { margin:0 0 10px; font-size:clamp(27px,5vw,38px); }
-header p { color:#dcecf2; line-height:1.7; }
-main { max-width:900px; margin:32px auto; padding:15px; }
-.card { background:white; margin:18px 0; padding:25px; border-radius:16px; border:1px solid #e3e9f3; box-shadow:0 8px 25px #14264a0b; transition:transform .2s,box-shadow .2s,border-color .2s; }
-.card:hover { transform:translateY(-4px); box-shadow:0 15px 30px #14264a17; border-color:#8be9df; }
-.card h2 { margin-top:0; color:#1b2d52; }
-.card p { color:#66738b; line-height:1.65; }
-a { display:inline-block; background:#087f8c; color:white; padding:11px 17px; border-radius:9px; text-decoration:none; font-weight:700; transition:background .2s,transform .2s; }
-a:hover { background:#5b4bd8; transform:translateY(-1px); }
-footer { text-align:center; padding:25px; color:#66738b; }
-footer a { margin-top:10px; }
-
-/* Refined visual theme */
-:root{--navy:#0b1530;--teal:#35d0bd;--gold:#ffd27d;--ink:#14213a;--muted:#65748b}
-body{background:linear-gradient(145deg,#f7f9fd,#eaf2fa);color:var(--ink)}
-header{background:radial-gradient(circle at 90% 0%,#356da0,transparent 40%),linear-gradient(120deg,#09142b,#172e51);border-bottom:3px solid var(--teal)}
-main{max-width:980px}
-.card{position:relative;overflow:hidden;border-radius:18px;border-color:#e3eaf4;box-shadow:0 10px 30px #142b4b0a;padding:27px}
-.card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--teal),#6b9fe0,var(--gold))}
-.card:hover{transform:translateY(-5px);box-shadow:0 18px 36px #142b4b16}
-.card h2{letter-spacing:-.3px}
-a{background:linear-gradient(110deg,#087f8c,#245b9e);border-radius:999px}
-a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-
-/* Professional charcoal interface */
-:root{--navy:#171d27;--teal:#c5d0df;--gold:#d5c39b;--ink:#edf1f7;--muted:#b5bfce}
-body{background:#171c24!important;color:#edf1f7!important}
-header{background:radial-gradient(circle at 90% 0%,#71809640,transparent 40%),linear-gradient(120deg,#171d27,#293647)!important}
-header p{color:#d0d8e3!important}
-.card{background:linear-gradient(145deg,#293341,#222a35)!important;color:#edf1f7!important;border:1px solid #414d5e!important;border-radius:18px!important;box-shadow:0 12px 28px #0003!important}
-.card h2{color:#f5f7fa!important}.card p{color:#c2cbd7!important}
-.card:hover{border-color:#8492a6!important;box-shadow:0 18px 35px #0005!important}
-a{background:#cbd5e1!important;color:#171d27!important}
-a:hover{background:#fff!important}
-footer{color:#b9c3d0!important}
-
+:root{color-scheme:dark;--bg:#171c24;--surface:#242d39;--surface2:#202833;--line:#3c4858;--text:#f1f4f8;--muted:#c0cad7;--accent:#cbd7e6;--accent2:#8fc9c4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 Inter,"Segoe UI",Arial,sans-serif}
+header{padding:48px 6% 42px;background:radial-gradient(circle at 85% 5%,#657b9638,transparent 32%),linear-gradient(125deg,#151b25,#2a394b);border-bottom:1px solid var(--line)}
+.hero-inner,main{max-width:1120px;margin:auto}.eyebrow{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#d1dbe7;font-weight:800}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.1;letter-spacing:-1.3px;margin:10px 0}
+header p{max-width:680px;color:#d4dce6;margin:10px 0 0}.toplink{display:inline-block;margin-top:20px;color:#fff;text-decoration:none;border:1px solid #718096;padding:8px 13px;border-radius:999px}
+main{padding:30px 18px 55px}.intro{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:24px}
+.intro strong{color:#fff}.intro p{margin:5px 0;color:var(--muted)}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:24px 0}
+input{flex:1 1 260px;min-width:0;background:#222b36;color:#fff;border:1px solid #536174;border-radius:12px;padding:14px 16px;font:inherit;outline:none}
+input:focus{border-color:#cbd7e6;box-shadow:0 0 0 3px #cbd7e622}
+.count{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
+.card{position:relative;background:linear-gradient(145deg,#293442,#222b36);border:1px solid var(--line);border-radius:17px;padding:22px;min-height:205px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);border-color:#8798ad;box-shadow:0 16px 30px #0004}
+.icon{font-size:25px}.level{display:inline-block;margin-top:12px;padding:4px 9px;border-radius:999px;background:#354252;color:#e0e8f1;font-size:11px;font-weight:700;letter-spacing:.3px}
+h2{font-size:19px;margin:9px 0 6px;color:#fff}.card p{margin:0;color:var(--muted);font-size:14px}
+.card a{display:inline-block;margin-top:17px;color:#e5edf6;font-weight:800;text-decoration:none;border-bottom:1px solid #8293a8;padding-bottom:2px}
+.card a:hover{color:#fff;border-color:#fff}
+.section-title{margin:34px 0 15px}.section-title h2{font-size:23px}.section-title p{color:var(--muted);margin:4px 0}
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.step{background:#222b36;border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--muted);font-size:13px}.step b{display:block;color:#f4f6f9;margin-bottom:4px}
+.empty{display:none;padding:25px;text-align:center;color:var(--muted);border:1px dashed #64748b;border-radius:14px}
+footer{text-align:center;color:#aeb9c8;padding:25px 15px;border-top:1px solid var(--line);background:#141920;font-size:13px}
+a:focus-visible{outline:3px solid #d8e4f2;outline-offset:3px}
+@media(max-width:600px){header{padding:38px 6% 34px}main{padding:22px 14px 42px}.card{min-height:0;padding:19px}}
 </style>
 </head>
 <body>
-
-<header>
-<h1>Programming Study Notes</h1>
-<p>KITS CSE Student Hub</p>
-<p>From Beginner to Advanced</p>
-</header>
-
+<header><div class="hero-inner">
+<div class="eyebrow">KITS CSE Student Hub · Learning Resources</div>
+<h1>Study Notes Library</h1>
+<p>Learn one concept at a time. Start with beginner-friendly explanations, practise with examples, and build your way toward advanced CSE topics.</p>
+<a class="toplink" href="index.html">← Back to Student Hub</a>
+</div></header>
 <main>
-<div class="card">
-<h2>C Programming</h2>
-<p>Learn C from fundamentals to pointers, memory management and advanced concepts.</p>
-<a href="notes/c-programming.html">Explore C Notes →</a>
+<div class="intro"><strong>How to use these notes</strong><p>Read the topic in order, type each code example yourself, change the inputs, and solve the practice tasks without copying. These are independent student learning notes; follow your current faculty syllabus for exam coverage.</p></div>
+<div class="tools"><input id="noteSearch" type="search" placeholder="Search notes (e.g. pointers, Python, DBMS)..." aria-label="Search study notes"><span class="count" id="resultCount" aria-live="polite">6 learning guides</span></div>
+<div class="grid" id="noteGrid">
+<article class="card" data-search="c programming language basics variables loops functions arrays strings pointers memory files beginner"><div class="icon">💻</div><span class="level">BEGINNER → ADVANCED</span><h2>C Programming</h2><p>Start with syntax, input/output and conditions. Continue through functions, arrays, strings, pointers and file handling.</p><a href="notes/c-programming.html">Open C notes →</a></article>
+<article class="card" data-search="python programming basics data types loops functions modules oop files projects"><div class="icon">🐍</div><span class="level">BEGINNER → ADVANCED</span><h2>Python Programming</h2><p>Learn readable code, collections, loops, functions, object-oriented programming, files and mini projects.</p><a href="notes/python.html">Open Python notes →</a></article>
+<article class="card" data-search="java programming oop classes objects inheritance collections exceptions"><div class="icon">☕</div><span class="level">FOUNDATIONS → OOP</span><h2>Java Programming</h2><p>Understand Java syntax, classes, objects, inheritance, interfaces, collections and exception handling.</p><a href="notes/java.html">Open Java notes →</a></article>
+<article class="card" data-search="sql database queries tables joins group by subqueries normalization transactions"><div class="icon">🗄️</div><span class="level">DATABASE FOUNDATIONS</span><h2>SQL & Databases</h2><p>Practise table creation, queries, filtering, joins, aggregate functions, normalization and transactions.</p><a href="notes/sql.html">Open SQL notes →</a></article>
+<article class="card" data-search="dsa data structures algorithms arrays strings sorting searching linked lists stacks queues trees graphs dynamic programming"><div class="icon">🧠</div><span class="level">PROBLEM SOLVING</span><h2>Data Structures & Algorithms</h2><p>Build problem-solving step by step with complexity, searching, sorting, linked lists, trees and graphs.</p><a href="notes/dsa.html">Open DSA notes →</a></article>
+<article class="card" data-search="cpp c++ html css javascript web development dbms operating systems os computer networks networking artificial intelligence machine learning git software engineering"><div class="icon">🌐</div><span class="level">CORE CSE SUBJECTS</span><h2>More CSE Topics</h2><p>Explore C++, web development, DBMS, operating systems, computer networks, AI/ML and software engineering.</p><a href="notes/more-cse-topics.html">Explore CSE topics →</a></article>
 </div>
-
-<div class="card">
-<h2>Python</h2>
-<p>Learn Python basics, functions, OOP, modules and advanced programming.</p>
-<a href="notes/python.html">Explore Python Notes →</a>
-</div>
-
-<div class="card">
-<h2>Java</h2>
-<p>Learn Java fundamentals, object-oriented programming and advanced concepts.</p>
-<a href="notes/java.html">Explore Java Notes →</a>
-</div>
-
-<div class="card">
-<h2>SQL</h2>
-<p>Learn databases, queries, joins, subqueries and advanced SQL.</p>
-<a href="notes/sql.html">Explore SQL Notes →</a>
-</div>
-
-<div class="card">
-<h2>Data Structures and Algorithms</h2>
-<p>Learn problem-solving, data structures, algorithms and complexity analysis.</p>
-<a href="notes/dsa.html">Explore DSA Notes →</a>
-</div>
-
-<div class="card">
-<h2>More CSE Subjects</h2>
-<p>Explore C++, HTML, CSS, JavaScript, DBMS, Operating Systems, Computer Networks, AI and other core computer science topics.</p>
-<a href="notes/more-cse-topics.html">Explore More CSE Notes →</a>
+<div class="empty" id="emptyState">No matching notes found. Try a different keyword.</div>
+<div class="section-title"><h2>A simple learning order</h2><p>Build strong foundations before moving to advanced subjects.</p></div>
+<div class="path">
+<div class="step"><b>01 · Programming</b>Start with C or Python and practise basic problems.</div>
+<div class="step"><b>02 · Problem solving</b>Learn arrays, functions, searching and sorting.</div>
+<div class="step"><b>03 · Databases</b>Study SQL, tables, keys and joins.</div>
+<div class="step"><b>04 · Core subjects</b>Explore DSA, DBMS, OS and computer networks.</div>
+<div class="step"><b>05 · Build projects</b>Use HTML, CSS and JavaScript to create small projects.</div>
 </div>
 </main>
-
-<footer>
-<p>Created for KITS CSE Students</p>
-<a href="index.html">Back to Home</a>
-</footer>
-
+<footer><p>KITS CSE Student Hub · Independent student learning resource</p><p>Use your latest college syllabus and faculty instructions as the final guide.</p></footer>
+<script>
+(function(){
+ const input=document.getElementById('noteSearch');
+ const cards=Array.from(document.querySelectorAll('.card'));
+ const count=document.getElementById('resultCount');
+ const empty=document.getElementById('emptyState');
+ function filter(){
+  const q=input.value.trim().toLowerCase();
+  let visible=0;
+  cards.forEach(card=>{
+   const match=(card.innerText+' '+card.dataset.search).toLowerCase().includes(q);
+   card.hidden=!match;
+   if(match) visible++;
+  });
+  count.textContent=visible+' learning guide'+(visible===1?'':'s');
+  empty.style.display=visible?'none':'block';
+ }
+ input.addEventListener('input',filter);
+})();
+</script>
 </body>
 </html>
-
