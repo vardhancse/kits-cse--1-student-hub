@@ -16,9 +16,10 @@
     .kits-msg{max-width:90%;padding:13px 15px;border-radius:14px;font-size:15px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
     .kits-msg.bot{align-self:flex-start;background:#fff;border:1px solid #e3eaf4;border-bottom-left-radius:4px}
     /* High-contrast Radhima replies for the charcoal site theme */
-    #kits-ai-panel .kits-msg.bot{background:#303947!important;color:#ffffff!important;border:1px solid #566274!important;text-shadow:0 0 1px #fff!important;font-weight:600!important;opacity:1!important;filter:none!important}
-    #kits-ai-panel .kits-msg.bot,.kits-msg.bot *{color:#fff!important;-webkit-text-fill-color:#fff!important}
-    #kits-ai-panel .kits-msg.bot{font-size:16px!important;line-height:1.7!important}
+    #kits-ai-panel .kits-msg.bot{background:#252d39!important;color:#ffffff!important;border:1px solid #64748b!important;text-shadow:0 0 5px #ffffff55!important;font-weight:700!important;opacity:1!important;filter:none!important}
+    #kits-ai-panel .kits-msg.bot,.kits-msg.bot *{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+    #kits-ai-panel .kits-msg.bot{font-size:16px!important;line-height:1.75!important;letter-spacing:.12px!important}
+    #kits-ai-panel .kits-msg.bot::selection{background:#4778e8!important;color:#fff!important}
     #kits-ai-panel .kits-msg.bot *{color:#ffffff!important}
     #kits-ai-messages{background:#1b2029!important}
     #kits-ai-panel{background:#202631!important;color:#f5f7fa!important}
