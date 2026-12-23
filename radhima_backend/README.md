@@ -1,9 +1,16 @@
-# Radhima 9.0 — Python backend starter
+# Radhima 10.0 — Python-only intelligence engine
 
-This folder contains the first Python API for Radhima. The API provides:
+This folder contains Radhima's rule-based Python API.
 
-- `GET /health` — health check
-- `POST /chat` — accepts a message and returns a prepared beginner-friendly answer
+## What's new in 10.0
+
+- Intent handling for greetings, thanks, help requests and jokes.
+- Expanded structured knowledge for C, Python, Java, HTML, CSS, JavaScript, SQL, DSA, networking, operating systems and AI basics.
+- Beginner-friendly explanations with key points.
+- Optional code/example responses for supported topics.
+- Short follow-up context through the `previous_topic` request field.
+- Honest fallback responses when a topic is not in the prepared knowledge base.
+- No external AI API and no external model calls.
 
 ## Run locally
 
@@ -20,16 +27,21 @@ uvicorn main:app --reload
 
 Open `http://127.0.0.1:8000/docs` to try the API.
 
-## Important current limitations
+## API
 
-This is a rule-based Python tutor starter, not a full ChatGPT-like language model. It has no live web access, no persistent conversation memory, and no PDF upload endpoint yet. The existing website chatbot has not been switched to this API yet.
+- `GET /health` — health check and version.
+- `POST /chat` — accepts `{"message":"Explain Python","previous_topic":null}` and returns a prepared answer, detected topic and engine mode.
 
-GitHub Pages serves static files and cannot run this Python API. Deploy this folder to a separate Python hosting service before connecting the website. Check the host's current free-tier limits and privacy terms before choosing it. Do not put API keys, passwords or private student information in this public repository.
+## Important limitations
 
-## Before public deployment
+Radhima 10.0 is a deterministic Python rule-based assistant, not a generative AI model. It cannot answer every question, browse live websites, or learn new facts automatically. Its short context is supplied by the client in each request; no server-side chat history is stored.
 
-1. Choose a Python host.
-2. Configure the production CORS origin to the exact student-hub website origin.
-3. Add rate limiting and request logging that avoids storing private chat contents.
-4. Test the health endpoint and chat endpoint.
-5. Only then configure the website connector with the deployed API URL.
+GitHub Pages serves static files and cannot run this Python API. The backend must be deployed to a separate Python hosting service before the website can call it. Check the host's current free-tier limits and privacy terms before choosing it. Do not put passwords, API keys or private student information in this public repository.
+
+## Before connecting the website
+
+1. Choose a Python host and deploy this folder.
+2. Configure CORS for the exact student-hub website origin.
+3. Add rate limiting and avoid logging private chat contents.
+4. Test `/health` and `/chat`.
+5. Connect the website UI to the deployed API URL only after testing.
