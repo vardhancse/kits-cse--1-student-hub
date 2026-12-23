@@ -1,6 +1,6 @@
 {
-  "version": "6.0",
-  "about": "Radhima 6.0 expanded first-year KITS CSE subject support, practical lab guidance, project documentation and beginner technical learning.",
+  "version": "8.0",
+  "about": "Radhima 8.0 expanded first-year KITS CSE subject support, practical lab guidance, project documentation and beginner technical learning.",
   "topics": [
     {
       "title": "C programming",
@@ -214,7 +214,7 @@
     },
     {
       "title": "Website learning resources",
-      "answer": "The Resources section currently includes Study Notes, Previous Papers, Lab Programs, Announcements, Syllabus and Placement Preparation. Some cards may be placeholders until their resources or links are added.",
+      "answer": "The Resources section includes Study Notes, Previous Papers, C Programming Lab, Mini Projects and Placement Preparation. A resource should only be described as available when its page or file is present.",
       "keywords": "website resources notes papers labs announcements"
     },
     {
@@ -224,12 +224,12 @@
     },
     {
       "title": "Website Semester 1 subjects",
-      "answer": "The Semester 1 section lists Physics, C Programming, AI Lab, DTI, UHV, Mathematics (LAC), BEEE – Electronics and BEER – Electrical. Select a subject card to see its description; subject-specific notes can be added as the site grows.",
+      "answer": "The Semester 1 section lists Physics, C Programming, AI Lab, DTI, UHV, Mathematics (LAC), BEEE – Electronics and BEEE – Electrical. Select a subject card to see its description; subject-specific notes can be added as the site grows.",
       "keywords": "semester 1 subjects kits"
     },
     {
       "title": "Website syllabus link",
-      "answer": "The Resources section has a syllabus card linking to the GATE CSE 2027 syllabus PDF. This is a GATE syllabus resource, not necessarily the official KITS Semester 1 syllabus. Check the document title before relying on it for college exams.",
+      "answer": "The student hub's Resources section should show only resources that are actually available. Do not describe a GATE syllabus link as a Semester 1 subject syllabus; students should follow their official college syllabus.",
       "keywords": "website syllabus pdf gate"
     },
     {
