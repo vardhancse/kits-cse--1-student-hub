@@ -16,7 +16,7 @@ style.textContent=`
 @media(min-width:768px){
   .radhima-tools{gap:5px;padding:7px 10px;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}
   .radhima-tools button,.radhima-pdf-label{padding:6px 9px;font-size:11px;flex:0 0 auto}
-  .radhima-tools button:nth-of-type(n+6){display:none}
+  .radhima-tools button:nth-of-type(n+5){display:none}
 }
 `;
 document.head.appendChild(style);
