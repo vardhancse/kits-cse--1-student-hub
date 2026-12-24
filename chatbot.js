@@ -38,7 +38,10 @@
     @media(max-width:480px){#kits-ai-launcher{right:14px;bottom:14px}#kits-ai-panel{right:8px;bottom:76px;width:calc(100vw - 16px);height:calc(100dvh - 94px)}}
     /* Larger, less crowded desktop chat window */
     @media(min-width:768px){
-      #kits-ai-panel{right:24px;bottom:24px;width:min(680px,calc(100vw - 48px));height:min(820px,calc(100dvh - 48px));max-height:calc(100dvh - 48px);border-radius:22px}
+      #kits-ai-panel{right:24px;bottom:24px;width:min(760px,calc(100vw - 48px));height:min(860px,calc(100dvh - 48px));max-height:calc(100dvh - 48px);border-radius:22px}
+      #kits-ai-panel .kits-quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+      #kits-ai-panel .kits-quick button{min-width:0;white-space:normal;padding:9px 8px;font-size:12px}
+      #kits-ai-panel .kits-quick button:nth-child(n+5){display:none}
       #kits-ai-messages{padding:20px;gap:13px}
       .kits-msg{max-width:88%;font-size:16px;padding:14px 17px}
       .kits-quick{gap:6px}
