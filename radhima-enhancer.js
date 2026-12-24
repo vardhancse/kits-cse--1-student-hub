@@ -13,6 +13,11 @@ style.textContent=`
 .radhima-pdf-label input{display:none}.radhima-status{font-size:10px;color:#d8f8f3;margin-left:auto}
 .radhima-msg-meta{font-size:11px;color:#687b94;margin-top:5px}
 .radhima-progress{height:4px;background:#e8eef7;border-radius:5px;overflow:hidden;margin:5px 0}.radhima-progress span{display:block;height:100%;width:100%;background:#12a6a0}
+@media(min-width:768px){
+  .radhima-tools{gap:5px;padding:7px 10px;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap}
+  .radhima-tools button,.radhima-pdf-label{padding:6px 9px;font-size:11px;flex:0 0 auto}
+  .radhima-tools button:nth-of-type(n+6){display:none}
+}
 `;
 document.head.appendChild(style);
 const status=document.createElement("span");status.className="radhima-status";status.textContent="Radhima 8.0 • starting";head?.appendChild(status);
