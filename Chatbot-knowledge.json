@@ -1,0 +1,151 @@
+{
+  "version": 2,
+  "description": "Expanded beginner-friendly KITS CSE chatbot knowledge pack",
+  "topics": [
+    {
+      "title": "C programming",
+      "keywords": "c language basics variables data types operators input output printf scanf",
+      "answer": "C is a general-purpose programming language often used to learn programming fundamentals. A basic C program includes headers, main(), statements and a return value. Example: int a=5, b=3; printf(\"%d\", a+b); prints 8. Practise variables, conditions, loops, functions, arrays and pointers in that order."
+    },
+    {
+      "title": "Python programming",
+      "keywords": "python basics variables print input data types indentation",
+      "answer": "Python is a beginner-friendly, high-level language. Example: name = input(\"Name: \"); print(\"Hello\", name). It uses indentation to group code. Learn variables, conditions, loops, functions, lists, dictionaries, files and modules."
+    },
+    {
+      "title": "C++ programming",
+      "keywords": "cpp c plus plus classes objects stl",
+      "answer": "C++ builds on C and supports procedural and object-oriented programming. A class groups data and functions; an object is an instance of a class. Learn variables, functions, references, classes, inheritance, polymorphism and the Standard Template Library."
+    },
+    {
+      "title": "Java programming",
+      "keywords": "java jvm jdk class object method",
+      "answer": "Java is an object-oriented language. A Java program is commonly organized in classes, and execution uses the Java Virtual Machine. Learn variables, control flow, methods, arrays, classes, objects, inheritance, interfaces and exception handling."
+    },
+    {
+      "title": "JavaScript",
+      "keywords": "javascript js browser dom events async",
+      "answer": "JavaScript adds behaviour to web pages and also runs on servers. It supports variables, functions, arrays, objects, events and asynchronous operations. Example: document.querySelector(\"h1\").textContent = \"Hello\"; changes a heading."
+    },
+    {
+      "title": "HTML",
+      "keywords": "html tags elements attributes semantic forms",
+      "answer": "HTML structures web content using elements such as headings, paragraphs, links, images, lists and forms. Use semantic elements like header, nav, main, section and footer to make pages easier to understand."
+    },
+    {
+      "title": "CSS",
+      "keywords": "css selectors box model flexbox grid responsive",
+      "answer": "CSS controls how HTML looks. Core ideas include selectors, the cascade, box model, spacing, typography, Flexbox, Grid and responsive media queries. Start with a rule such as p { color: navy; }."
+    },
+    {
+      "title": "SQL",
+      "keywords": "sql select insert update delete database tables",
+      "answer": "SQL is used to work with relational databases. SELECT reads data, INSERT adds rows, UPDATE changes rows and DELETE removes rows. Example: SELECT name FROM students WHERE marks >= 80; Always use a WHERE condition carefully when changing or deleting data."
+    },
+    {
+      "title": "Data structures",
+      "keywords": "data structures array linked list stack queue tree graph hash table",
+      "answer": "A data structure organizes data for efficient use. Arrays store indexed items; linked lists connect nodes; stacks use last-in-first-out; queues use first-in-first-out; trees and graphs represent relationships; hash tables support fast key lookup on average."
+    },
+    {
+      "title": "Algorithms and complexity",
+      "keywords": "algorithm time complexity space complexity big o searching sorting",
+      "answer": "An algorithm is a finite sequence of steps to solve a problem. Big-O describes how resource use grows with input size. Common examples: O(1), O(log n), O(n), O(n log n) and O(n²). Compare algorithms using correctness, time and memory."
+    },
+    {
+      "title": "Operating systems",
+      "keywords": "operating system process thread memory file system scheduling",
+      "answer": "An operating system manages computer hardware and provides services to programs. Important topics include processes, threads, CPU scheduling, memory management, files, device management, synchronization and security."
+    },
+    {
+      "title": "Computer networks",
+      "keywords": "network lan wan ip dns http tcp udp router",
+      "answer": "A computer network connects devices to exchange data. LAN covers a limited area; WAN spans larger areas. IP addresses identify network interfaces, DNS maps names to addresses, and TCP provides reliable ordered delivery while UDP has lower overhead."
+    },
+    {
+      "title": "Cybersecurity basics",
+      "keywords": "cybersecurity phishing password malware encryption authentication",
+      "answer": "Cybersecurity protects devices, accounts and information. Use unique passwords, a password manager, multi-factor authentication, software updates and careful link checking. Never share OTPs or passwords. Encryption helps protect data while stored or transmitted."
+    },
+    {
+      "title": "DBMS",
+      "keywords": "dbms database primary key foreign key normalization transaction",
+      "answer": "A DBMS stores and manages data. A primary key uniquely identifies a row; a foreign key links related tables. Normalization reduces unnecessary duplication. Transactions follow ACID properties: atomicity, consistency, isolation and durability."
+    },
+    {
+      "title": "Artificial intelligence",
+      "keywords": "artificial intelligence ai machine learning deep learning model",
+      "answer": "Artificial intelligence is the field of building systems that perform tasks associated with human intelligence. Machine learning finds patterns from data; deep learning uses multi-layer neural networks. AI outputs can be wrong, so verify important information."
+    },
+    {
+      "title": "Machine learning",
+      "keywords": "machine learning supervised unsupervised reinforcement training testing",
+      "answer": "Machine learning trains models from data. Supervised learning uses labelled examples, unsupervised learning finds structure in unlabelled data, and reinforcement learning learns through rewards. Separate training and test data to evaluate generalization."
+    },
+    {
+      "title": "Cloud computing",
+      "keywords": "cloud computing iaas paas saas scalability",
+      "answer": "Cloud computing provides computing resources over a network. IaaS offers infrastructure, PaaS offers a platform for building applications, and SaaS provides ready-to-use software. Key ideas include scalability, availability, regions, storage and access control."
+    },
+    {
+      "title": "Software engineering",
+      "keywords": "software engineering requirements design testing version control agile",
+      "answer": "Software engineering applies disciplined methods to build and maintain software. Typical stages include requirements, design, implementation, testing, deployment and maintenance. Version control records changes; code reviews and tests improve reliability."
+    },
+    {
+      "title": "Git and GitHub",
+      "keywords": "git github repository commit branch merge pull request",
+      "answer": "Git tracks changes to files. A repository stores project history; a commit records a snapshot; a branch supports parallel work; merge combines changes. GitHub hosts repositories and supports collaboration through pull requests and issues."
+    },
+    {
+      "title": "Computer architecture",
+      "keywords": "computer architecture cpu alu control unit cache memory",
+      "answer": "Computer architecture describes how a computer is organized. The CPU executes instructions; the ALU performs arithmetic and logic; registers and cache provide fast storage; RAM holds active programs and data."
+    },
+    {
+      "title": "Mathematics for CSE",
+      "keywords": "binary number system logic sets functions matrices calculus probability",
+      "answer": "Math supports computer science. Useful foundations include binary and hexadecimal numbers, Boolean logic, sets, functions, matrices, calculus, probability and discrete mathematics. Practise translating concepts into small examples."
+    },
+    {
+      "title": "Physics fundamentals",
+      "keywords": "physics units measurement motion energy electricity waves",
+      "answer": "Physics studies matter, energy and their interactions. Build a foundation in SI units, measurement, motion, force, work, energy, electricity, magnetism and waves. Write units with every numerical answer and check dimensions."
+    },
+    {
+      "title": "BEEE electrical",
+      "keywords": "basic electrical engineering voltage current resistance ohms law circuit",
+      "answer": "Electrical fundamentals include voltage, current, resistance and power. Ohm's law is V = I × R for an ohmic component under suitable conditions. Learn circuit symbols, series and parallel connections, AC and DC concepts. For practical circuits, follow your lab instructor's safety procedures."
+    },
+    {
+      "title": "BEEE electronics",
+      "keywords": "electronics diode transistor resistor capacitor semiconductor",
+      "answer": "Electronics studies components and circuits. Resistors limit current, capacitors store electric charge, diodes conduct preferentially in one direction, and transistors can act as switches or amplifiers. Learn symbols and basic theory before practical work."
+    },
+    {
+      "title": "Design Thinking and Innovation",
+      "keywords": "dti design thinking empathize define ideate prototype test",
+      "answer": "Design Thinking is a human-centred approach to solving problems. Common stages are empathize, define, ideate, prototype and test. Start by understanding users, state the problem clearly, generate options and test a simple prototype."
+    },
+    {
+      "title": "Universal Human Values",
+      "keywords": "uhv universal human values harmony relationships responsibility",
+      "answer": "Universal Human Values explores values, relationships, responsibility and harmony in personal and social life. Reflect on trust, respect, empathy, responsibility and the effects of decisions on other people."
+    },
+    {
+      "title": "Study skills",
+      "keywords": "study techniques active recall spaced repetition pomodoro notes",
+      "answer": "Effective study methods include active recall, spaced repetition, practice problems and explaining ideas in your own words. Break large topics into small goals, review mistakes and take short breaks."
+    },
+    {
+      "title": "Resume and interviews",
+      "keywords": "resume interview placement aptitude communication projects",
+      "answer": "A student resume should be clear, truthful and concise. Include education, relevant skills, projects, coursework and achievements. For interviews, practise explaining your own projects, fundamentals, problem-solving and communication."
+    },
+    {
+      "title": "Web development",
+      "keywords": "web development frontend backend api database deployment",
+      "answer": "Web development combines frontend interfaces, backend logic and data storage. The frontend handles the user interface; the backend processes requests and applies rules; APIs connect services; databases store persistent information."
+    }
+  ]
+}
