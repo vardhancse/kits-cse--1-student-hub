@@ -1,4 +1,4 @@
-/* Radhima — offline beginner-friendly FAQ chatbot for KITS CSE Student Hub.
+/* Chatbot — offline beginner-friendly FAQ chatbot for KITS CSE Student Hub.
    Answers use a curated offline knowledge library in this file; no API key or backend is needed. */
 (() => {
   const style=document.createElement("style");
@@ -15,7 +15,7 @@
     #kits-ai-messages{flex:1;overflow:auto;padding:15px;background:#f4f7fc;display:flex;flex-direction:column;gap:11px}
     .kits-msg{max-width:90%;padding:13px 15px;border-radius:14px;font-size:15px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
     .kits-msg.bot{align-self:flex-start;background:#fff;border:1px solid #e3eaf4;border-bottom-left-radius:4px}
-    /* High-contrast Radhima replies for the charcoal site theme */
+    /* High-contrast Chatbot replies for the charcoal site theme */
     #kits-ai-panel .kits-msg.bot{background:#252d39!important;color:#ffffff!important;border:1px solid #64748b!important;text-shadow:0 0 5px #ffffff55!important;font-weight:700!important;opacity:1!important;filter:none!important}
     #kits-ai-panel .kits-msg.bot,.kits-msg.bot *{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
     #kits-ai-panel .kits-msg.bot{font-size:16px!important;line-height:1.75!important;letter-spacing:.12px!important}
@@ -51,13 +51,13 @@
   `;
   document.head.appendChild(style);
   const launcher=document.getElementById("kits-ai-launcher") || document.createElement("button");
-  launcher.id="kits-ai-launcher";launcher.type="button";launcher.textContent="✦ Ask Radhima";
-  launcher.setAttribute("aria-label","Ask Radhima");
+  launcher.id="kits-ai-launcher";launcher.type="button";launcher.textContent="✦ Ask Chatbot";
+  launcher.setAttribute("aria-label","Ask Chatbot");
   const panel=document.createElement("section");
-  panel.id="kits-ai-panel";panel.setAttribute("aria-label","Radhima student help chatbot");
+  panel.id="kits-ai-panel";panel.setAttribute("aria-label","Chatbot student help chatbot");
   panel.innerHTML=`
-    <div class="kits-chat-head"><div class="kits-chat-avatar" role="img" aria-label="Radhima friendly blue-eyed robot face"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5v7" stroke="#087f8c" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="5" r="4" fill="#35d0bd"/><rect x="8" y="17" width="48" height="39" rx="13" fill="#f8fdff" stroke="#367da7" stroke-width="2.5"/><path d="M8 30H4v13h4M56 30h4v13h-4" fill="#a9d8ee" stroke="#367da7" stroke-width="2"/><rect x="14" y="25" width="36" height="19" rx="8" fill="#102b50"/><ellipse cx="24" cy="34.5" rx="3.5" ry="4.5" fill="#43eaff"/><ellipse cx="40" cy="34.5" rx="3.5" ry="4.5" fill="#43eaff"/><path d="M25 49h14" stroke="#087f8c" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="49" r="2" fill="#35d0bd"/><circle cx="47" cy="49" r="2" fill="#35d0bd"/></svg></div><div><div class="kits-chat-title">Radhima</div><div class="kits-chat-sub">KITS CSE Student Assistant</div></div><button id="kits-ai-close" type="button" aria-label="Close chat">×</button></div>
-    <div id="kits-ai-messages" aria-live="polite"><div class="kits-msg bot">Hi! I'm Radhima, your KITS CSE study helper. I can explain beginner concepts in simple steps, share small code examples and help you explore Semester 1 subjects. What shall we learn today?</div><div class="kits-quick"><button type="button">Computer basics</button><button type="button">C programming basics</button><button type="button">Python basics</button><button type="button">Semester 1 subjects</button><button type="button">Study notes</button><button type="button">DSA basics</button></div></div>
+    <div class="kits-chat-head"><div class="kits-chat-avatar" role="img" aria-label="Chatbot friendly blue-eyed robot face"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 5v7" stroke="#087f8c" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="5" r="4" fill="#35d0bd"/><rect x="8" y="17" width="48" height="39" rx="13" fill="#f8fdff" stroke="#367da7" stroke-width="2.5"/><path d="M8 30H4v13h4M56 30h4v13h-4" fill="#a9d8ee" stroke="#367da7" stroke-width="2"/><rect x="14" y="25" width="36" height="19" rx="8" fill="#102b50"/><ellipse cx="24" cy="34.5" rx="3.5" ry="4.5" fill="#43eaff"/><ellipse cx="40" cy="34.5" rx="3.5" ry="4.5" fill="#43eaff"/><path d="M25 49h14" stroke="#087f8c" stroke-width="3" stroke-linecap="round"/><circle cx="17" cy="49" r="2" fill="#35d0bd"/><circle cx="47" cy="49" r="2" fill="#35d0bd"/></svg></div><div><div class="kits-chat-title">Chatbot</div><div class="kits-chat-sub">KITS CSE Student Assistant</div></div><button id="kits-ai-close" type="button" aria-label="Close chat">×</button></div>
+    <div id="kits-ai-messages" aria-live="polite"><div class="kits-msg bot">Hi! I'm Chatbot, your KITS CSE study helper. I can explain beginner concepts in simple steps, share small code examples and help you explore Semester 1 subjects. What shall we learn today?</div><div class="kits-quick"><button type="button">Computer basics</button><button type="button">C programming basics</button><button type="button">Python basics</button><button type="button">Semester 1 subjects</button><button type="button">Study notes</button><button type="button">DSA basics</button></div></div>
     <form class="kits-chat-form" id="kits-ai-form"><button class="kits-voice-btn" id="kits-ai-mic" type="button" aria-label="Speak your question" title="Speak your question">🎙️</button><input id="kits-ai-input" type="text" maxlength="700" placeholder="Type or tap mic..." autocomplete="off" aria-label="Your question"><button id="kits-ai-send" type="submit">Send</button></form><div style="display:flex;justify-content:center;gap:8px;padding:0 10px 8px;background:#fff"><button class="kits-voice-btn" id="kits-ai-voice" type="button" aria-pressed="false">🔊 Voice replies: Off</button></div>
     <div class="kits-chat-note">Voice features depend on browser support and microphone permission • Answers are predefined</div>`;
   if (!launcher.isConnected) document.body.appendChild(launcher);
@@ -147,8 +147,8 @@
   function answer(raw){
     const q=raw.toLowerCase().trim().replace(/\s+/g," ");
     if(!q)return "Please type a question and I'll do my best to help.";
-    if(/^(hi|hello|hey|hii|hai|good morning|good afternoon|good evening)\b/.test(q))return "Hello! I'm Radhima, your KITS CSE Student Hub assistant. You can ask me about programming, computer science, college subjects, projects, careers, science, maths and everyday general knowledge. What would you like to explore?";
-    if(/your name|who are you|radhima/.test(q))return "I'm Radhima, the study assistant built into the KITS CSE Student Hub. I use a curated offline knowledge library, so I can explain many topics but I am not a live, all-knowing AI model.";
+    if(/^(hi|hello|hey|hii|hai|good morning|good afternoon|good evening)\b/.test(q))return "Hello! I'm Chatbot, your KITS CSE Student Hub assistant. You can ask me about programming, computer science, college subjects, projects, careers, science, maths and everyday general knowledge. What would you like to explore?";
+    if(/your name|who are you|Chatbot/.test(q))return "I'm Chatbot, the study assistant built into the KITS CSE Student Hub. I use a curated offline knowledge library, so I can explain many topics but I am not a live, all-knowing AI model.";
     if(/what can you do|help|topics|capabilit/.test(q))return "I can explain computer fundamentals, C, C++, Python, Java, JavaScript, HTML, CSS, SQL, DSA, databases, operating systems, networking, cybersecurity basics, AI/ML, cloud, software engineering, maths and science fundamentals. I can also help with Semester 1 topics, project ideas, study methods, resumes and interview preparation. Ask a specific question for a clearer answer.";
     if(/^(thanks|thank you|thx)\b/.test(q))return "You're welcome! Keep asking questions and learning step by step. 😊";
 
@@ -163,7 +163,7 @@
     if(/tell me a story|short story|story please/.test(q))return "A student planted a seed and checked it every hour. Nothing seemed to happen, but they kept caring for it. Weeks later, a green shoot appeared. The lesson: progress can be happening before you can see it. 🌱";
     if(/motivat|inspire me|encourage me/.test(q))return "You don't need to master everything today. Learn one concept, practise it, and repeat tomorrow. Small consistent steps build real skills.";
     if(/can we talk|talk to me|chat with me|let's chat|lets chat/.test(q))return "Of course! We can have a casual conversation. How was your day—college, studies, or something interesting?";
-    if(/who made you|who created you|are you human|are you real/.test(q))return "I'm Radhima, a chatbot feature created for this student hub. I'm software, not a human, but I can chat and help with questions.";
+    if(/who made you|who created you|are you human|are you real/.test(q))return "I'm Chatbot, a chatbot feature created for this student hub. I'm software, not a human, but I can chat and help with questions.";
     if(/bye|see you|talk later|gotta go/.test(q))return "See you later! Take care, and good luck with whatever you're working on. 👋";
     if(/computer|computing|input output|ipo cycle/.test(q))return "A computer is an electronic system that accepts input, processes it according to instructions, stores data and produces output. The basic cycle is Input → Processing → Output, with storage used to keep data. Main components include the CPU, memory, storage and input/output devices.";
     if(/\bhardware\b/.test(q))return "Hardware is the physical equipment in a computer: CPU, motherboard, RAM, SSD, keyboard, mouse, monitor and network card. Hardware needs software instructions to perform useful tasks.";
@@ -245,7 +245,7 @@
   }
 
 
-  // Radhima Knowledge Pack: clearer answers for common beginner questions.
+  // Chatbot Knowledge Pack: clearer answers for common beginner questions.
   const originalAnswer = answer;
   answer = function(raw) {
     const q = raw.toLowerCase().trim().replace(/\\s+/g," ");
