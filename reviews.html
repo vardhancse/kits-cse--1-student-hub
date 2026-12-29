@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reviews & Feedback | KITS CSE Student Hub</title>
+<meta name="description" content="Share your public review of the KITS CSE Student Hub.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171c24;color:#edf1f7;font-family:Inter,"Segoe UI",Arial,sans-serif;line-height:1.6}
+header{padding:16px 6%;background:#131820;border-bottom:1px solid #3b4554;position:sticky;top:0}
+nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;color:#f4f6fa;font-size:20px}a{color:#dce4ef;text-decoration:none}a:hover{color:#fff}
+main{max-width:900px;margin:42px auto;padding:0 18px}.intro{padding:32px;border:1px solid #414d5e;border-radius:20px;background:linear-gradient(130deg,#293341,#222a35)}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.15;margin:0 0 10px}.muted{color:#bdc7d4}
+.panel{margin-top:22px;padding:26px;background:#222a35;border:1px solid #414d5e;border-radius:18px}
+label{display:block;margin:15px 0 7px;font-weight:650}input,textarea{width:100%;padding:13px;border:1px solid #465161;border-radius:10px;background:#171e28;color:#f2f5f9;font:inherit}
+textarea{min-height:130px;resize:vertical}.stars{display:flex;gap:8px;margin:8px 0}.stars button{font-size:30px;background:none;border:0;color:#68778c;cursor:pointer;padding:0}.stars button.active{color:#ffd166}
+.submit{margin-top:18px;padding:13px 20px;border:0;border-radius:10px;background:#dce4ef;color:#17202c;font-weight:800;font-size:15px;cursor:pointer}.submit:hover{background:white}
+.notice{font-size:13px;color:#aeb9c8;margin-top:12px}.review{padding:18px 0;border-bottom:1px solid #3b4554}.review:last-child{border:0}.review h3{margin:0 0 4px}.rating{color:#ffd166;letter-spacing:2px}
+footer{text-align:center;padding:28px;color:#aeb9c8;border-top:1px solid #394352;margin-top:50px;font-size:13px}
+@media(max-width:600px){main{margin:24px auto}.intro,.panel{padding:21px}}
+</style></head>
+<body>
+<header><nav><div class="logo">KITS CSE HUB</div><a href="index.html">← Back to Home</a></nav></header>
+<main>
+<div class="intro"><h1>Reviews & Feedback</h1><p class="muted">Tell us what you think about the KITS CSE Student Hub. Your review will be public and visible to other visitors.</p></div>
+<section class="panel">
+<h2>Write a review</h2>
+<form id="reviewForm">
+<label for="reviewer">Your name</label><input id="reviewer" maxlength="60" required placeholder="Enter your name">
+<label>Your rating</label><div class="stars" role="group" aria-label="Choose a star rating">
+<button type="button" data-star="1" aria-label="1 stars">★</button><button type="button" data-star="2" aria-label="2 stars">★</button><button type="button" data-star="3" aria-label="3 stars">★</button><button type="button" data-star="4" aria-label="4 stars">★</button><button type="button" data-star="5" aria-label="5 stars">★</button>
+</div>
+<label for="reviewText">Your review</label><textarea id="reviewText" maxlength="1500" required placeholder="Share your experience and suggestions..."></textarea>
+<button class="submit" type="submit">Continue to publish review →</button>
+<p class="notice">Reviews are published publicly through GitHub. You may need to sign in to GitHub to submit. Do not include phone numbers, email addresses or other private information. Please keep feedback respectful.</p>
+</form></section>
+<section class="panel"><h2>Student reviews</h2><p class="muted" id="status">Loading public reviews…</p><div id="reviews"></div><p class="notice">Only reviews submitted as issues with the title prefix “[Review]” appear here.</p></section>
+</main>
+<footer>KITS CSE Student Hub · Public student feedback</footer>
+<script>
+let selectedRating=0;
+const starButtons=[...document.querySelectorAll("[data-star]")];
+starButtons.forEach(btn=>btn.addEventListener("click",()=>{selectedRating=Number(btn.dataset.star);starButtons.forEach(b=>b.classList.toggle("active",Number(b.dataset.star)<=selectedRating));}));
+document.getElementById("reviewForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ if(!selectedRating){alert("Please select a star rating.");return;}
+ const name=document.getElementById("reviewer").value.trim();
+ const review=document.getElementById("reviewText").value.trim();
+ if(!name||!review)return;
+ const title="[Review] "+name+" — "+selectedRating+"/5 stars";
+ const body="**Reviewer:** "+name+"\n\n**Rating:** "+selectedRating+"/5 stars\n\n**Review:**\n"+review+"\n\n---\nSubmitted through the KITS CSE Student Hub review page.";
+ const url="https://github.com/vardhancse/kits-cse--1-student-hub/issues/new?title="+encodeURIComponent(title)+"&body="+encodeURIComponent(body);
+ window.open(url,"_blank","noopener");
+});
+(async()=>{
+ const status=document.getElementById("status"),list=document.getElementById("reviews");
+ try{
+  const response=await fetch("https://api.github.com/repos/vardhancse/kits-cse--1-student-hub/issues?state=all&per_page=100");
+  if(!response.ok)throw new Error("Could not load public reviews.");
+  const issues=await response.json();
+  const reviews=issues.filter(x=>!x.pull_request&&x.title.startsWith("[Review]"));
+  status.textContent=reviews.length?reviews.length+" public review"+(reviews.length===1?"":"s"):"No reviews yet. Be the first to share your feedback!";
+  reviews.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  reviews.forEach(x=>{
+   const box=document.createElement("article");box.className="review";
+   const heading=document.createElement("h3");heading.textContent=x.title.replace("[Review] ","");
+   const meta=document.createElement("p");meta.className="muted";meta.textContent=new Date(x.created_at).toLocaleDateString();
+   const rating=document.createElement("div");rating.className="rating";const match=x.body.match(/\*\*Rating:\*\*\s*(\d)\/5/);rating.textContent=match?"★".repeat(Number(match[1]))+"☆".repeat(5-Number(match[1])):"";
+   const content=document.createElement("p");const m=x.body.match(/\*\*Review:\*\*\s*([\s\S]*?)(?:\n\n---|$)/);content.textContent=m?m[1]:"Open the public review";
+   const link=document.createElement("a");link.href=x.html_url;link.target="_blank";link.rel="noopener";link.textContent="View discussion ↗";
+   box.append(heading,meta,rating,content,link);list.append(box);
+  });
+ }catch(err){status.textContent="Public reviews could not be loaded right now. Please refresh later.";}
+})();
+</script></body></html>
