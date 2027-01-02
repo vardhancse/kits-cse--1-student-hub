@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Online Compiler | KITS CSE Hub</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171c24;color:#edf1f7;font-family:Inter,"Segoe UI",Arial,sans-serif}
+header{padding:15px 6%;background:#141920;border-bottom:1px solid #394352;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+a{color:#dce4ef;text-decoration:none}a:hover{color:#fff}.wrap{max-width:1100px;margin:auto;padding:28px 18px}
+h1{font-size:clamp(28px,5vw,42px);margin:8px 0 12px}.muted{color:#b9c3d0;line-height:1.7}
+.panel{margin-top:22px;background:#252c37;border:1px solid #414d5e;border-radius:16px;overflow:hidden}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:15px;background:#202631}
+select,button{font:inherit;border-radius:8px;padding:11px 13px}
+select{flex:1;min-width:190px;background:#171c24;color:#edf1f7;border:1px solid #596579}
+button{background:#dce4ef;color:#171c24;border:0;font-weight:800;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+iframe{display:none;width:100%;height:720px;border:0;background:white}iframe.ready{display:block}
+.placeholder{min-height:260px;display:grid;place-items:center;text-align:center;padding:25px;color:#c5ceda}
+.placeholder p{max-width:550px;line-height:1.7}.note{font-size:13px;color:#aeb9c8;margin-top:15px}
+@media(max-width:600px){.wrap{padding:22px 12px}iframe{height:680px}header{padding:13px 5%}}
+</style></head><body>
+<header><strong>KITS CSE HUB · ONLINE COMPILER</strong><a href="index.html">← Back to Home</a></header>
+<main class="wrap"><p style="color:#9fe5d7;font-weight:800;letter-spacing:1.5px;font-size:12px">MULTI-LANGUAGE CODING SPACE</p>
+<h1>Online Compiler</h1><p class="muted">Choose a programming language, open the editor, write your own code and run it online. The editor starts blank—no sample Hello World program is inserted by this page.</p>
+<div class="panel"><div class="tools"><label for="language">Language</label>
+<select id="language">
+<option value="c">C</option><option value="cpp">C++</option><option value="java">Java</option><option value="python">Python</option><option value="javascript">JavaScript</option><option value="typescript">TypeScript</option><option value="csharp">C#</option><option value="go">Go</option><option value="rust">Rust</option><option value="kotlin">Kotlin</option><option value="swift">Swift</option><option value="ruby">Ruby</option><option value="php">PHP</option><option value="r">R</option><option value="scala">Scala</option><option value="bash">Bash</option><option value="sql">SQL</option><option value="html">HTML</option><option value="css">CSS</option></select>
+<button id="open">Open compiler</button><button id="standalone" type="button">Open in new tab</button></div>
+<div class="placeholder" id="placeholder"><div><h2>Ready to code</h2><p>Select a language and tap <b>Open compiler</b>. The online editor is provided by OneCompiler and requires an internet connection.</p></div></div>
+<iframe id="editor" title="Online programming compiler" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="clipboard-read; clipboard-write"></iframe></div>
+<p class="note">Note: Code execution is handled by the external compiler provider. Language availability, execution limits and editor behavior may vary. Do not enter passwords, API keys or private information.</p>
+</main>
+<script>
+const language=document.getElementById('language'),frame=document.getElementById('editor'),placeholder=document.getElementById('placeholder');
+function url(){return 'https://onecompiler.org/embed/'+encodeURIComponent(language.value)+'?theme=light'}
+document.getElementById('open').addEventListener('click',()=>{frame.src=url();frame.classList.add('ready');placeholder.style.display='none';});
+document.getElementById('standalone').addEventListener('click',()=>{window.open('https://onecompiler.org/'+encodeURIComponent(language.value),'_blank','noopener');});
+language.addEventListener('change',()=>{if(frame.classList.contains('ready'))frame.src=url();});
+</script></body></html>
