@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physics Unit 4 Notes | KITS CSE Student Hub</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171c24;color:#edf1f7;font:16px/1.7 Inter,"Segoe UI",Arial,sans-serif}
+header{padding:18px 6%;background:#131820;border-bottom:1px solid #394352;position:sticky;top:0}
+header a{color:#dce4ef;text-decoration:none;font-weight:700}main{max-width:1000px;margin:auto;padding:35px 6% 70px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.15;margin:20px 0 8px}h2{color:#e7edf6;margin-top:34px;font-size:25px}h3{color:#d8e2ef;margin:20px 0 6px}
+.sub{color:#bdc8d6}.panel{background:#252e3a;border:1px solid #414d5e;border-radius:16px;padding:20px;margin:18px 0}
+.formula{font-family:Georgia,serif;background:#141a23;padding:12px 15px;border-radius:10px;overflow-wrap:anywhere;color:#fff}
+li{margin:7px 0}a{color:#b9d6ff}.back{display:inline-block;margin:10px 0 18px}.tag{display:inline-block;border:1px solid #596579;border-radius:999px;padding:4px 10px;color:#c9d5e5;font-size:13px}
+</style>
+</head>
+<body>
+<header><a href="index.html">← KITS CSE Student Hub</a></header>
+<main>
+<a class="back" href="index.html#semester">← Semester 1 subjects</a>
+<span class="tag">SEMESTER 1 · PHYSICS</span>
+<h1>Unit 4 – Magnetic Properties of Materials</h1>
+<p class="sub">Beginner-friendly study notes prepared from the uploaded 24-page Unit 4 class-notes document. Use the headings and formulas below for revision.</p>
+<div class="panel"><strong>Unit topics</strong><ul><li>Basic magnetic terms and permeability</li><li>Dia-, para- and ferromagnetic materials</li><li>Antiferromagnetic and ferrimagnetic materials</li><li>Domain theory and hysteresis loop</li><li>Soft and hard magnetic materials</li><li>Eddy-current loss and skin effect</li></ul></div>
+
+<h2>1. Basic magnetic terms</h2>
+<h3>Magnetism and magnetic dipole</h3><p><b>Magnetism</b> is the attracting property shown by a magnet. A bar magnet has two poles, north and south. A pair of equal and opposite magnetic poles separated by a small distance is called a magnetic dipole.</p>
+<h3>Magnetic dipole moment</h3><p>It is the product of pole strength and the distance between the poles.</p><div class="formula">Magnetic dipole moment = m × 2l</div><p>For a single-turn circular coil carrying current I and having area A:</p><div class="formula">μ = I A</div>
+<h3>Magnetic field and flux density</h3><p>The region around a magnet in which its magnetic influence can be felt is the magnetic field. Magnetic flux density is the magnetic flux passing normally through unit area.</p><div class="formula">B = Φ / A</div><p>SI unit: tesla (T) or weber per square metre (Wb/m²).</p>
+<h3>Magnetic field intensity</h3><p>It describes the strength of the applied magnetic field.</p><div class="formula">H = B / μ</div><p>Here μ is the permeability of the medium.</p>
+
+<h2>2. Magnetic permeability</h2><p>Permeability tells how easily a material allows magnetic flux to pass through it.</p><div class="formula">B = μH &nbsp;&nbsp; and &nbsp;&nbsp; μ = B/H</div>
+<h3>Permeability of free space</h3><p>It is the permeability of vacuum (free space).</p><div class="formula">μ₀ = 4π × 10⁻⁷ H/m</div>
+<h3>Relative permeability</h3><p>It is the ratio of a material's permeability to the permeability of free space.</p><div class="formula">μᵣ = μ / μ₀ &nbsp;&nbsp; therefore &nbsp;&nbsp; μ = μᵣ μ₀</div>
+<h3>Magnetisation and susceptibility</h3><p><b>Magnetisation (M)</b> is magnetic dipole moment per unit volume.</p><div class="formula">M = magnetic moment / volume</div><p><b>Magnetic susceptibility (χ)</b> indicates how strongly a material becomes magnetised in an applied field.</p><div class="formula">χ = M / H</div><p>For a linear material, the notes give the relation:</p><div class="formula">B = μ₀(H + M) = μ₀H(1 + χ)</div>
+
+<h2>3. Classification of magnetic materials</h2>
+<h3>Diamagnetic materials</h3><p>These materials have no permanent magnetic dipole moment overall. When an external magnetic field is applied, an induced magnetic moment appears opposite to the applied field. They are weakly repelled by a magnetic field.</p><ul><li>Susceptibility is small and negative.</li><li>Relative permeability is slightly less than 1.</li><li>Examples listed in the notes: bismuth, zinc, copper, silver, gold, sodium, calcium, mercury, hydrogen and organic materials.</li></ul>
+<h3>Paramagnetic materials</h3><p>These materials have permanent magnetic moments, but without an external field the moments are randomly oriented. An applied field causes a small number of moments to align with the field, so the material is weakly attracted.</p><ul><li>Susceptibility is small and positive.</li><li>Relative permeability is slightly greater than 1.</li><li>Curie law: <span class="formula">χ = C/T</span> (in the simple form shown in the notes).</li><li>Examples: aluminium, manganese, platinum and oxygen.</li></ul>
+<h3>Ferromagnetic materials</h3><p>Neighbouring magnetic dipoles strongly align parallel to one another. They can show spontaneous magnetisation, even without an applied magnetic field, and respond strongly to an external field.</p><ul><li>Susceptibility is very large and positive.</li><li>Examples: iron, nickel and cobalt.</li><li>Above the Curie temperature, a ferromagnetic material changes to paramagnetic behaviour.</li></ul>
+<h3>Antiferromagnetic materials</h3><p>Neighbouring atomic magnetic moments align in opposite directions with equal magnitudes, so their effects cancel and the net magnetisation is zero in the absence of an external field.</p><ul><li>Examples in the notes: ferrous oxide (FeO), manganese oxide (MnO) and chromium oxide (Cr₂O₃).</li><li>Above the Néel temperature, the material becomes paramagnetic.</li></ul>
+<h3>Ferrimagnetic materials</h3><p>Magnetic moments align in opposite directions, but the opposing moments have unequal magnitudes. Therefore, a non-zero net magnetisation remains.</p><ul><li>Examples: nickel ferrite, cobalt ferrite and manganese ferrite.</li></ul>
+
+<h2>4. Domain theory of ferromagnetism</h2><p>According to domain theory, a ferromagnetic specimen contains many small regions called <b>domains</b>. Within each domain, magnetic moments are aligned. In an unmagnetised specimen, the domains point in different directions, so their effects largely cancel.</p><ul><li><b>Domain-wall motion:</b> when a field is applied, favourably oriented domains grow at the expense of other domains.</li><li><b>Domain rotation:</b> in stronger fields, domain magnetisation rotates towards the applied-field direction.</li><li><b>Saturation:</b> the material reaches saturation when the domains are aligned with the applied field.</li></ul>
+
+<h2>5. Hysteresis loop</h2><p>Hysteresis is the lag of magnetisation (or magnetic induction) behind the applied magnetic field when the field is taken through a cycle.</p><ul><li><b>Saturation:</b> magnetisation reaches its maximum practical value.</li><li><b>Retentivity / remanence:</b> magnetisation remaining when the applied field is reduced to zero.</li><li><b>Coercivity:</b> reverse field required to reduce the residual magnetisation to zero.</li><li><b>Hysteresis loss:</b> energy lost during one complete cycle of magnetisation; it is represented by the area enclosed by the hysteresis loop.</li></ul>
+
+<h2>6. Soft and hard magnetic materials</h2>
+<div class="panel"><h3>Soft magnetic materials</h3><ul><li>Easily magnetised and demagnetised.</li><li>Smaller hysteresis-loop area and lower hysteresis loss.</li><li>High permeability; low coercivity and retentivity.</li><li>Used in electromagnets, transformers and electrical machines.</li><li>Examples in the notes include ferrites.</li></ul></div>
+<div class="panel"><h3>Hard magnetic materials</h3><ul><li>Difficult to magnetise and demagnetise.</li><li>Larger hysteresis-loop area and greater hysteresis loss.</li><li>High coercivity and retentivity.</li><li>Used for permanent magnets and magnetic devices.</li><li>Examples: plain carbon steel, cobalt steel and Al-Ni-Co alloy.</li></ul></div>
+
+<h2>7. Eddy-current losses</h2><p>Eddy currents are circulating currents induced inside a conducting core when the magnetic flux linked with it changes. Their flow through the core's resistance produces heat, causing an unwanted energy loss in electrical machines.</p><p><b>Ways to reduce the loss:</b> use a laminated core made of thin, insulated sheets. The laminations interrupt large circulating current paths and reduce eddy currents.</p><div class="formula">Pₑ = Kₑ Bₘ² f² t² V</div><p>Where Pₑ is eddy-current loss, Kₑ is a constant, Bₘ is maximum flux density, f is frequency, t is lamination thickness and V is core volume.</p>
+
+<h2>8. Skin effect</h2><p>Skin effect is the tendency of alternating current to flow mainly near the outer surface of a conductor instead of uniformly throughout its cross-section. The effect becomes stronger as frequency increases.</p><ul><li>At low frequency, current distribution is almost uniform.</li><li>At high frequency, current is concentrated near the surface.</li><li>Factors: frequency, conductor diameter, magnetic permeability and resistivity.</li></ul><p><b>Skin depth</b> is the distance from the surface at which current density falls to about 37% (1/e) of its surface value.</p><div class="formula">δ = √(2ρ / ωμ)</div><p>Here ρ is resistivity, ω is angular frequency and μ is permeability.</p>
+
+<div class="panel"><b>Quick revision checklist</b><ol><li>Learn definitions of B, H, μ, μᵣ, M and χ.</li><li>Compare diamagnetic, paramagnetic and ferromagnetic materials.</li><li>Explain antiferromagnetism and ferrimagnetism with examples.</li><li>Practise drawing and labelling a hysteresis loop.</li><li>Write differences between soft and hard magnetic materials.</li><li>Explain eddy-current loss and skin effect with formulas.</li></ol><p class="sub">Note: These screen notes are a simplified study presentation of the uploaded class material. Check your lecturer's prescribed notation and diagrams when preparing exam answers.</p></div>
+</main>
+</body></html>
