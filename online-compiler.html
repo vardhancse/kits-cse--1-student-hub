@@ -20,6 +20,24 @@ iframe{display:none;width:100%;height:720px;border:0;background:white}iframe.rea
 <header><strong>KITS CSE HUB · ONLINE COMPILER</strong><a href="index.html">← Back to Home</a></header>
 <main class="wrap"><p style="color:#9fe5d7;font-weight:800;letter-spacing:1.5px;font-size:12px">MULTI-LANGUAGE CODING SPACE</p>
 <h1>Online Compiler</h1><p class="muted">Choose a programming language, open the editor, write your own code and run it online. The editor starts blank—no sample Hello World program is inserted by this page.</p>
+<style>
+.examples{margin:24px 0;padding:18px;background:#202631;border:1px solid #414d5e;border-radius:16px}
+.exgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.exgrid select{min-width:0}.exbody{display:grid;grid-template-columns:1fr 1.5fr;gap:12px}
+#exlist{display:grid;gap:7px;align-content:start;max-height:350px;overflow:auto}
+#exlist button{background:#303b4a;color:#edf1f7;text-align:left;border:1px solid #4b586b;font-size:13px}
+#excode{white-space:pre;overflow:auto;background:#10151d;color:#eaf0f8;padding:14px;border-radius:9px;font-size:12px;line-height:1.5}
+.exdesc{color:#c2ccd8;line-height:1.6;font-size:14px}
+@media(max-width:650px){.exbody,.exgrid{grid-template-columns:1fr}}
+</style>
+<section class="examples">
+ <p style="color:#9fe5d7;font-weight:800;font-size:12px;letter-spacing:1px">LEARN BY EXAMPLE</p>
+ <h2>Code Examples Library</h2>
+ <p class="muted">Choose a language and topic to explore sample programs, understand the concept and practise it.</p>
+ <div class="exgrid"><select id="exlang" aria-label="Programming language"></select><select id="extopic" aria-label="Topic"></select></div>
+ <div class="exbody"><div id="exlist"></div><div><h3 id="exname">Choose an example</h3><p class="exdesc" id="exdesc"></p><pre id="excode"></pre><button id="excopy" type="button">Copy code</button> <button id="exrun" type="button">Open compiler</button><p class="note" id="exout"></p></div></div>
+ <p class="note">To run an example, copy the code, open the compiler and paste it into the editor. HTML/CSS examples are for browser-based practice.</p>
+</section>
 <div class="panel"><div class="tools"><label for="language">Language</label>
 <select id="language">
 <option value="c">C</option><option value="cpp">C++</option><option value="java">Java</option><option value="python">Python</option><option value="javascript">JavaScript</option><option value="typescript">TypeScript</option><option value="csharp">C#</option><option value="go">Go</option><option value="rust">Rust</option><option value="kotlin">Kotlin</option><option value="swift">Swift</option><option value="ruby">Ruby</option><option value="php">PHP</option><option value="r">R</option><option value="scala">Scala</option><option value="bash">Bash</option><option value="sql">SQL</option><option value="html">HTML</option><option value="css">CSS</option></select>
@@ -34,4 +52,28 @@ function url(){return 'https://onecompiler.org/embed/'+encodeURIComponent(langua
 document.getElementById('open').addEventListener('click',()=>{frame.src=url();frame.classList.add('ready');placeholder.style.display='none';});
 document.getElementById('standalone').addEventListener('click',()=>{window.open('https://onecompiler.org/'+encodeURIComponent(language.value),'_blank','noopener');});
 language.addEventListener('change',()=>{if(frame.classList.contains('ready'))frame.src=url();});
-</script></body></html>
+</script><script>
+const samples=[
+['C','Basics','Variables','Store values using variables and display them.','#include <stdio.h>\nint main(){ int marks=85; printf("Marks: %d\\n",marks); return 0; }','Marks: 85'],
+['C','Conditions','Even or odd','Use if-else to check the remainder.','#include <stdio.h>\nint main(){ int n=14; if(n%2==0) puts("Even"); else puts("Odd"); }','Even'],
+['C','Loops','Multiplication table','A for loop repeats a calculation.','#include <stdio.h>\nint main(){ for(int i=1;i<=5;i++) printf("3 x %d = %d\\n",i,3*i); }','3 x 1 = 3 ... 3 x 5 = 15'],
+['C','Arrays','Array sum','Visit each array element and add it.','#include <stdio.h>\nint main(){ int a[]={2,4,6},sum=0; for(int i=0;i<3;i++) sum+=a[i]; printf("%d",sum); }','12'],
+['C++','OOP','Class and object','A class is a blueprint for creating objects.','#include <iostream>\nusing namespace std; class Student{ public: void show(){cout<<"Hello student";} }; int main(){Student s;s.show();}','Hello student'],
+['Python','Basics','Variables','Python stores values without explicit type declarations.','name="Vardhan"\nsemester=1\nprint(name, semester)','Vardhan 1'],
+['Python','Conditions','Pass or fail','Use a condition to classify marks.','marks=78\nif marks>=40:\n    print("Pass")\nelse:\n    print("Try again")','Pass'],
+['Python','Loops','Sum using a loop','Add numbers from 1 through 5.','total=0\nfor n in range(1,6):\n    total+=n\nprint(total)','15'],
+['Python','Lists','Largest list value','max() returns the largest item.','values=[12,25,9,18]\nprint(max(values))','25'],
+['Java','Basics','Variables','Declare values with Java data types.','class Main { public static void main(String[] args) { int year=1; System.out.println("Year "+year); } }','Year 1'],
+['Java','Arrays','Array traversal','Use a loop to visit each array element.','class Main { public static void main(String[] args) { int[] a={2,4,6}; for(int n:a) System.out.println(n); } }','2, 4, 6'],
+['JavaScript','Functions','Function','A function packages reusable instructions.','function add(a,b){ return a+b; }\nconsole.log(add(4,5));','9'],
+['JavaScript','Arrays','Filter values','filter() keeps values matching a condition.','const nums=[2,5,8,11];\nconsole.log(nums.filter(n=>n>5));','[8, 11]'],
+['SQL','Queries','Select with WHERE','WHERE filters records in a table.','CREATE TABLE students(id INT, name VARCHAR(30), marks INT);\nINSERT INTO students VALUES(1,\'Asha\',88),(2,\'Ravi\',65);\nSELECT name,marks FROM students WHERE marks>=75;','Asha | 88'],
+['HTML','Structure','Basic webpage','HTML tags define the structure of a webpage.','<!DOCTYPE html>\n<html><head><title>Demo</title></head><body><h1>Hello students</h1><p>Welcome to CSE.</p></body></html>','A heading and paragraph in the browser'],
+['CSS','Selectors','Style a heading','A selector targets elements and applies visual styles.','h1 { color: navy; text-align: center; font-size: 2rem; }','A centred navy heading']
+];
+const lang=document.getElementById('exlang'),topic=document.getElementById('extopic'),list=document.getElementById('exlist');
+function opts(el,arr){el.innerHTML='';[...new Set(arr)].forEach(v=>{let o=document.createElement('option');o.value=v;o.textContent=v;el.appendChild(o);});}
+function show(x){document.getElementById('exname').textContent=x[2];document.getElementById('exdesc').textContent=x[3];document.getElementById('excode').textContent=x[4];document.getElementById('exout').textContent='Expected result: '+x[5];document.getElementById('excopy').onclick=()=>navigator.clipboard.writeText(x[4]).then(()=>document.getElementById('exout').textContent='Code copied. '+x[5]).catch(()=>document.getElementById('exout').textContent='Select and copy the code manually.');document.getElementById('exrun').onclick=()=>{const m={C:'c','C++':'cpp',Python:'python',Java:'java',JavaScript:'javascript',SQL:'sql',HTML:'html',CSS:'css'};document.getElementById('language').value=m[x[0]];document.getElementById('open').click();document.getElementById('exout').textContent='Compiler opened. Paste the copied code into the editor.';};}
+function render(){const rows=samples.filter(x=>x[0]===lang.value&&x[1]===topic.value);list.innerHTML='';rows.forEach((x,i)=>{let b=document.createElement('button');b.type='button';b.textContent=x[2];b.onclick=()=>show(x);list.appendChild(b);if(i===0)show(x);});}
+opts(lang,samples.map(x=>x[0]));function topics(){opts(topic,samples.filter(x=>x[0]===lang.value).map(x=>x[1]));render();}lang.onchange=topics;topic.onchange=render;topics();
+</script>\n</body></html>
